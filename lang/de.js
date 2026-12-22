@@ -1,0 +1,117 @@
+// Every German line of the site. A new language is a copy of this file with the same keys
+// (test/lang.test.mjs checks that) plus one script line in index.html.
+LANG.de = {
+  name: 'Deutsch',
+  voice: 'de-DE',
+  ui: {
+    title: 'Aufgemacht!',
+    lead: 'Große Maschinen sind keine Zauberei. In jeder steckt eine Mannschaft aus einfachen Helfern. Welche Maschine machst du auf?',
+    next: 'Weiter', back: 'Zurück', home: 'Alle Maschinen', open: 'Aufmachen', again: 'Noch mal spielen',
+    hear: 'Vorlesen', part: 'Teil {n} von {m}', language: 'Sprache', solved: 'Fall gelöst', stepBack: 'Einen Schritt zurück',
+  },
+  machines: {
+    bike: {
+      name: 'Fahrrad',
+      scene: 'Ein Kind auf einem Fahrrad',
+      intro: { title: 'Was steckt in einem Fahrrad?', text: ['Ein Fahrrad sieht aus wie eine einzige große Maschine. Schau genauer hin, dann findest du viele kleine Helfer. Zaubern kann keiner von ihnen.', 'Komm, wir machen es auf und schauen, wer was macht.'] },
+      push: {
+        title: 'Woher kommt der erste Schubs?',
+        ask: 'Das Fahrrad rollt. Wer hat angefangen?',
+        options: { chain: 'Die Kette', pedal: 'Die Pedale', legs: 'Meine Beine' },
+        wrong: { chain: 'Die Kette gibt den Schubs nur weiter. Wer zieht an der Kette?', pedal: 'Fast! Aber Pedale bewegen sich erst, wenn etwas auf sie drückt. Was drückt da?' },
+        trail: ['Beine', 'Frühstück', 'Pflanzen', 'Sonne'],
+        trace: ['Woher haben deine Beine ihre Kraft?', 'Und woher hat sie das Frühstück?', 'Und woher haben sie die Pflanzen?'],
+        done: 'Die Kraft in deinen Beinen war einmal Sonnenlicht! Sie wurde weitergereicht wie der Stab beim Staffellauf. Das Fahrrad macht selbst keine Kraft.',
+      },
+      helpers: {
+        title: 'Finde die Helfer',
+        ask: 'Tippe am Fahrrad auf ein Fragezeichen. Hinter jedem steckt ein Trick, den du von zu Hause kennst.',
+        items: {
+          crank: { name: 'Pedale', kind: 'Rad und Achse', say: 'Einen Türknauf drehst du ganz leicht. Nur den dünnen Stab dahinter zu drehen, wäre richtig schwer. Pedale machen denselben Trick. Deine Füße laufen einen großen Kreis, darum dürfen sie sanft drücken.' },
+          chain: { name: 'Kette und Zahnräder', kind: 'Zahnräder', say: 'Drück deine Fingerknöchel ineinander wie die Zähne von einem Reißverschluss. Bewegst du eine Faust, muss die andere mit. Ein Zahnrad ist ein Kreis aus winzigen Hebeln, die sich an den Händen halten. Mit der Kette klappt das sogar, wenn die Räder weit auseinander sind.' },
+          wheel: { name: 'Räder', kind: 'Rad und Achse', say: 'Schieb ein schweres Buch über den Teppich. Es kratzt und bremst. Leg jetzt runde Stifte darunter und schieb noch mal. Es gleitet! Räder machen aus Kratzen ein Rollen.' },
+          brake: { name: 'Bremsgriff', kind: 'Hebel', say: 'Leg ein Lineal quer über einen Stift und ein Buch auf das kurze Ende. Drück auf das lange Ende. Das Buch geht hoch! Auch der Bremsgriff ist ein Hebel. Deine Finger bewegen sich ein langes Stück, und die Bremse drückt ein kurzes Stück ganz fest zu.' },
+          bolt: { name: 'Schrauben', kind: 'Schraube', say: 'Dreh den Deckel auf ein Marmeladenglas. Ein paar leichte Drehungen, und er sitzt fest. Eine Schraube ist eine Rampe, die sich um einen Stab wickelt. Solche kleinen Schrauben halten das ganze Fahrrad zusammen.' },
+        },
+        done: 'Das ist die ganze Mannschaft! Die Helfer geben deine Kraft weiter und verändern sie. Dazutun können sie nichts.',
+      },
+      trade: {
+        rounds: {
+          hill: { title: 'Den steilen Berg hinauf', ask: 'Der Berg ist steil, und deine Beine sind nur so stark, wie sie sind. Welches Zahnrad nimmst du am Hinterrad?', options: { big: 'Großes Zahnrad', small: 'Kleines Zahnrad' }, go: 'Losfahren!',
+            win: 'Du bist oben! Deine Beine mussten öfter herum, aber jeder Tritt war leicht. Zieht ein kleines Zahnrad ein großes, dreht es sich langsam und hat viel Kraft.',
+            fail: 'Uff! Die Pedale sind zu schwer, und das Fahrrad rollt zurück. Mit welchem Zahnrad darfst du sanfter treten?', next: 'Jetzt auf die flache Straße' },
+          flat: { title: 'Fang den Hund!', ask: 'Die Straße ist flach, und der Hund hat deinen Ball. Welches Zahnrad nimmst du jetzt?', options: { big: 'Großes Zahnrad', small: 'Kleines Zahnrad' }, go: 'Losfahren!',
+            win: 'Du hast den Ball! Mit jeder Pedalrunde kamst du ein weites Stück voran. Zieht ein großes Zahnrad ein kleines, dreht es sich schnell und hat wenig Kraft.',
+            fail: 'Deine Beine wirbeln, aber der Hund ist schneller! Mit welchem Zahnrad kommst du bei jeder Pedalrunde weiter?' },
+        },
+        sum: 'Das ist der Tausch in jedem Zahnrad: sanft drücken und dafür lange, oder fest drücken und dafür kurz. Beides zusammen gibt es nicht.',
+      },
+      friction: {
+        title: 'Hör auf zu treten. Was passiert?',
+        ask: 'Rate zuerst. Auf welchem Boden könnte das Fahrrad für immer weiterrollen?',
+        options: { path: 'Glatter Weg', grass: 'Wiese', sand: 'Tiefer Sand' }, none: 'Auf keinem',
+        flags: { path: 'Weg', grass: 'Wiese', sand: 'Sand' },
+        meet: 'Das ist die Reibung, unsere kleine Diebin. Überall, wo etwas reibt oder holpert, nimmt sie sich ein bisschen Schwung. Lass das Fahrrad auf jedem Boden rollen.',
+        after: { path: 'Ein langes Stück gerollt, und dann doch stehen geblieben. Probier noch einen Boden.', grass: 'Die vielen Halme haben Schwung geklaut. Es blieb früher stehen. Probier noch einen Boden.', sand: 'Der Sand hat den Schwung fast sofort verschluckt. Probier noch einen Boden.' },
+        right: 'Richtig geraten!', surprise: 'Überraschung!',
+        done: 'Auf keinem Boden rollt das Fahrrad für immer. Reiben, Holpern und Wind nehmen immer etwas Schwung weg und machen daraus ein wenig Wärme und Geräusche. Weiter geht es nur mit einem neuen Schubs.',
+      },
+      book: {
+        title: 'Fall gelöst, Maschinen-Detektiv!',
+        items: [['Woher kam der erste Schubs?', 'Aus deinen Beinen. Davor aus Frühstück, Pflanzen und Sonnenlicht.'], ['Welche Helfer haben ihn weitergegeben?', 'Pedale, Zahnräder, Kette und Räder. Der Bremsgriff hilft beim Anhalten, und die Schrauben halten alle zusammen.'], ['Wo hat die Diebin etwas genommen?', 'An den Reifen, an der Kette, an den Achsen und im Wind.']],
+        home: 'Probier es zu Hause: Reib deine Hände ganz schnell aneinander. Spürst du die Wärme? So wird aus Bewegung Wärme.',
+      },
+    },
+    barrow: {
+      name: 'Schubkarre',
+      scene: 'Ein Kind mit einer Schubkarre',
+      intro: { title: 'Was steckt in einer Schubkarre?', text: ['Einen Sack voller Kürbisse kannst du kaum hochheben. Mit einer Schubkarre fährst du ihn durch den ganzen Garten. Ist sie etwa stärker als du?', 'Komm, wir machen sie auf und schauen nach.'] },
+      push: {
+        title: 'Woher kommt der erste Schubs?',
+        ask: 'Die Schubkarre fährt los. Wer hat angefangen?',
+        options: { wheel: 'Das Rad', handle: 'Die Griffe', muscle: 'Meine Muskeln' },
+        wrong: { wheel: 'Das Rad rollt erst, wenn jemand schiebt. Wer schiebt?', handle: 'Fast! Aber die Griffe warten, bis jemand sie anhebt. Wer hebt sie an?' },
+        trail: ['Muskeln', 'Apfel', 'Baum', 'Sonne'],
+        trace: ['Woher haben deine Muskeln ihre Kraft?', 'Und woher hat sie der Apfel?', 'Und woher hat sie der Baum?'],
+        done: 'Ganz am Anfang war die Sonne! Die Schubkarre ist nicht stärker als du. Sie macht selbst keine Kraft, sie hilft dir nur, deine gut zu benutzen.',
+      },
+      helpers: {
+        title: 'Finde die Helfer',
+        ask: 'Tippe an der Schubkarre auf ein Fragezeichen. Hinter jedem steckt ein Trick, den du von zu Hause kennst.',
+        items: {
+          lever: { name: 'Lange Griffe', kind: 'Hebel', say: 'Leg ein Lineal auf den Tisch und ein kleines Buch auf ein Ende. Lass dieses Ende liegen und heb das andere an. Das Buch geht ganz leicht hoch! Die Schubkarre macht es genauso. Sie dreht sich vorne um das Rad, und du hebst ganz hinten an den Griffen.' },
+          wheel: { name: 'Rad', kind: 'Rad und Achse', say: 'Zieh einen Schuhkarton über den Boden. Er kratzt und bremst. Stell ihn auf ein Spielzeugauto und schieb noch mal. Er rollt! Und das Rad trägt auch noch einen Teil der Last für dich.' },
+          ramp: { name: 'Schräge Wand', kind: 'Schiefe Ebene', say: 'Auf der Rutsche kommst du von allein ins Rutschen, denn die Erde zieht dich nach unten. Die Wanne ist vorne schräg wie eine Rutsche. Kippst du die Schubkarre nach vorne, rutscht alles heraus.' },
+          bolt: { name: 'Schrauben', kind: 'Schraube', say: 'Dreh den Deckel auf ein Marmeladenglas. Ein paar leichte Drehungen, und er sitzt fest. Eine Schraube ist eine Rampe, die sich um einen Stab wickelt. Solche Schrauben halten Wanne und Griffe zusammen.' },
+        },
+        done: 'Das ist die ganze Mannschaft! Zusammen machen sie das Heben und Schieben leicht. Die Kraft kommt trotzdem von dir.',
+      },
+      trade: {
+        rounds: {
+          heavy: { title: 'Der schwere Kürbissack', ask: 'Der Sack ist richtig schwer. Wohin legst du ihn, damit du die Schubkarre anheben kannst?', options: { near: 'Nah ans Rad', far: 'Nah an die Griffe' }, go: 'Anheben!',
+            win: 'Geschafft! Liegt der Sack nah am Rad, geht das Heben leicht. Deine Hände gehen weit nach oben, der Sack nur ein kleines Stück.',
+            fail: 'Uff, zu schwer! Hier hinten tragen deine Hände viel mehr von dem Sack. Wo könnte das Rad dir mehr helfen?', next: 'Jetzt hat Pip Hunger' },
+          high: { title: 'Ein Apfel für Pip', ask: 'Papagei Pip möchte einen Apfel, kommt aber nicht weiter herunter. Der Korb ist leicht. Wohin stellst du ihn, damit er hoch genug kommt?', options: { near: 'Nah ans Rad', far: 'Nah an die Griffe' }, go: 'Anheben!',
+            win: 'Mampf! Nah an den Griffen kommt der Korb weit nach oben. Dafür musst du fester heben, aber der Korb ist ja leicht.',
+            fail: 'Das Heben war leicht, aber der Korb kam nur ein kleines Stück hoch. Pip schnappt ins Leere. Wo kommt der Korb höher?' },
+        },
+        sum: 'Das ist der Tausch in jedem Hebel: leicht heben, dafür kommt die Last nur ein kleines Stück hoch. Oder schwer heben, dafür kommt sie weit hoch. Beides zusammen gibt es nicht.',
+      },
+      friction: {
+        title: 'Wie weit reicht deine Kraft?',
+        ask: 'Du hast einen Apfel gegessen und schiebst los. Rate zuerst. Welche Schubkarre fährt für immer, ohne neue Kraft?',
+        options: { oil: 'Mit Öl an der Achse', dry: 'Mit Quietsche-Rad', flat: 'Mit plattem Reifen' }, none: 'Keine',
+        flags: { oil: 'Öl', dry: 'Quietsch', flat: 'Platt' },
+        meet: 'Das ist die Reibung, unsere kleine Diebin. Überall, wo etwas reibt, nimmt sie sich ein bisschen von deiner Kraft. Schieb jede Schubkarre, bis du müde bist.',
+        after: { oil: 'Das ging weit! Öl macht es der Diebin schwer. Aber auch hier war die Kraft einmal alle. Probier noch eine.', dry: 'Quietsch! Das Geräusch und die warme Achse kommen von deiner Kraft. Probier noch eine.', flat: 'Der platte Reifen wird bei jeder Drehung geknetet. Das kostet viel Kraft. Probier noch eine.' },
+        right: 'Richtig geraten!', surprise: 'Überraschung!',
+        done: 'Keine Schubkarre fährt für immer. Öl und ein praller Reifen machen den Weg länger, aber ein bisschen Kraft wird immer zu Wärme und Geräusch. Dann brauchst du eine Pause und noch einen Apfel.',
+      },
+      book: {
+        title: 'Fall gelöst, Maschinen-Detektiv!',
+        items: [['Woher kam der erste Schubs?', 'Aus deinen Muskeln. Davor aus Apfel, Baum und Sonnenlicht.'], ['Welche Helfer haben ihn weitergegeben?', 'Der Hebel beim Anheben und das Rad beim Schieben. Die schräge Wand hilft beim Ausleeren, und die Schrauben halten alle zusammen.'], ['Wo hat die Diebin etwas genommen?', 'An der Achse, am Reifen und auf dem Boden.']],
+        home: 'Probier es zu Hause: Trag eine Einkaufstasche mit wenig drin, einmal nah am Körper und einmal mit ausgestrecktem Arm. Was fühlt sich schwerer an? Auch dein Arm ist ein Hebel.',
+      },
+    },
+  },
+};

@@ -1,9 +1,28 @@
-# complex-machines-for-kids
-Showing kids how complex machines work, using the simplest examples
+# Aufgemacht!
 
-## Samples
+Showing kids aged 6 to 10 how complex machines work, using the simplest examples. Each story opens
+up one real machine. So far: a bicycle (`#bike`) and a wheelbarrow (`#barrow`).
 
-- `bike/index.html`: "What's inside a bike?", a playable picture story. Open the file in a browser; there is nothing to install.
+Open `index.html` in a browser. There is nothing to install or build. `node --test` checks the texts.
 
-Each machine follows the same path: the first push, the helpers inside, the trade-off, friction's cut.
-The idea of guessing first, trying it and then explaining comes from [think-lab](https://github.com/ahaluma/think-lab).
+Every story follows the same path: the first push, the helpers inside, the trade-off, friction's cut,
+the notebook. Guessing first, trying it and then finding out why comes from
+[think-lab](https://github.com/ahaluma/think-lab).
+
+## Languages
+
+German is the first language. English and Nepali are planned.
+
+- All words are in `lang/de.js`. The code and the pictures contain none.
+- To add a language, copy that file to `lang/en.js` or `lang/ne.js`, translate it, and add its script
+  line to `index.html`. The language switch then appears by itself.
+- `node --test` fails if a language misses a line.
+- The fonts already cover Nepali (Devanagari), with extra line height.
+- An English version of the bicycle story is in the history, in `bike/index.html`.
+
+## Files
+
+- `js/app.js`: the story engine, the same for every machine and language
+- `js/bike.js`, `js/barrow.js`: pictures and movement of one machine
+- `js/draw.js`: shared drawing parts
+- `js/i18n.js`: language choice and text lookup
