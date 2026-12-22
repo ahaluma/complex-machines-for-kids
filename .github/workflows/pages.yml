@@ -19,7 +19,10 @@ jobs:
         with:
           node-version: 22
       - run: node --test
-      - run: mkdir _site && cp -r index.html style.css js lang fonts _site/
+      - run: |
+          mkdir _site && cp -r index.html style.css manifest.webmanifest sw.js js lang fonts icons _site/
+          # Every version gets its own store for offline use
+          sed -i "s/'dev'/'$GITHUB_SHA'/" _site/sw.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

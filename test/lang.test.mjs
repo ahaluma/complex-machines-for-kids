@@ -2,14 +2,14 @@
 // everything the machines refer to. Run with: node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const files = readdirSync(new URL('lang/', root)).filter((f) => f.endsWith('.js'));
 // The same scripts in the same order as the page, without the engine, which needs a browser.
 const code = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]).filter((f) => f !== 'js/app.js').map(read).join('\n');
-const { LANG, MACHINES, EXTRAS, LAB, MAP, WAYS } = vm.runInNewContext(`${code}\n;({ LANG, MACHINES, EXTRAS, LAB, MAP, WAYS })`);
+const { LANG, MACHINES, EXTRAS, LAB, MAP, WAYS, CARDS, TRAIL } = vm.runInNewContext(`${code}\n;({ LANG, MACHINES, EXTRAS, LAB, MAP, WAYS, CARDS, TRAIL })`);
 
 const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'string' ? [[at + k, v]] : flat(v, `${at}${k}.`)));
 const de = new Map(flat(LANG.de));
@@ -23,6 +23,17 @@ for (const f of files) {
     for (const [k, v] of mine) { assert.ok(v.trim(), `${k} is empty`); assert.equal(holes(v), holes(de.get(k)), k); }
   });
 }
+test('every card to print has words', () => {
+  assert.deepEqual(Object.keys(CARDS).sort(), Object.keys(LANG.de.cards.items).sort());
+  for (const pic of Object.values(CARDS)) assert.match(pic, /^</);
+});
+test('every file the page and its styles name is there, so that it can be kept for offline use', () => {
+  const names = [...read('index.html').matchAll(/(?:src|href)="(.*?)"/g), ...read('style.css').matchAll(/url\('(.*?)'\)/g), ...read('manifest.webmanifest').matchAll(/"src": "(.*?)"/g)].map((m) => m[1]);
+  for (const f of names) assert.ok(existsSync(new URL(f, root)), f);
+  const shipped = read('.github/workflows/pages.yml').match(/cp -r (.*) _site/)[1].split(' ');
+  for (const f of [...names, 'sw.js']) assert.ok(shipped.includes(f.split('/')[0]), f);
+  assert.ok(read('sw.js').includes("'dev'"), 'the workflow puts the version there');
+});
 test('the extras have words', () => {
   assert.deepEqual(Object.keys(EXTRAS).sort(), Object.keys(LANG.de.extras).sort());
   for (const [x, pics] of Object.entries(EXTRAS)) assert.deepEqual(Object.keys(pics).sort(), Object.keys(LANG.de.extras[x].items).sort());
@@ -34,6 +45,7 @@ test('every experiment in the lab has words and a clean drawing for all settings
   same(Object.keys(LAB.QUESTIONS), Object.keys(w.questions));
   for (const id of LAB.ids) {
     const e = LAB[id], item = w.items[id];
+    if (e.bars) same(e.bars(LAB.settings(id)).map(([k]) => k), Object.keys(item.bars), id);
     for (const [c, all] of Object.entries(e.set)) same(['name', ...all], Object.keys(item.set[c]), id);
     let sets = [[]];
     for (const all of Object.values(e.set)) sets = sets.flatMap((s) => all.map((o) => [...s, o]));
@@ -95,5 +107,8 @@ test('every machine has words for all of its parts', () => {
     same(Object.keys(m.compare || {}), Object.keys(w.book.compare?.items || {}));
     for (const [q, marks] of Object.entries(m.compare || {})) same(Object.keys(marks), Object.keys(w.book.compare.items[q].marks));
     assert.equal(m.trail.length, w.push.trail.length);
+    for (const k of m.trail) assert.ok(TRAIL[k], `${id} ${k}`);
+    same(Object.keys(m.clues || {}), Object.keys(w.book.clues || {}));
+    for (const [k, right] of Object.entries(m.clues || {})) same([right, ...Object.keys(w.book.clues[k].wrong)], Object.keys(w.book.clues[k].options));
   }
 });

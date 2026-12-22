@@ -2,7 +2,7 @@
 // gain(set) says how much stronger the push arrives than it went in. The way shrinks by just as much:
 // the page shows both only as bars. For the wedge and the screw the order of the settings is right,
 // but a real screw helps far more than its bars could show. Optional: weight(set) for a heavier load,
-// way(set) and time(set) for their bars, unit for the length of the bars.
+// way(set) and time(set) for their bars, unit for the length of the bars, bars(set) for other bars.
 const LAB = {};
 {
   const { TAU, at, pt, deg, swing, stage, label, hub, soft, gearwheel } = CLOSE;
@@ -251,12 +251,38 @@ const LAB = {};
     },
   };
 
-  /** The four questions about the push, each with experiments that show it. */
+  // Friction trades nothing, so it has its own bars: always the same shove, but not the same way.
+  const SLIDE = { rubber: { carpet: 0.08, wood: 0.1, tile: 0.14 }, cloth: { carpet: 0.2, wood: 0.42, tile: 0.64 }, wheels: { carpet: 0.5, wood: 0.85, tile: 1 } };
+  const GROUND = { carpet: '#b56fa8', wood: '#e2ab6d', tile: '#e6eefc' };
+  LAB.friction = {
+    set: { floor: ['carpet', 'wood', 'tile'], under: ['cloth', 'rubber', 'wheels'] },
+    gain: () => 1,
+    slide: ({ floor, under }) => SLIDE[under][floor],
+    bars(s) { return [['push', 0.7, 'you'], ['way', this.slide(s), 'load'], ['heat', 0.7, 'time']]; },
+    effects(s) { return [this.slide(s) < 0.45 ? 'rubs' : 'glides']; },
+    says: (s) => [s.under, s.floor],
+    draw(q, w, s) {
+      // The same shove every time: same speed at the start, then friction slows the box down evenly
+      const D = this.slide(s), run = 2.6 * D, all = 0.5 + run + 1.5, u = ((q % all) + all) % all, shove = Math.min(1, u / 0.5), k = Math.max(0, Math.min(1, (u - 0.5) / run)), done = k === 1;
+      const X = 82, x = X - 24 * (1 - shove) + 254 * D * (1 - (1 - k) ** 2), Y = 178, top = { cloth: Y - 6, rubber: Y - 9, wheels: Y - 16 }[s.under], turn = (x - X) / 8;
+      const floor = { carpet: `<path d="M-900 ${Y + 1}H1300" stroke="#d9a3cf" stroke-width="9" stroke-dasharray="3 3"/>`, wood: `<path d="M-900 ${Y + 18}H1300M-900 ${Y + 36}H1300M60 ${Y}v18M210 ${Y}v18M340 ${Y}v18M130 ${Y + 18}v18M280 ${Y + 18}v18" stroke="#b97a4a" stroke-width="2.5"/>`, tile: `<path d="M-900 ${Y + 24}H1300M-20 ${Y}v80M50 ${Y}v80M120 ${Y}v80M190 ${Y}v80M260 ${Y}v80M330 ${Y}v80M400 ${Y}v80" stroke="#9fb0d8" stroke-width="2.5"/>` }[s.floor];
+      const under = { cloth: `<path d="M${x - 32} ${Y - 6}h64l4 6h-72z" fill="#ff5a36" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`, rubber: `<path d="M${x - 28} ${Y - 9}h56v9h-56z" fill="#333b5c" stroke="${INK}" stroke-width="2.5"/>`, wheels: [-17, 17].map((d) => `<circle cx="${x + d}" cy="${Y - 9}" r="9" fill="#ffc83a" stroke="${INK}" stroke-width="3"/><path d="M${pt(at(x + d, Y - 9, 6, turn))}L${pt(at(x + d, Y - 9, -6, turn))}" stroke="${INK}" stroke-width="2.5"/>`).join('') }[s.under];
+      // Warmth lies along the way. A short way gets just as much, so it glows more.
+      const warm = x - X > 1 ? `<path d="M${X} ${Y + 5}H${x.toFixed(1)}" stroke="#ff5a36" stroke-width="10" stroke-linecap="round" opacity="${(0.95 - 0.6 * D).toFixed(2)}"/>` : '';
+      const waves = k > 0 && !done ? [0, 1, 2].map((i) => { const v = (((q * 1.6 + i / 3) % 1) + 1) % 1; return `<path d="M${x - 40 - i * 9} ${(Y - 4 - 24 * v).toFixed(1)}q-5 -5 0 -10t0 -10" fill="none" stroke="#ff8a5c" stroke-width="4" stroke-linecap="round" opacity="${Math.sin(Math.PI * v).toFixed(2)}"/>`; }).join('') : '';
+      return stage(`<path d="M-900 ${Y}H1300V1500H-900z" fill="${GROUND[s.floor]}"/>${floor}<path d="M-900 ${Y}H1300" stroke="${INK}" stroke-width="3"/>${warm}${waves}${done ? thief(x - 46, Y, 0.8) : ''}${under}
+        <rect x="${(x - 25).toFixed(1)}" y="${top - 44}" width="50" height="44" rx="4" fill="#d99a5b" stroke="${INK}" stroke-width="3"/><path d="M${x - 25} ${top - 30}h50M${x} ${top - 44}v14" stroke="${INK}" stroke-width="2.5"/>${fist(X - 24 * (1 - shove) - 27 - 16 * k, top - 16, -TAU / 4)}
+        ${push(20, 74, 0, 1, YOU)}<text class="tag" x="76" y="79">${w.push}</text><path d="M${X} ${Y - 78}V${Y}" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>${done ? `<path d="M${X} 222H${x.toFixed(1)}M${X} 215v14M${x.toFixed(1)} 215v14" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>` : ''}<text class="tag" x="288" y="24" text-anchor="middle" opacity="${done ? 1 : 0.35}">${w.warm}</text>`);
+    },
+  };
+
+  /** The questions about the push, each with experiments that show it. */
   LAB.QUESTIONS = {
     more: ['lever/near', 'pulley/four', 'ramp/flat', 'axle/wide', 'screw/fine', 'gears/small/big/chain', 'works/two/two/heavy'],
     less: ['lever/far', 'axle/tiny', 'gears/big/small/chain', 'crank/long'],
     turn: ['pulley/one', 'lever/middle', 'wedge/middle', 'gears/middle/middle/teeth', 'train/two/middle/motor', 'belt/crossed/middle', 'crank/middle'],
     share: ['pulley/four', 'wedge/wide', 'split/three'],
+    rubs: ['friction/carpet/cloth', 'friction/tile/rubber'],
   };
   /** Which parts of the machines above can be tried out here. */
   LAB.PARTS = {
@@ -265,6 +291,7 @@ const LAB = {};
     'crane/pulley': 'pulley', 'crane/drum': 'axle', 'crane/gears': 'gears', 'crane/balance': 'lever', 'toy/key': 'axle', 'toy/gears': 'gears/big/small/teeth',
     'ecar/gears': 'gears/small/big/teeth', 'ebike/crank': 'axle',
     'engine/steam': 'crank', 'engine/diesel': 'crank', 'clock/gears': 'gears/small/big/teeth',
+    'digger/brake': 'friction/tile/rubber', 'car/gears': 'gears/small/big/teeth', 'car/tires': 'friction/tile/rubber', 'car/steering': 'axle', 'car/brake': 'friction/tile/rubber',
   };
   LAB.ids = Object.keys(LAB).filter((k) => LAB[k].draw);
   /** Settings from an address such as lever/near. Anything missing takes its first or start value. */

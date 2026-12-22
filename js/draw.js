@@ -95,6 +95,8 @@ const EXTRAS = {
     space: `<rect x="4" y="2" width="112" height="76" rx="10" fill="#17245c" stroke="${INK}" stroke-width="3"/><g fill="#fff"><circle cx="20" cy="18" r="2"/><circle cx="48" cy="12" r="1.6"/><circle cx="100" cy="58" r="2"/><circle cx="76" cy="68" r="1.6"/><circle cx="24" cy="44" r="1.6"/></g><g transform="translate(66 36) rotate(55)"><path d="M-8 22h16L0 46z" fill="#ffc83a" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-11 6l-10 16h11zM11 6l10 16H10z" fill="#ff5a36" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -32q14 14 11 36l-3 18H-8l-3-18q-3-22 11-36z" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cy="-6" r="5" fill="#8fd3f4" stroke="${INK}" stroke-width="2.5"/></g>`,
   },
 };
+// The cards to print: one picture each
+const CARDS = { lever: PIC.seesaw, ramp: PIC.slide, rollers: PIC.pencils, friction: PIC.car, pendulum: PIC.swing, water: PIC.syringes, bowl: PIC.marbles, detective: PIC.gears };
 const TRAIL = {
   legs: `<path d="M22 6v22l12 8v14h14" fill="none" stroke="${SKIN}" stroke-width="10" stroke-linejoin="round"/><path d="M29 52h22" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`,
   arm: `<path d="M8 50h24L44 20" fill="none" stroke="${SKIN}" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 43q10-13 20 0z" fill="${SKIN}"/><circle cx="45" cy="15" r="9" fill="${SKIN}" stroke="${INK}" stroke-width="2.5"/>`,

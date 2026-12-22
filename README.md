@@ -4,7 +4,7 @@ Showing kids aged 6 to 10 how complex machines work, using the simplest examples
 up one real machine. So far: a bicycle (`#bike`), a wheelbarrow (`#barrow`), scissors
 (`#scissors`), a crane (`#crane`), electricity generators and batteries
 (`#power`), what electricity can do (`#use`), the way of electricity from plant to socket (`#grid`), steam, diesel, jet and rocket engines (`#engine`), hydraulics (`#digger`), a wind-up car (`#toy`), a pendulum clock (`#clock`), a battery car
-(`#ecar`), an electric bicycle (`#ebike`) and a "forever machine" to bust (`#forever`).
+(`#ecar`), an electric bicycle (`#ebike`), a "forever machine" to bust (`#forever`) and a car (`#car`), where everything comes together.
 
 Open `index.html` in a browser. There is nothing to install or build. `node --test` checks the texts.
 
@@ -21,6 +21,8 @@ the notebook. Guessing first, trying it and then finding out why comes from
 
 The battery car and the electric bicycle grew out of the wind-up car and the bicycle (`grew` in their
 files), and `#use` follows the generators the same way. They reuse the older drawings (`shared`) and tell what stayed and what is new.
+
+The car ends differently: the child answers the three detective questions (`clues` in `js/car.js`) and only then gets the star.
 
 ### Links between machines and their energy source
 
@@ -41,13 +43,22 @@ layouts of `MAP` and a short name in the language file. Visits stay in the brows
 `#lab` lets children change one simple machine at a time and see when a push gets stronger, weaker,
 redirected or shared. Parts of the machines link to their experiment (`LAB.PARTS` in `js/lab.js`).
 Newer experiments join several parts: a row of gears, open and crossed belts, a motor with wheels and
-ropes, sharing a push, and a crank. Addresses can hold settings: `#lab/gears/small/big/chain`.
+ropes, sharing a push, a crank, and friction on different floors (`#lab/friction`), which every story links to. Addresses can hold settings: `#lab/gears/small/big/chain`.
 
 ### Extras
 
 Below the machines, the start page shows sensor, control, software and motor in a few
 sentences, and why land, water, air and space need different machines.
 Explaining these in depth is out of scope. Pictures: `EXTRAS` in `js/draw.js`, words: `extras`.
+
+### Parents, cards to print, offline
+
+- `#parents` is a letter to parents, a draft to change: `parents` in `lang/de.js`.
+- `#cards` holds eight experiments for home, two on an A4 page. Words: `cards`, pictures: `CARDS` in `js/draw.js`.
+- `sw.js` keeps the whole site for offline use after the first visit. It reads the list of files from
+  `index.html`, `style.css` and `manifest.webmanifest`. The workflow puts the commit into it, so each
+  version is stored as a whole. To try it locally, serve the folder over `https`.
+- There is no imprint or privacy page yet.
 
 ## Languages
 
@@ -63,7 +74,7 @@ German is the first language. English and Nepali are planned.
 ## Files
 
 - `js/app.js`: the story engine, the same for every machine and language
-- `js/bike.js`, `js/barrow.js`, `js/scissors.js`, `js/crane.js`, `js/power.js`, `js/use.js`, `js/grid.js`, `js/engine.js`, `js/digger.js`, `js/toy.js`, `js/clock.js`, `js/ecar.js`, `js/ebike.js`, `js/forever.js`: pictures and movement of one machine
+- `js/bike.js`, `js/barrow.js`, `js/scissors.js`, `js/crane.js`, `js/power.js`, `js/use.js`, `js/grid.js`, `js/engine.js`, `js/digger.js`, `js/toy.js`, `js/clock.js`, `js/ecar.js`, `js/ebike.js`, `js/forever.js`, `js/car.js`: pictures and movement of one machine
 - `js/lab.js`: the experiments in the lab
 - `js/map.js`: the map and the ways between places
 - `js/closeup.js`: tools for the moving close-ups of parts
