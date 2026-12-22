@@ -188,7 +188,8 @@
   // The switch appears as soon as a second language is registered.
   const languages = () => (Object.keys(LANG).length < 2 ? '' : `<div class="row" role="group" aria-label="${t('ui.language')}">${Object.entries(LANG).map(([c, l]) => btn(`lang-${c}`, l.name, `lang="${c}" aria-pressed="${c === I18N.code}"`)).join('')}</div>`);
 
-  // The lab shows one experiment: settings, what they do to the push, and the way to the others
+  // The lab shows one experiment: settings, what they do to the push, and the way to the others.
+  // The questions about the push stand only where the lab opens (#lab), not under every experiment.
   function labPage() {
     const w = t('lab'), e = LAB[L.id], item = w.items[L.id], g = e.gain(L.set), unit = e.unit || 24, load = e.weight?.(L.set) || 1, far = e.way?.(L.set) || g, time = e.time?.(L.set), you = item.you || w.you, q = L.ask;
     const bar = (who, v, k) => `<span>${who}</span><i class="${k}" style="width:${Math.min(100, unit * v).toFixed(1)}%"></i>`;
@@ -200,7 +201,7 @@
       ${e.bars ? `<div class="bars own" aria-hidden="true"><div>${e.bars(L.set).map(([k, v, c]) => bar(item.bars[k], (100 * v) / unit, c)).join('')}</div></div>` : `<div class="bars" aria-hidden="true"><b>${w.force}</b><div>${bar(you, load / g, 'you')}${bar(item.load, load, 'load')}</div><b>${w.way}</b><div>${bar(you, far, 'you')}${bar(item.load, 1, 'load')}</div>${e.time ? `<b>${w.time}</b><div>${time ? bar(item.load, time, 'time') : `<span>${w.never}</span>`}</div>` : ''}</div>`}
       <p>${item.note || w.note}</p>${row(btn('still', t(L.still ? 'ui.turn' : 'ui.stop')))}
       <h2>${w.others}</h2>${row(...LAB.ids.filter((id) => id !== L.id).map((id) => where(id)))}
-      <h2>${w.when}</h2>${row(...Object.keys(LAB.QUESTIONS).map((k) => btn(`ask-${k}`, w.questions[k].ask, `aria-pressed="${q === k}"`)))}${q ? `<p>${w.questions[q].say}</p>${row(...LAB.QUESTIONS[q].map(where))}` : ''}`;
+      ${L.entry ? `<h2>${w.when}</h2>${row(...Object.keys(LAB.QUESTIONS).map((k) => btn(`ask-${k}`, w.questions[k].ask, `aria-pressed="${q === k}"`)))}${q ? `<p>${w.questions[q].say}</p>${row(...LAB.QUESTIONS[q].map(where))}` : ''}` : ''}`;
   }
 
   // A short outlook below the machines, not stories of their own
@@ -274,7 +275,7 @@
     if (k === 'lab') {
       visit(k);
       const [, id, ...given] = where.split('/'), at = LAB.ids.includes(id) ? id : LAB.ids[0];
-      S = null; L = { id: at, set: LAB.settings(at, given), still: calm, ask: null }; angle = 0.6;
+      S = null; L = { id: at, entry: !id, set: LAB.settings(at, given), still: calm, ask: null }; angle = 0.6;
       draw(); show(); scrollTo(0, 0); return;
     }
     const again = unfinished(paused[k]) ? paused[k] : null;

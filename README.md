@@ -46,7 +46,7 @@ layouts of `MAP` and a short name in the language file. Visits stay in the brows
 
 `#lab` lets children change one simple machine at a time and see when a push gets stronger, weaker,
 redirected or shared. Parts of the machines link to their experiment (`LAB.PARTS` in `js/lab.js`).
-Newer experiments join several parts: a row of gears, open and crossed belts, a motor with wheels and
+The questions about the push stand only on the first page of the lab. Newer experiments join several parts: a row of gears, open and crossed belts, a motor with wheels and
 ropes, sharing a push, a crank, and friction on different floors (`#lab/friction`), which every story links to. Addresses can hold settings: `#lab/gears/small/big/chain`.
 
 ### What builds on what
