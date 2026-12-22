@@ -3,7 +3,7 @@
 Showing kids aged 6 to 10 how complex machines work, using the simplest examples. Each story opens
 up one real machine. So far: a bicycle (`#bike`), a wheelbarrow (`#barrow`), scissors
 (`#scissors`), a crane (`#crane`), electricity generators and batteries
-(`#power`), a wind-up car (`#toy`), a battery car
+(`#power`), steam, diesel, jet and rocket engines (`#engine`), a wind-up car (`#toy`), a battery car
 (`#ecar`), an electric bicycle (`#ebike`) and a "forever machine" to bust (`#forever`).
 
 Open `index.html` in a browser. There is nothing to install or build. `node --test` checks the texts.
@@ -54,7 +54,7 @@ German is the first language. English and Nepali are planned.
 ## Files
 
 - `js/app.js`: the story engine, the same for every machine and language
-- `js/bike.js`, `js/barrow.js`, `js/scissors.js`, `js/crane.js`, `js/power.js`, `js/toy.js`, `js/ecar.js`, `js/ebike.js`, `js/forever.js`: pictures and movement of one machine
+- `js/bike.js`, `js/barrow.js`, `js/scissors.js`, `js/crane.js`, `js/power.js`, `js/engine.js`, `js/toy.js`, `js/ecar.js`, `js/ebike.js`, `js/forever.js`: pictures and movement of one machine
 - `js/lab.js`: the experiments in the lab
 - `js/closeup.js`: tools for the moving close-ups of parts
 - `js/bikeparts.js`: the moving close-ups of the bicycle parts
