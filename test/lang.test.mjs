@@ -45,13 +45,14 @@ test('every experiment in the lab has words and a clean drawing for all settings
   same(Object.keys(LAB.QUESTIONS), Object.keys(w.questions));
   for (const id of LAB.ids) {
     const e = LAB[id], item = w.items[id];
+    assert.equal(Object.keys(e.set).length, 1, `${id}: one thing to change on each page`);
     if (e.bars) same(e.bars(LAB.settings(id)).map(([k]) => k), Object.keys(item.bars), id);
     for (const [c, all] of Object.entries(e.set)) same(['name', ...all], Object.keys(item.set[c]), id);
     let sets = [[]];
     for (const all of Object.values(e.set)) sets = sets.flatMap((s) => all.map((o) => [...s, o]));
     for (const given of sets) {
       const set = LAB.settings(id, given);
-      same(Object.values(set), given, id);
+      same(Object.values(set), [...given, ...Object.values(e.fixed || {})], id);
       for (const k of e.says(set)) assert.ok(item.say[k], `${id} ${k}`);
       for (const k of e.effects(set, e.gain(set))) assert.ok(w.effects[k], `${id} ${k}`);
       for (const q of [0, 1, 2, 3.14, 5]) assert.doesNotMatch(e.draw(q, item.parts, set), /undefined|NaN/, id);
@@ -60,7 +61,7 @@ test('every experiment in the lab has words and a clean drawing for all settings
   // The questions only point to experiments that show the answer
   for (const [effect, list] of Object.entries(LAB.QUESTIONS)) for (const p of list) {
     const [id, ...given] = p.split('/'), set = LAB.settings(id, given);
-    same(Object.values(set), given, p);
+    same(Object.values(set), [...given, ...Object.values(LAB[id].fixed || {})], p);
     assert.ok(LAB[id].effects(set, LAB[id].gain(set)).includes(effect), p);
   }
   for (const [part, p] of Object.entries(LAB.PARTS)) {

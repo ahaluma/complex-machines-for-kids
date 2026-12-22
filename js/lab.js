@@ -3,6 +3,8 @@
 // the page shows both only as bars. For the wedge and the screw the order of the settings is right,
 // but a real screw helps far more than its bars could show. Optional: weight(set) for a heavier load,
 // way(set) and time(set) for their bars, unit for the length of the bars, bars(set) for other bars.
+// Every page lets the child change one thing only. Where a drawing knows more settings, page() makes
+// several pages of it. The rest stays fixed, and LAB.SERIES keeps the pages together.
 const LAB = {};
 {
   const { TAU, at, pt, deg, swing, stage, label, hub, soft, gearwheel } = CLOSE;
@@ -21,6 +23,8 @@ const LAB = {};
   const rope = (d) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="6"/><path d="${d}" fill="none" stroke="#ffc83a" stroke-width="3"/>`;
   const beam = (d, w = 9, col = '#d99a5b') => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const FLOOR = `<path d="M-900 205H1300V1500H-900z" fill="#46507a"/><path d="M-900 205H1300" stroke="${INK}" stroke-width="3"/>`;
+  /** One page of a drawing with several settings: only `free` can be changed. */
+  const page = (all, free, fixed, more = {}) => ({ ...all, set: { [free]: all.set[free] }, fixed, ...more });
   const bigger = (g) => (g > 1.05 ? ['more'] : g < 0.95 ? ['less'] : ['same']);
 
   const PIVOT = { near: 130, middle: 200, far: 270 };
@@ -115,12 +119,10 @@ const LAB = {};
   };
 
   const TEETH = { small: 10, middle: 16, big: 24 };
-  LAB.gears = {
+  const GEARS = {
     set: { mine: ['small', 'middle', 'big'], other: ['small', 'middle', 'big'], link: ['chain', 'teeth'] },
-    start: { mine: 'small', other: 'big', link: 'chain' },
     gain: ({ mine, other }) => TEETH[other] / TEETH[mine],
     effects: (s, g) => [...bigger(g), ...(s.link === 'teeth' ? ['turn'] : [])],
-    says: (s) => [bigger(TEETH[s.other] / TEETH[s.mine])[0], s.link],
     draw(q, w, s) {
       const n1 = TEETH[s.mine], n2 = TEETH[s.other], g = n2 / n1, m = 5, r1 = (n1 * m) / 2, r2 = (n2 * m) / 2, chain = s.link === 'chain', y = 72;
       const X2 = 268, X1 = chain ? 88 : X2 - r1 - r2, b = 3 * Math.min(1, 6 / (3 * g)) * swing(q), dir = chain ? -1 : 1, a = dir * b * g;
@@ -136,6 +138,8 @@ const LAB = {};
         ${!w.mine ? '' : label(w.mine, 70, 188, X1 - r1 * 0.4, y + r1 * 0.7) + label(w.other, 200, 230, X2 - r2 * 0.4, y + r2 * 0.75)}`);
     },
   };
+  LAB.gears = page(GEARS, 'mine', { other: 'middle', link: 'chain' }, { says: (s) => bigger(TEETH[s.other] / TEETH[s.mine]) });
+  LAB.link = page(GEARS, 'link', { mine: 'middle', other: 'middle' }, { says: (s) => [s.link] });
 
   const CW = '#ffc83a', CCW = '#a9d4ff';
   /** Which way a wheel turns: a bent arrow above it. dir 1 is clockwise. The two ways have their own colours. */
@@ -149,12 +153,10 @@ const LAB = {};
   const meshed = (rot, k, n) => Math.PI + Math.PI / n - (rot * k) / n;
 
   const ROW = { two: 0, three: 1, four: 2 };
-  LAB.train = {
+  const TRAIN = {
     set: { count: ['two', 'three', 'four'], last: ['small', 'middle', 'big'], drive: ['motor', 'crank'] },
-    start: { count: 'three', last: 'middle' },
     gain: ({ last }) => TEETH[last] / TEETH.middle,
     effects: (s, g) => [...bigger(g), ...(ROW[s.count] % 2 ? [] : ['turn'])],
-    says: (s) => [ROW[s.count] % 2 ? 'odd' : 'even', s.last],
     draw(q, w, s) {
       const m = 5, n = [TEETH.middle, ...Array(ROW[s.count]).fill(12), TEETH[s.last]], wide = n.reduce((sum, k) => sum + k * m, 0), y = 104;
       let x = 200 - wide / 2, rot = q * 1.3, out = '', arrows = '', first = 0, end = 0;
@@ -171,14 +173,14 @@ const LAB = {};
         <text class="tag" x="${near ? 186 : first}" y="206" text-anchor="${near ? 'end' : 'middle'}">${w.first}</text><text class="tag" x="${near ? 204 : end}" y="${s.last === 'big' ? 190 : 206}" text-anchor="${near ? 'start' : 'middle'}">${w.last}</text>`);
     },
   };
+  LAB.train = page(TRAIN, 'count', { last: 'middle', drive: 'crank' }, { says: (s) => [ROW[s.count] % 2 ? 'odd' : 'even'] });
+  LAB.last = page(TRAIN, 'last', { count: 'three', drive: 'motor' }, { says: (s) => [s.last] });
 
   const DISC = { small: 22, middle: 40, big: 62 };
-  LAB.belt = {
+  const BELT = {
     set: { run: ['open', 'crossed'], other: ['small', 'middle', 'big'] },
-    start: { run: 'crossed', other: 'big' },
     gain: ({ other }) => DISC[other] / DISC.middle,
     effects: (s, g) => [...bigger(g), ...(s.run === 'crossed' ? ['turn'] : [])],
-    says: (s) => [s.run, s.other],
     draw(q, w, s) {
       const r = DISC.middle, R = DISC[s.other], P = [96, 104], B = [292, 104], D = B[0] - P[0], a = q * 1.4, cross = s.run === 'crossed', b = ((cross ? -1 : 1) * a * r) / R;
       const k = Math.acos((cross ? r + R : r - R) / D);
@@ -191,18 +193,18 @@ const LAB = {};
         ${way(...P, 66, 1)}${way(...B, R + 18, cross ? -1 : 1)}<text class="tag" x="${P[0]}" y="206" text-anchor="middle">${w.first}</text><text class="tag" x="${B[0]}" y="206" text-anchor="middle">${w.last}</text>${soft(w.belt, 192, 184)}`);
     },
   };
+  LAB.belt = page(BELT, 'run', { other: 'middle' }, { says: (s) => [s.run] });
+  LAB.disc = page(BELT, 'other', { run: 'open' }, { says: (s) => [s.other] });
 
   // A motor that always turns at the same speed. Pairs of wheels and a second rope make it stronger and slower.
   const PAIRS = { none: 0, one: 1, two: 2 };
-  LAB.works = {
+  const WORKS = {
     set: { pairs: ['none', 'one', 'two'], ropes: ['one', 'two'], load: ['light', 'heavy'] },
-    start: { pairs: 'one', ropes: 'two', load: 'heavy' },
     unit: 11,
     gain: ({ pairs, ropes }) => 2 ** PAIRS[pairs] * (ropes === 'two' ? 2 : 1),
     weight: ({ load }) => (load === 'heavy' ? 4 : 1),
     time(s) { return this.gain(s) < this.weight(s) ? 0 : this.gain(s); },
     effects: (s, g) => [...bigger(g), ...(s.ropes === 'two' ? ['share'] : [])],
-    says(s) { const g = this.gain(s); return [g < this.weight(s) ? 'stuck' : g === 1 ? 'quick' : g < 4 ? 'steady' : 'slow', ...(s.ropes === 'two' ? ['rope'] : [])]; },
     draw(q, w, s) {
       const g = this.gain(s), stuck = g < this.weight(s), n = PAIRS[s.pairs], need = 0.8 * g, u = (((q % (need + 1.3)) + need + 1.3) % (need + 1.3)), k = Math.min(1, u / need), m = 5, Y = 62, X = 236;
       const turned = stuck ? 0.05 * Math.sin(q * 40) : 3.2 * g * k, drumTurn = turned / 2 ** n, up = stuck ? 0.8 * Math.sin(q * 40) : 45 * k, foot = 203 - up, dir = n % 2 ? 1 : -1;
@@ -218,6 +220,9 @@ const LAB = {};
         <text class="tag" x="${mx - 38}" y="67" text-anchor="end">${w.motor}</text>${n ? label(w.wheel1, n > 1 ? 76 : 120, 142, X - 60 * (n - 1) - 12, 92) : ''}${n > 1 ? label(w.wheel2, 150, 180, X - 16, 92) : ''}<text class="tag" x="356" y="112" text-anchor="middle">${w.time}</text>`);
     },
   };
+  LAB.works = page(WORKS, 'load', { pairs: 'none', ropes: 'one' }, { says: (s) => [s.load] });
+  LAB.wheels = page(WORKS, 'pairs', { ropes: 'one', load: 'heavy' }, { says: (s) => [s.pairs] });
+  LAB.ropes = page(WORKS, 'ropes', { pairs: 'one', load: 'heavy' }, { says: (s) => [s.ropes] });
 
   const SPLIT = { one: 1, two: 2, three: 3 };
   LAB.split = {
@@ -254,13 +259,12 @@ const LAB = {};
   // Friction trades nothing, so it has its own bars: always the same shove, but not the same way.
   const SLIDE = { rubber: { carpet: 0.08, wood: 0.1, tile: 0.14 }, cloth: { carpet: 0.2, wood: 0.42, tile: 0.64 }, wheels: { carpet: 0.5, wood: 0.85, tile: 1 } };
   const GROUND = { carpet: '#b56fa8', wood: '#e2ab6d', tile: '#e6eefc' };
-  LAB.friction = {
+  const FRICTION = {
     set: { floor: ['carpet', 'wood', 'tile'], under: ['cloth', 'rubber', 'wheels'] },
     gain: () => 1,
     slide: ({ floor, under }) => SLIDE[under][floor],
     bars(s) { return [['push', 0.7, 'you'], ['way', this.slide(s), 'load'], ['heat', 0.7, 'time']]; },
     effects(s) { return [this.slide(s) < 0.45 ? 'rubs' : 'glides']; },
-    says: (s) => [s.under, s.floor],
     draw(q, w, s) {
       // The same shove every time: same speed at the start, then friction slows the box down evenly
       const D = this.slide(s), run = 2.6 * D, all = 0.5 + run + 1.5, u = ((q % all) + all) % all, shove = Math.min(1, u / 0.5), k = Math.max(0, Math.min(1, (u - 0.5) / run)), done = k === 1;
@@ -275,25 +279,29 @@ const LAB = {};
         ${push(20, 74, 0, 1, YOU)}<text class="tag" x="76" y="79">${w.push}</text><path d="M${X} ${Y - 78}V${Y}" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>${done ? `<path d="M${X} 222H${x.toFixed(1)}M${X} 215v14M${x.toFixed(1)} 215v14" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>` : ''}<text class="tag" x="288" y="24" text-anchor="middle" opacity="${done ? 1 : 0.35}">${w.warm}</text>`);
     },
   };
+  LAB.friction = page(FRICTION, 'floor', { under: 'cloth' }, { says: (s) => [s.floor] });
+  LAB.under = page(FRICTION, 'under', { floor: 'wood' }, { says: (s) => [s.under] });
 
   /** The questions about the push, each with experiments that show it. */
   LAB.QUESTIONS = {
-    more: ['lever/near', 'pulley/four', 'ramp/flat', 'axle/wide', 'screw/fine', 'gears/small/big/chain', 'works/two/two/heavy'],
-    less: ['lever/far', 'axle/tiny', 'gears/big/small/chain', 'crank/long'],
-    turn: ['pulley/one', 'lever/middle', 'wedge/middle', 'gears/middle/middle/teeth', 'train/two/middle/motor', 'belt/crossed/middle', 'crank/middle'],
+    more: ['lever/near', 'pulley/four', 'ramp/flat', 'axle/wide', 'screw/fine', 'gears/small', 'wheels/two', 'ropes/two'],
+    less: ['lever/far', 'axle/tiny', 'gears/big', 'crank/long'],
+    turn: ['pulley/one', 'lever/middle', 'wedge/middle', 'link/teeth', 'train/two', 'belt/crossed', 'crank/middle'],
     share: ['pulley/four', 'wedge/wide', 'split/three'],
-    rubs: ['friction/carpet/cloth', 'friction/tile/rubber'],
+    rubs: ['friction/carpet', 'under/rubber'],
   };
   /** Which parts of the machines above can be tried out here. */
   LAB.PARTS = {
-    'bike/crank': 'axle', 'bike/gears': 'gears', 'bike/chain': 'gears', 'bike/brake': 'lever', 'bike/bolt': 'screw',
+    'bike/crank': 'axle', 'bike/gears': 'gears', 'bike/chain': 'link/chain', 'bike/brake': 'lever', 'bike/bolt': 'screw',
     'barrow/lever': 'lever', 'barrow/ramp': 'ramp', 'barrow/bolt': 'screw', 'scissors/lever': 'lever', 'scissors/wedge': 'wedge', 'scissors/bolt': 'screw',
-    'crane/pulley': 'pulley', 'crane/drum': 'axle', 'crane/gears': 'gears', 'crane/balance': 'lever', 'toy/key': 'axle', 'toy/gears': 'gears/big/small/teeth',
-    'ecar/gears': 'gears/small/big/teeth', 'ebike/crank': 'axle',
-    'engine/steam': 'crank', 'engine/diesel': 'crank', 'clock/gears': 'gears/small/big/teeth',
-    'digger/brake': 'friction/tile/rubber', 'car/gears': 'gears/small/big/teeth', 'car/tires': 'friction/tile/rubber', 'car/steering': 'axle', 'car/brake': 'friction/tile/rubber',
+    'crane/pulley': 'pulley', 'crane/drum': 'axle', 'crane/gears': 'gears', 'crane/balance': 'lever', 'toy/key': 'axle', 'toy/gears': 'gears/big',
+    'ecar/gears': 'gears/small', 'ebike/crank': 'axle',
+    'engine/steam': 'crank', 'engine/diesel': 'crank', 'clock/gears': 'gears/small',
+    'digger/brake': 'under/rubber', 'car/gears': 'gears/small', 'car/tires': 'under/rubber', 'car/steering': 'axle', 'car/brake': 'under/rubber',
   };
+  /** Pages that belong together, in this order. */
+  LAB.SERIES = [['gears', 'link'], ['train', 'last'], ['belt', 'disc'], ['works', 'wheels', 'ropes'], ['friction', 'under']];
   LAB.ids = Object.keys(LAB).filter((k) => LAB[k].draw);
   /** Settings from an address such as lever/near. Anything missing takes its first or start value. */
-  LAB.settings = (id, given = []) => Object.fromEntries(Object.entries(LAB[id].set).map(([k, all], i) => [k, all.includes(given[i]) ? given[i] : LAB[id].start?.[k] || all[0]]));
+  LAB.settings = (id, given = []) => ({ ...LAB[id].fixed, ...Object.fromEntries(Object.entries(LAB[id].set).map(([k, all], i) => [k, all.includes(given[i]) ? given[i] : LAB[id].start?.[k] || all[0]])) });
 }

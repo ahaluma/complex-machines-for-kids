@@ -191,3 +191,4 @@ button[aria-disabled='true'] { background: var(--bg); color: var(--ink); border-
 @media (max-width: 899px) and (min-height: 640px) { #stage { position: sticky; top: 0; z-index: 1 } .say, #panel .row, #panel .row button { scroll-margin-top: 66vw } }
 @media (max-width: 420px) { .card { grid-template-columns: 96px minmax(0, 1fr) } }
 @media (min-width: 900px) { main { grid-template: 1fr / minmax(0, 1.25fr) minmax(360px, 1fr) } #stage { align-items: center; position: sticky; top: 0; height: 100vh } #scene { max-width: none } #panel { padding-top: 48px } #panel > :first-child { margin-top: auto } }
+#panel .page { margin: 0; font-weight: 800; opacity: .75 }
