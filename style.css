@@ -77,6 +77,7 @@ h2 { font: 800 25px/var(--tight, 1.15) var(--title); margin: 12px 0 0 }
 .bars i { height: 16px; border-radius: 5px; border: 2px solid var(--line) }
 .bars .you { background: #ff8a5c }
 .bars .load { background: #7fe0b0 }
+.bars .time { background: #ffd76a }
 nav { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 6px }
 nav .dots { flex: 1; display: flex; gap: 8px; justify-content: center }
 nav i { width: 12px; height: 12px; flex: none; border-radius: 50%; border: 2.5px solid var(--line) }

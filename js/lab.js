@@ -1,7 +1,8 @@
 // The lab: one simple machine at a time, always with the same stone, so that settings can be compared.
 // gain(set) says how much stronger the push arrives than it went in. The way shrinks by just as much:
 // the page shows both only as bars. For the wedge and the screw the order of the settings is right,
-// but a real screw helps far more than its bars could show.
+// but a real screw helps far more than its bars could show. Optional: weight(set) for a heavier load,
+// way(set) and time(set) for their bars, unit for the length of the bars.
 const LAB = {};
 {
   const { TAU, at, pt, deg, swing, stage, label, hub, soft, gearwheel } = CLOSE;
@@ -136,12 +137,126 @@ const LAB = {};
     },
   };
 
+  const CW = '#ffc83a', CCW = '#a9d4ff';
+  /** Which way a wheel turns: a bent arrow above it. dir 1 is clockwise. The two ways have their own colours. */
+  const way = (x, y, r, dir) => {
+    const a = UP - dir * 0.75, b = UP + dir * 0.75, tip = at(x, y, r, b), back = at(x, y, r, b - (dir * 11) / r), d = `M${pt(at(x, y, r, a))}A${r} ${r} 0 0 ${dir > 0 ? 1 : 0} ${pt(tip)}M${pt([back[0] + 7 * Math.cos(b), back[1] + 7 * Math.sin(b)])}L${pt(tip)}L${pt([back[0] - 7 * Math.cos(b), back[1] - 7 * Math.sin(b)])}`;
+    return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${dir > 0 ? CW : CCW}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  };
+  /** A motor seen from the front, its shaft at (x, y) */
+  const motor = (x, y, r = 34) => `<path d="M${x - r * 0.8} ${y + r * 0.7}h${r * 1.6}l6 ${r * 0.55}h${-r * 1.6 - 12}z" fill="#5b6794" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#steel)" stroke="${INK}" stroke-width="3.5"/>${[0, 1, 2, 3].map((i) => { const p = at(x, y, r * 0.8, 0.785 + (i * TAU) / 4); return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="${INK}"/>`; }).join('')}`;
+  /** The turn of a gear with n teeth that is pushed by one with k teeth on its left, turned by rot */
+  const meshed = (rot, k, n) => Math.PI + Math.PI / n - (rot * k) / n;
+
+  const ROW = { two: 0, three: 1, four: 2 };
+  LAB.train = {
+    set: { count: ['two', 'three', 'four'], last: ['small', 'middle', 'big'], drive: ['motor', 'crank'] },
+    start: { count: 'three', last: 'middle' },
+    gain: ({ last }) => TEETH[last] / TEETH.middle,
+    effects: (s, g) => [...bigger(g), ...(ROW[s.count] % 2 ? [] : ['turn'])],
+    says: (s) => [ROW[s.count] % 2 ? 'odd' : 'even', s.last],
+    draw(q, w, s) {
+      const m = 5, n = [TEETH.middle, ...Array(ROW[s.count]).fill(12), TEETH[s.last]], wide = n.reduce((sum, k) => sum + k * m, 0), y = 104;
+      let x = 200 - wide / 2, rot = q * 1.3, out = '', arrows = '', first = 0, end = 0;
+      n.forEach((k, i) => {
+        const r = (k * m) / 2;
+        x += r; if (i) rot = meshed(rot, n[i - 1], k); else first = x;
+        end = x;
+        out += gearwheel(x, y, k, m, rot, i === 0 ? 'url(#gold)' : i === n.length - 1 ? 'url(#steel)' : '#8f7fd0') + hub(x, y, 7);
+        arrows += way(x, y, r + 15, i % 2 ? -1 : 1);
+        x += r;
+      });
+      const H = at(first, y, 26, q * 1.3), near = end - first < 110;
+      return stage(`${s.drive === 'motor' ? motor(first, y, 46) : ''}${out}${arrows}${s.drive === 'crank' ? `${beam(`M${first} ${y}L${pt(H)}`, 6, '#ff5a36')}${hub(first, y, 6)}${fist(H[0], H[1] - 6, Math.PI)}` : ''}
+        <text class="tag" x="${near ? 186 : first}" y="206" text-anchor="${near ? 'end' : 'middle'}">${w.first}</text><text class="tag" x="${near ? 204 : end}" y="${s.last === 'big' ? 190 : 206}" text-anchor="${near ? 'start' : 'middle'}">${w.last}</text>`);
+    },
+  };
+
+  const DISC = { small: 22, middle: 40, big: 62 };
+  LAB.belt = {
+    set: { run: ['open', 'crossed'], other: ['small', 'middle', 'big'] },
+    start: { run: 'crossed', other: 'big' },
+    gain: ({ other }) => DISC[other] / DISC.middle,
+    effects: (s, g) => [...bigger(g), ...(s.run === 'crossed' ? ['turn'] : [])],
+    says: (s) => [s.run, s.other],
+    draw(q, w, s) {
+      const r = DISC.middle, R = DISC[s.other], P = [96, 104], B = [292, 104], D = B[0] - P[0], a = q * 1.4, cross = s.run === 'crossed', b = ((cross ? -1 : 1) * a * r) / R;
+      const k = Math.acos((cross ? r + R : r - R) / D);
+      // Along the belt: over the first wheel clockwise, then to the second one
+      const path = cross
+        ? `M${pt(at(...P, r, k))}A${r} ${r} 0 1 1 ${pt(at(...P, r, -k))}L${pt(at(...B, R, Math.PI - k))}A${R} ${R} 0 1 0 ${pt(at(...B, R, Math.PI + k))}z`
+        : `M${pt(at(...P, r, k))}A${r} ${r} 0 ${k < TAU / 4 ? 1 : 0} 1 ${pt(at(...P, r, -k))}L${pt(at(...B, R, -k))}A${R} ${R} 0 ${k > TAU / 4 ? 1 : 0} 1 ${pt(at(...B, R, k))}z`;
+      const disc = (C, rad, rot, fill) => `<circle cx="${C[0]}" cy="${C[1]}" r="${rad}" fill="${fill}" stroke="${INK}" stroke-width="3"/>${[0, 1, 2].map((i) => `<path d="M${pt(C)}L${pt(at(...C, rad * 0.76, rot + (i * TAU) / 3))}" stroke="${i ? '#fff' : '#ff5a36'}" stroke-width="5" stroke-linecap="round" ${i ? 'opacity=".6"' : ''}/>`).join('')}${hub(...C, 7)}`;
+      return stage(`${motor(P[0], P[1], 50)}${disc(P, r, a, 'url(#gold)')}${disc(B, R, b, 'url(#steel)')}<path d="${path}" fill="none" stroke="#0c1020" stroke-width="9" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="#ff9a7d" stroke-width="4" stroke-dasharray="11 7" stroke-dashoffset="${(-a * r).toFixed(1)}"/>
+        ${way(...P, 66, 1)}${way(...B, R + 18, cross ? -1 : 1)}<text class="tag" x="${P[0]}" y="206" text-anchor="middle">${w.first}</text><text class="tag" x="${B[0]}" y="206" text-anchor="middle">${w.last}</text>${soft(w.belt, 192, 184)}`);
+    },
+  };
+
+  // A motor that always turns at the same speed. Pairs of wheels and a second rope make it stronger and slower.
+  const PAIRS = { none: 0, one: 1, two: 2 };
+  LAB.works = {
+    set: { pairs: ['none', 'one', 'two'], ropes: ['one', 'two'], load: ['light', 'heavy'] },
+    start: { pairs: 'one', ropes: 'two', load: 'heavy' },
+    unit: 11,
+    gain: ({ pairs, ropes }) => 2 ** PAIRS[pairs] * (ropes === 'two' ? 2 : 1),
+    weight: ({ load }) => (load === 'heavy' ? 4 : 1),
+    time(s) { return this.gain(s) < this.weight(s) ? 0 : this.gain(s); },
+    effects: (s, g) => [...bigger(g), ...(s.ropes === 'two' ? ['share'] : [])],
+    says(s) { const g = this.gain(s); return [g < this.weight(s) ? 'stuck' : g === 1 ? 'quick' : g < 4 ? 'steady' : 'slow', ...(s.ropes === 'two' ? ['rope'] : [])]; },
+    draw(q, w, s) {
+      const g = this.gain(s), stuck = g < this.weight(s), n = PAIRS[s.pairs], need = 0.8 * g, u = (((q % (need + 1.3)) + need + 1.3) % (need + 1.3)), k = Math.min(1, u / need), m = 5, Y = 62, X = 236;
+      const turned = stuck ? 0.05 * Math.sin(q * 40) : 3.2 * g * k, drumTurn = turned / 2 ** n, up = stuck ? 0.8 * Math.sin(q * 40) : 45 * k, foot = 203 - up, dir = n % 2 ? 1 : -1;
+      const motorTurn = dir * drumTurn * 2 ** n;
+      let wheels = '', rot = motorTurn, x = X - 60 * n; const mx = x;
+      if (n) wheels += gearwheel(x, Y, 8, m, rot, 'url(#gold)') + hub(x, Y, 6);
+      for (let i = 0; i < n; i++) { rot = meshed(rot, 8, 16); x += 60; wheels += gearwheel(x, Y, 16, m, rot, 'url(#steel)'); if (i < n - 1) wheels += gearwheel(x, Y, 8, m, rot, 'url(#gold)') + hub(x, Y, 6); }
+      const rx = X + 15, two = s.ropes === 'two', sx = two ? rx + 15 : rx, stones = this.weight(s) > 1 ? `${stone(sx - 23, foot)}${stone(sx + 23, foot)}${stone(sx, foot - 26)}` : stone(sx, foot), top = foot - (this.weight(s) > 1 ? 58 : 32);
+      const line = two ? `M${rx} ${Y}V${top - 14}A15 15 0 0 0 ${rx + 30} ${top - 14}V4` : `M${rx} ${Y}V${top}`;
+      const clock = `<circle cx="356" cy="62" r="27" fill="#fff" stroke="${INK}" stroke-width="3.5"/>${!stuck && k > 0 ? (() => { const f = Math.min(0.999, (u < need ? u : need) / 6.6), p = at(356, 62, 22, UP + f * TAU); return `<path d="M356 62V40A22 22 0 ${f > 0.5 ? 1 : 0} 1 ${pt(p)}z" fill="${YOU}"/><path d="M356 62L${pt(p)}" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`; })() : `<path d="M356 62V42" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`}`;
+      return stage(`${FLOOR}<path d="M20 -40H310V4H20z" fill="#8a93ad" stroke="${INK}" stroke-width="3"/>${motor(mx, Y, 30)}${wheels}${rope(line)}<circle cx="${X}" cy="${Y}" r="15" fill="#d99a5b" stroke="${INK}" stroke-width="3"/><path d="M${X} ${Y}L${pt(at(X, Y, 12, -drumTurn))}" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>${hub(X, Y, 5)}
+        ${two ? `<circle cx="${rx + 15}" cy="${top - 14}" r="12" fill="url(#red)" stroke="${INK}" stroke-width="3"/>${hub(rx + 15, top - 14, 4)}` : ''}${stones}${clock}
+        <text class="tag" x="${mx - 38}" y="67" text-anchor="end">${w.motor}</text>${n ? label(w.wheel1, n > 1 ? 76 : 120, 142, X - 60 * (n - 1) - 12, 92) : ''}${n > 1 ? label(w.wheel2, 150, 180, X - 16, 92) : ''}<text class="tag" x="356" y="112" text-anchor="middle">${w.time}</text>`);
+    },
+  };
+
+  const SPLIT = { one: 1, two: 2, three: 3 };
+  LAB.split = {
+    set: { count: ['one', 'two', 'three'] },
+    start: { count: 'three' },
+    gain: ({ count }) => 1 / SPLIT[count],
+    way: () => 1,
+    effects: (s) => (s.count === 'one' ? ['same', 'turn'] : ['share', 'turn']),
+    says: (s) => [s.count],
+    draw(q, w, s) {
+      const k = SPLIT[s.count], m = 5, n = 14, r = (n * m) / 2, C = [200, 128], a = q * 1.2, spots = [0, Math.PI, UP].slice(0, k);
+      return stage(`${motor(...C, 46)}${gearwheel(...C, n, m, a, 'url(#gold)')}${hub(...C, 8)}${spots.map((d) => {
+        const P = at(...C, 2 * r, d), f = 1 / k, [side, to] = d === UP ? [[P[0] + 16, P[1] - 50], Math.PI] : d ? [[P[0] - 52, P[1] - 16], DOWN] : [[P[0] + 52, P[1] + 16], UP];
+        return `${gearwheel(...P, n, m, 2 * d + Math.PI + Math.PI / n - a, 'url(#steel)')}${hub(...P, 7)}${d === UP ? '' : way(...P, r + 16, -1)}${push(...side, to, f * 1.1, LOAD)}`;
+      }).join('')}${k === 3 ? '' : way(...C, 58, 1)}<text class="tag" x="200" y="216" text-anchor="middle">${w.motor}</text>`);
+    },
+  };
+
+  const PIN = { short: 14, middle: 28, long: 44 };
+  LAB.crank = {
+    set: { pin: ['short', 'middle', 'long'] },
+    start: { pin: 'middle' },
+    gain: ({ pin }) => PIN.middle / PIN[pin],
+    effects: (s, g) => [...bigger(g), 'turn'],
+    says: (s) => [s.pin],
+    draw(q, w, s) {
+      const r = PIN[s.pin], C = [104, 100], a = q * 1.6, H = at(...C, r, a), x = H[0] + Math.sqrt(118 ** 2 - (C[1] - H[1]) ** 2), g = this.gain(s), right = Math.sin(a) < 0, mid = C[0] + 118;
+      return stage(`${motor(...C, 66)}<circle cx="${C[0]}" cy="${C[1]}" r="54" fill="url(#gold)" stroke="${INK}" stroke-width="3.5"/><circle cx="${C[0]}" cy="${C[1]}" r="${r}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>${hub(...C, 8)}
+        <path d="M172 76H344M172 124H344" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M172 76H344M172 124H344" stroke="#8a93ad" stroke-width="4" stroke-linecap="round"/><path d="M${(x - 18).toFixed(1)} 82h64v36h-64z" fill="url(#red)" stroke="${INK}" stroke-width="3.5"/>${beam(`M${pt(H)}L${pt([x, C[1]])}`, 8, '#d7deec')}${hub(...H, 7)}${hub(x, C[1], 6)}
+        ${push(right ? mid - 14 : mid + 42, 152, right ? 0 : Math.PI, Math.min(1.6, g) * 0.9, LOAD)}<path d="M${mid - r} 182H${mid + r}M${mid - r} 175v14M${mid + r} 175v14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>${soft(w.path, mid, 210)}${way(...C, 78, 1)}${label(w.rod, 196, 34, (H[0] + x) / 2, (H[1] + C[1]) / 2)}<text class="tag" x="316" y="54" text-anchor="middle">${w.slider}</text><text class="tag" x="${C[0]}" y="216" text-anchor="middle">${w.motor}</text>`);
+    },
+  };
+
   /** The four questions about the push, each with experiments that show it. */
   LAB.QUESTIONS = {
-    more: ['lever/near', 'pulley/four', 'ramp/flat', 'axle/wide', 'screw/fine', 'gears/small/big/chain'],
-    less: ['lever/far', 'axle/tiny', 'gears/big/small/chain'],
-    turn: ['pulley/one', 'lever/middle', 'wedge/middle', 'gears/middle/middle/teeth'],
-    share: ['pulley/four', 'wedge/wide'],
+    more: ['lever/near', 'pulley/four', 'ramp/flat', 'axle/wide', 'screw/fine', 'gears/small/big/chain', 'works/two/two/heavy'],
+    less: ['lever/far', 'axle/tiny', 'gears/big/small/chain', 'crank/long'],
+    turn: ['pulley/one', 'lever/middle', 'wedge/middle', 'gears/middle/middle/teeth', 'train/two/middle/motor', 'belt/crossed/middle', 'crank/middle'],
+    share: ['pulley/four', 'wedge/wide', 'split/three'],
   };
   /** Which parts of the machines above can be tried out here. */
   LAB.PARTS = {
@@ -149,6 +264,7 @@ const LAB = {};
     'barrow/lever': 'lever', 'barrow/ramp': 'ramp', 'barrow/bolt': 'screw', 'scissors/lever': 'lever', 'scissors/wedge': 'wedge', 'scissors/bolt': 'screw',
     'crane/pulley': 'pulley', 'crane/drum': 'axle', 'crane/gears': 'gears', 'crane/balance': 'lever', 'toy/key': 'axle', 'toy/gears': 'gears/big/small/teeth',
     'ecar/gears': 'gears/small/big/teeth', 'ebike/crank': 'axle',
+    'engine/steam': 'crank', 'engine/diesel': 'crank', 'clock/gears': 'gears/small/big/teeth',
   };
   LAB.ids = Object.keys(LAB).filter((k) => LAB[k].draw);
   /** Settings from an address such as lever/near. Anything missing takes its first or start value. */
