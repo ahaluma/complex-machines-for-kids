@@ -3,7 +3,7 @@
 Showing kids aged 6 to 10 how complex machines work, using the simplest examples. Each story opens
 up one real machine. So far: a bicycle (`#bike`), a wheelbarrow (`#barrow`), scissors
 (`#scissors`), a crane (`#crane`), electricity generators and batteries
-(`#power`), steam, diesel, jet and rocket engines (`#engine`), a wind-up car (`#toy`), a battery car
+(`#power`), what electricity can do (`#use`), steam, diesel, jet and rocket engines (`#engine`), a wind-up car (`#toy`), a battery car
 (`#ecar`), an electric bicycle (`#ebike`) and a "forever machine" to bust (`#forever`).
 
 Open `index.html` in a browser. There is nothing to install or build. `node --test` checks the texts.
@@ -20,13 +20,14 @@ the notebook. Guessing first, trying it and then finding out why comes from
 [think-lab](https://github.com/ahaluma/think-lab).
 
 The battery car and the electric bicycle grew out of the wind-up car and the bicycle (`grew` in their
-files). They reuse the older drawings (`shared`) and tell what stayed and what is new.
+files), and `#use` follows the generators the same way. They reuse the older drawings (`shared`) and tell what stayed and what is new.
 
 ### Links between machines and their energy source
 
 At the end of "first push", a machine links to its source in `#power`, and every source there links
 back. The links follow from the machine's `trail` (`SOURCE` in `js/app.js`), so a new machine gets
-them by itself. Addresses: `#power/wind` opens one source, `#crane/push` a machine's first push.
+them by itself. A helper can also point to
+other machines with the same part (`also` in `js/use.js`). Addresses: `#power/wind` opens one source, `#crane/push` a machine's first push.
 
 ### Lab
 
@@ -54,7 +55,7 @@ German is the first language. English and Nepali are planned.
 ## Files
 
 - `js/app.js`: the story engine, the same for every machine and language
-- `js/bike.js`, `js/barrow.js`, `js/scissors.js`, `js/crane.js`, `js/power.js`, `js/engine.js`, `js/toy.js`, `js/ecar.js`, `js/ebike.js`, `js/forever.js`: pictures and movement of one machine
+- `js/bike.js`, `js/barrow.js`, `js/scissors.js`, `js/crane.js`, `js/power.js`, `js/use.js`, `js/engine.js`, `js/toy.js`, `js/ecar.js`, `js/ebike.js`, `js/forever.js`: pictures and movement of one machine
 - `js/lab.js`: the experiments in the lab
 - `js/closeup.js`: tools for the moving close-ups of parts
 - `js/bikeparts.js`: the moving close-ups of the bicycle parts
