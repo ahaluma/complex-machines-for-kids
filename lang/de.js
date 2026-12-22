@@ -895,6 +895,7 @@ LANG.de = {
     forever: {
       name: 'Für-immer-Maschine',
       scene: 'Ein Erfinder neben einem Rad mit Kugeln auf einem Tisch',
+      board: { battery: 'Batterie', current: 'Strom', motor: 'Motor', wheel: 'Rad', push: 'Schubs', warm: 'zu Wärme geworden' },
       intro: { title: 'Läuft diese Maschine wirklich für immer?', text: ['Auf dem Jahrmarkt ruft ein Erfinder: „Kommt und staunt! Mein Rad dreht sich für immer, ganz ohne Schubs!“ So eine Maschine heißt Perpetuum Mobile.', 'Hm. Du kennst dich mit Maschinen aus. Glaubst du ihm? Schau lieber genau nach!'] },
       push: {
         title: 'Woher kommt der Schubs?',
@@ -934,12 +935,12 @@ LANG.de = {
         meet: 'Da wartet schon die Reibung, unsere kleine Diebin. Sie nimmt sich bei jeder Runde ein bisschen Schwung. Der rote Balken zeigt, wie lange sich das Rad dreht.',
         after: { oil: 'Schön lange! Öl macht es der Diebin schwer. Aber die Luft und die Achse bremsen trotzdem. Probier noch eins.', squeak: 'Quietsch, aus! Der Schwung wurde ganz schnell zu Geräusch und Wärme. Probier noch eins.', glass: 'Am längsten von allen, denn hier bremst keine Luft. Die Achse reibt aber immer noch. Probier noch eins.' },
         right: 'Richtig geraten!', surprise: 'Überraschung!',
-        done: 'Keins dreht sich für immer. Im Weltall gibt es fast keine Luft, da gleitet alles sehr, sehr lange weiter. Aber willst du damit eine Lampe leuchten lassen, nimmst du Schwung weg, und es wird langsamer. Umsonst gibt es keinen Schubs, nirgendwo.',
+        done: 'Keins dreht sich für immer. Ein einziger Schubs am Anfang reicht nicht, denn bei jeder Runde wird etwas davon zu Wärme. Im Weltall gibt es fast keine Luft, da gleitet alles sehr, sehr lange weiter. Aber willst du damit eine Lampe leuchten lassen, nimmst du Schwung weg, und es wird langsamer. Umsonst gibt es keinen Schubs, nirgendwo.',
       },
       book: {
         title: 'Alle Tricks entlarvt, Maschinen-Detektiv!',
-        items: [['Erste Regel: Schubs kommt nie aus dem Nichts.', 'Er wechselt nur sein Kostüm, zum Beispiel von Höhe zu Tempo und von Tempo zu Wärme.'], ['Zweite Regel: Die Diebin nimmt immer etwas.', 'Darum wird jede Maschine langsamer, wenn kein neuer Schubs dazukommt.'], ['Und wenn etwas doch nicht aufhört?', 'Dann such die versteckte Quelle!']],
-        home: 'Probier es zu Hause: Lass eine Murmel vom Rand einer runden Schüssel hinunterrollen. Wie hoch kommt sie auf der anderen Seite? Und beim nächsten Mal?',
+        items: [['Erste Regel: Schubs kommt nie aus dem Nichts.', 'Er wechselt nur sein Kostüm, zum Beispiel von Höhe zu Tempo und von Tempo zu Wärme.'], ['Zweite Regel: Die Diebin nimmt immer etwas.', 'Bei jedem Kostümwechsel wird ein Stück Schubs zu Wärme. Die Wärme ist noch da, aber der Maschine hilft sie nicht mehr. Kommt kein neuer Schubs dazu, bleibt jede Maschine irgendwann stehen.'], ['Dritte Regel: Ohne Energie läuft keine Maschine.', 'Energie ist das Erwachsenenwort für Schubs. Sieht es aus, als liefe etwas ganz ohne? Dann such die versteckte Quelle!'], ['Wozu brauchen wir Maschinen?', 'Stell dir einen Tag ohne sie vor: Wasser vom Brunnen schleppen, alle Wäsche mit der Hand waschen, jeden Weg zu Fuß gehen. Mit Maschinen ist unser Leben viel leichter.'], ['Warum sparen wir Energie?', 'Jeden Schubs muss jemand holen: aus Sonne, Wind, Wasser oder Brennstoff. Das macht Mühe und oft auch Abgase. Darum nehmen wir nur so viel, wie wir wirklich brauchen.']],
+        home: 'Werde Energie-Detektiv! Geh mit einem Erwachsenen durch die Wohnung: Wo brennt Licht, obwohl niemand da ist? Was läuft, obwohl es gerade keiner braucht? Macht es zusammen aus.',
       },
     },
     car: {

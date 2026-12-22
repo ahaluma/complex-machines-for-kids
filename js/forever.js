@@ -58,6 +58,16 @@
     },
   };
 
+  /** The way of the push from the hidden battery to the wheel. The bars stay equally long: what the push loses is warmth. */
+  function board() {
+    const b = (k) => t(`machines.forever.board.${k}`), LEFT = { battery: 1, current: 0.92, motor: 0.68, wheel: 0.5 }, PICS = { battery: TRAIL.battery, current: TRAIL.plug, motor: TRAIL.motor };
+    const key = (x, color, k) => `<rect x="${x}" y="219" width="14" height="14" rx="3" fill="${color}" stroke="${INK}" stroke-width="2"/><text x="${x + 21}" y="231">${b(k)}</text>`;
+    return `<rect x="-900" y="-900" width="2200" height="2400" fill="#fff4d6"/>${Object.entries(LEFT).map(([k, left], i) => {
+      const x = 53 + i * 98, cut = 96 + 92 * (1 - left);
+      return `${PICS[k] ? `<g transform="translate(${x - 27} 8) scale(.9)">${PICS[k]}</g>` : ballwheel(x, 35, 29, 0.2)}<path d="M${x - 20} 96h40v92h-40z" fill="#7fe0b0"/><path d="M${x - 20} 96h40V${cut}h-40z" fill="#ff8a5c"/><rect x="${x - 20}" y="96" width="40" height="92" fill="none" stroke="${INK}" stroke-width="3"/>${left < 1 ? `<path d="M${x - 20} ${cut}h40" stroke="${INK}" stroke-width="2"/>` : ''}<text x="${x}" y="86" text-anchor="middle">${b(k)}</text>${i < 3 ? `<path d="M${x + 38} 142h20m-7-7l7 7l-7 7" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>` : ''}`;
+    }).join('')}${key(96, '#7fe0b0', 'push')}${key(206, '#ff8a5c', 'warm')}`;
+  }
+
   MACHINES.forever = {
     closeups,
     helpers: [{ id: 'wheel', at: [205, 58], pic: PIC.board }, { id: 'magnet', at: [150, 158], pic: PIC.shoe }, { id: 'motor', at: [230, 192], pic: PIC.torch }],
@@ -67,6 +77,7 @@
     grounds: ['oil', 'squeak', 'glass'],
     pose(S) { return { s: 1, rot: 0.2, lift: 0, open: 1, ph: 0, left: 0, bag: 0 }; },
     draw(S, V, spots) {
+      if (S.step === 5) return board();
       const pin = S.step === 3 && S.round === 'wind', roll = S.step === 4, glass = roll && S.land === 'glass';
       let s = '';
       for (let x = -880; x < 1300; x += 80) s += `<path d="M${x} -900h40V205h-40z" fill="#ff9a86"/>`;
