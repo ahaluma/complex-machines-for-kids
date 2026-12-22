@@ -9,7 +9,7 @@ const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(
 const files = readdirSync(new URL('lang/', root)).filter((f) => f.endsWith('.js'));
 // The same scripts in the same order as the page, without the engine, which needs a browser.
 const code = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]).filter((f) => f !== 'js/app.js').map(read).join('\n');
-const { LANG, MACHINES, EXTRAS, LAB } = vm.runInNewContext(`${code}\n;({ LANG, MACHINES, EXTRAS, LAB })`);
+const { LANG, MACHINES, EXTRAS, LAB, MAP, WAYS } = vm.runInNewContext(`${code}\n;({ LANG, MACHINES, EXTRAS, LAB, MAP, WAYS })`);
 
 const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'string' ? [[at + k, v]] : flat(v, `${at}${k}.`)));
 const de = new Map(flat(LANG.de));
@@ -55,6 +55,25 @@ test('every experiment in the lab has words and a clean drawing for all settings
     const [m, h] = part.split('/');
     assert.ok(MACHINES[m].helpers.some((x) => x.id === h) && LAB.ids.includes(p.split('/')[0]), part);
   }
+});
+
+test('the map shows every place once, with words and valid ways', () => {
+  const w = LANG.de.map, all = ['lab', ...Object.keys(MACHINES)], same = (a, b) => assert.deepEqual([...a].sort(), [...b].sort());
+  same(MAP.road, all);
+  same(Object.keys(w.places), all);
+  same(Object.keys(MAP.legend), Object.keys(w.legend));
+  for (const L of [MAP.wide, MAP.tall]) {
+    same(Object.keys(L.at), all);
+    same(Object.keys(L.names), Object.keys(w.lands));
+    for (const k of all) assert.doesNotMatch(MAP.ground(L) + MAP.shortcuts(L, k, WAYS.near(k, all)), /undefined|NaN/);
+  }
+  for (const k of all) {
+    if (k !== 'forever') assert.ok(WAYS.near(k).length, `${k} leads nowhere`);
+    for (const x of WAYS.near(k, all)) assert.ok(WAYS.near(x, all).includes(k), `${k} ${x}`);
+  }
+  // The forever machine keeps its secret until the case is solved
+  assert.equal(WAYS.near('forever').length, 0);
+  assert.ok(!WAYS.near('power').includes('forever') && WAYS.near('forever', ['forever']).includes('power'));
 });
 
 test('every machine has words for all of its parts', () => {
