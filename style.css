@@ -1,0 +1,51 @@
+:root { color-scheme: light dark; --bg: light-dark(#fff, #1b2140); --ink: light-dark(#1b2140, #f6f3ea); --soft: light-dark(#fff1c2, #343b66); --line: light-dark(#1b2140, #8d97c9); --go: #ffc83a; --body: Nunito, 'Mukta', system-ui, sans-serif; --title: 'Baloo 2', Nunito, system-ui, sans-serif; }
+:root[data-theme='light'] { color-scheme: light }
+:root[data-theme='dark'] { color-scheme: dark }
+/* Baloo 2 and Mukta both have Devanagari letters. Those need more room above and below. */
+:root:lang(ne) { --lead: 1.75; --tight: 1.35 }
+* { box-sizing: border-box; min-width: 0 }
+html, body { height: 100% }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 500 17px/var(--lead, 1.5) var(--body); overflow-x: clip }
+h1 { font: 800 clamp(31px, 6vw, 44px)/var(--tight, 1.05) var(--title); margin: 0; text-wrap: balance; hyphens: auto; overflow-wrap: break-word }
+p { margin: 0; max-width: 60ch }
+button { font: 800 17px/var(--tight, 1.25) var(--body); color: var(--ink); background: var(--bg); border: 2.5px solid var(--line); border-radius: 14px; min-height: 48px; padding: 8px 16px; cursor: pointer; text-align: start }
+button:focus-visible, [role='button']:focus-visible { outline: 4px solid #2456b8; outline-offset: 2px }
+button.go { background: var(--go); color: #1b2140; border-color: #1b2140 }
+button:disabled { opacity: .45; cursor: default }
+button[aria-pressed='true'] { background: var(--soft) }
+.row { display: flex; flex-wrap: wrap; gap: 10px }
+text { font: 800 13px var(--body); fill: #1b2140 }
+.spot { cursor: pointer }
+
+.shelf main, .story #shelf { display: none }
+#shelf { min-height: 100%; background: #8fd3f4; color: #1b2140; padding: clamp(28px, 6vw, 64px) max(5vw, 16px) }
+#shelf header { max-width: 1080px; margin: 0 auto; display: grid; gap: 14px }
+#shelf h1 { font-size: clamp(44px, 9vw, 76px) }
+#shelf p { font-size: 19px }
+#shelf ul { max-width: 1080px; margin: 28px auto 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px }
+#shelf li button { width: 100%; padding: 0; overflow: hidden; background: #fff; color: #1b2140; border-color: #1b2140; display: block }
+#shelf li svg { display: block; width: 100%; border-bottom: 2.5px solid #1b2140 }
+#shelf li span { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding: 12px 18px }
+#shelf li b { font: 800 26px/var(--tight, 1.15) var(--title) }
+#shelf small { font-size: 15px; background: var(--go); border-radius: 8px; padding: 2px 10px }
+
+main { min-height: 100%; display: grid; grid-template-rows: auto 1fr }
+#stage { background: #8fd3f4; overflow: hidden; display: grid; align-items: end; justify-items: center }
+#scene { display: block; width: 100%; max-width: 620px; overflow: visible }
+#panel { padding: 18px max(5vw, 16px) 28px; width: 100%; max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px }
+.say { background: var(--soft); border-radius: 14px; padding: 12px 16px }
+.card { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 14px; align-items: center }
+.card svg { width: 100%; background: #fff; border-radius: 10px }
+.card b, .book b { font: 800 21px/var(--tight, 1.15) var(--title); display: block }
+.trail { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none }
+.trail li { display: grid; justify-items: center; width: 78px; font-weight: 800; font-size: 14px; text-align: center }
+.trail svg { width: 60px; height: 60px }
+.book { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none }
+nav { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 6px }
+nav .dots { flex: 1; display: flex; gap: 8px; justify-content: center }
+nav i { width: 12px; height: 12px; flex: none; border-radius: 50%; border: 2.5px solid var(--line) }
+nav i.on { background: var(--go) }
+#hear { align-self: start; font-size: 15px; min-height: 44px }
+@media (max-width: 899px) and (min-height: 600px) { #stage { position: sticky; top: 0; z-index: 1 } }
+@media (max-width: 420px) { .card { grid-template-columns: 96px minmax(0, 1fr) } nav .dots { gap: 5px } }
+@media (min-width: 900px) { main { grid-template: 1fr / minmax(0, 1.25fr) minmax(360px, 1fr) } #stage { align-items: center } #scene { max-width: none } #panel { padding-block: 48px; justify-content: center } nav { margin-top: 12px } }
