@@ -39,13 +39,13 @@ text { font: 800 13px var(--body); fill: #1b2140 }
 #shelf li b { font: 800 26px/var(--tight, 1.15) var(--title) }
 #shelf small { font-size: 15px; background: var(--go); border-radius: 8px; padding: 2px 10px }
 
-#extras { max-width: 1080px; margin: 56px auto 0; display: grid; gap: 14px; justify-items: start }
-#extras h2 { font: 800 clamp(29px, 5vw, 40px)/var(--tight, 1.1) var(--title); margin: 0; hyphens: auto; overflow-wrap: anywhere }
-#extras ol { width: 100%; margin: 10px 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 24px }
-#extras li svg { width: 120px; display: block; border: 0 }
-#extras h3 { font: 800 23px/var(--tight, 1.15) var(--title); margin: 8px 0 2px }
-#extras li p { font-size: 17px }
-#extras button { background: #fff; color: #1b2140; border-color: #1b2140 }
+#shelf .extras { max-width: 1080px; margin: 56px auto 0; display: grid; gap: 14px; justify-items: start }
+#shelf .extras h2 { font: 800 clamp(29px, 5vw, 40px)/var(--tight, 1.1) var(--title); margin: 0; hyphens: auto; overflow-wrap: anywhere }
+#shelf .extras ol { width: 100%; margin: 10px 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 24px }
+#shelf .extras li svg { width: 120px; display: block; border: 0 }
+#shelf .extras h3 { font: 800 23px/var(--tight, 1.15) var(--title); margin: 8px 0 2px }
+#shelf .extras li p { font-size: 17px }
+#shelf .extras button { background: #fff; color: #1b2140; border-color: #1b2140 }
 
 main { min-height: 100%; display: grid; grid-template-rows: auto 1fr }
 #stage { background: #8fd3f4; overflow: hidden; display: grid; align-items: end; justify-items: center }
