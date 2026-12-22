@@ -151,11 +151,12 @@ LANG.de = {
     title: 'Für Eltern', card: 'Worum es hier geht und wie Sie Ihr Kind begleiten.',
     lead: 'Schön, dass Sie hier sind! „Aufgemacht!“ zeigt Kindern, dass Maschinen keine Zauberei sind. In jeder steckt eine Mannschaft aus einfachen Helfern, und irgendwoher kommt immer ein erster Schubs.',
     parts: [
+      ['Kein Lehrplan', 'Die Themen habe ich selbst ausgesucht. Sie folgen keinem Lehrplan, gehören zu keiner bestimmten Klasse und decken kein Schulfach ab. Die Auswahl ist auch nicht vollständig.', '„Aufgemacht!“ ersetzt also keinen Unterricht. Es ist zum Entdecken, Ausprobieren und Staunen da.'],
       ['Für welches Alter?', 'Die Geschichten sind für Kinder von 6 bis 10 Jahren gedacht. Mit 6 oder 7 klappt es am besten gemeinsam oder mit dem Knopf „Vorlesen“. Ab etwa 8 Jahren können viele Kinder allein lesen.', 'Manche Teile tragen das Schild „Für Neugierige“. Sie sind schwieriger. Es macht gar nichts, sie zu überspringen.'],
       ['Womit anfangen?', 'Ein guter Start ist die Schubkarre, die Schere oder das Fahrrad. Auf der Landkarte führt der gelbe Weg von einfach bis knifflig. Das Auto steht am Ende, denn dort kommt alles zusammen.'],
       ['So können Sie begleiten', 'Lassen Sie Ihr Kind zuerst raten. Falsch raten gehört dazu und verrät oft am meisten.', 'Drei Fragen passen zu jeder Maschine: Woher kam der erste Schubs? Welche Helfer haben ihn weitergegeben? Wo hat die Reibung etwas genommen?', 'Sie müssen die Antworten nicht kennen. „Das weiß ich auch nicht, wie finden wir es heraus?“ ist ein wunderbarer Satz.'],
       ['Versuche zu Hause', 'Alle Versuche kommen mit einfachen Dingen aus dem Haushalt aus. Bleiben Sie bitte dabei, wenn Wasser, Schnüre oder Kleinteile im Spiel sind. Steckdosen, heiße Dinge und scharfe Werkzeuge werden nur angeschaut.', 'Die Forscherkarten können Sie ausdrucken. Auf jeder ist Platz zum Malen und Schreiben.'],
-      ['Wie genau ist das alles?', 'Wir vereinfachen die Sprache und lassen Formeln und Zahlen weg. „Schubs“ steht für das, was Erwachsene Energie nennen. Die Reibung tritt als kleine Diebin auf, obwohl sie nichts verschwinden lässt: Sie macht aus dem Schubs Wärme und Geräusch.'],
+      ['Wie genau ist das alles?', 'Die Sprache ist stark vereinfacht, und Formeln und Zahlen fehlen mit Absicht. „Schubs“ steht für das, was Erwachsene Energie nennen. Die Reibung tritt als kleine Diebin auf, obwohl sie nichts verschwinden lässt: Sie macht aus dem Schubs Wärme und Geräusch.'],
       ['Ohne Internet', 'Haben Sie die Seite einmal mit Internet geöffnet, funktioniert sie danach auch ohne, zum Beispiel im Zug. Im Menü des Browsers können Sie sie zum Startbildschirm hinzufügen. Dann öffnet sie sich wie eine App.'],
     ],
   },
