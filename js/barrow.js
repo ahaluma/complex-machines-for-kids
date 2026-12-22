@@ -34,7 +34,6 @@
   // Pip sits on a swing above the load. His beak hangs at the same height for both places.
   const PIP = 87;
   const pip = (x, happy) => `<g transform="translate(${x} ${PIP})" stroke="${INK}" stroke-width="2"><path d="M-14 -30V-400M22 -30V-400" stroke="#8a5a34" stroke-width="2.5"/><path d="M-18 -30h44" stroke="#8a5a34" stroke-width="5"/><path d="M8 -34q26-22 22-44l-20 14z" fill="#2456b8"/><path d="M-9 -14Q-14 -36 6 -50q22 4 12 24q-8 16-18 18z" fill="#12a564"/><path d="M6 -40q14 4 8 20q-10-2-8-20z" fill="#ffc83a"/><circle cx="-3" cy="-17" r="10" fill="#12a564"/><path d="M-9 -10L-4 ${happy ? 0 : 1}L3 -8z" fill="#ff8a1f"/><circle cx="-5" cy="-19" r="2" fill="#fff"/></g>`;
-  const stock = (x, y, left) => `<g transform="translate(${x} ${y})"><rect x="-26" y="-7" width="52" height="13" rx="6.5" fill="#fff" stroke="${INK}" stroke-width="2.5"/><rect x="-23" y="-4" width="${46 * left}" height="7" rx="3.5" fill="#12a564"/><g transform="translate(-50 -13) scale(.42)">${TRAIL.apple}</g></g>`;
 
   MACHINES.barrow = {
     helpers: [{ id: 'lever', at: [-122, -26], pic: PIC.lift }, { id: 'wheel', at: [0, 0], pic: PIC.car }, { id: 'ramp', at: [-14, -28], pic: PIC.slide }, { id: 'bolt', at: [-60, -19], pic: PIC.jar }],
@@ -51,7 +50,7 @@
       if (S.step === 4) S.rolled.forEach((k) => { s += flag(130 + FAR[k], t(`machines.barrow.friction.flags.${k}`)); });
       s += `<g transform="translate(${V.x} 205) scale(${V.s}) translate(0 -${R})">${barrow(S, V, spots)}</g>`;
       if (S.step === 3 && S.round === 'high') s += pip(V.x + turn([LOAD[V.at] + 6, -50], V.tilt)[0] * V.s, V.bite);
-      if (S.step === 4) s += stock(210, 34, V.left) + thief(V.x + R + 14, 203, V.bag);
+      if (S.step === 4) s += stock('apple', 210, 34, V.left) + thief(V.x + R + 14, 203, V.bag);
       return s;
     },
     ride(S, V) {

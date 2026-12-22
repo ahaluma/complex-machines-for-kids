@@ -1,5 +1,5 @@
 // The story engine. Every machine has the same six parts: open it, first push, helpers, trade-off,
-// friction, notebook. A machine (js/bike.js, js/barrow.js) brings its pictures and movement, a
+// friction, notebook. A machine (such as js/bike.js) brings its pictures and movement, a
 // language (lang/*.js) brings the words. Nothing here is specific to one machine or language.
 {
   const $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;

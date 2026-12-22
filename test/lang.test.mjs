@@ -7,7 +7,8 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const files = readdirSync(new URL('lang/', root)).filter((f) => f.endsWith('.js'));
-const code = ['js/i18n.js', ...files.map((f) => `lang/${f}`), 'js/draw.js', 'js/bike.js', 'js/barrow.js'].map(read).join('\n');
+// The same scripts in the same order as the page, without the engine, which needs a browser.
+const code = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]).filter((f) => f !== 'js/app.js').map(read).join('\n');
 const { LANG, MACHINES } = vm.runInNewContext(`${code}\n;({ LANG, MACHINES })`);
 
 const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'string' ? [[at + k, v]] : flat(v, `${at}${k}.`)));
