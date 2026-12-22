@@ -33,7 +33,8 @@ other machines with the same part (`also` in `js/use.js`). `#power/compare` comp
 
 `#lab` lets children change one simple machine at a time and see when a push gets stronger, weaker,
 redirected or shared. Parts of the machines link to their experiment (`LAB.PARTS` in `js/lab.js`).
-Addresses can hold settings: `#lab/gears/small/big/chain`.
+Newer experiments join several parts: a row of gears, open and crossed belts, a motor with wheels and
+ropes, sharing a push, and a crank. Addresses can hold settings: `#lab/gears/small/big/chain`.
 
 ### Extras
 
