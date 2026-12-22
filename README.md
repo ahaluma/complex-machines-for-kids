@@ -3,7 +3,7 @@
 Showing kids aged 6 to 10 how complex machines work, using the simplest examples. Each story opens
 up one real machine. So far: a bicycle (`#bike`), a wheelbarrow (`#barrow`), scissors
 (`#scissors`), a crane (`#crane`), electricity generators and batteries
-(`#power`), what electricity can do (`#use`), the way of electricity from plant to socket (`#grid`), steam, diesel, jet and rocket engines (`#engine`), hydraulics (`#digger`), a wind-up car (`#toy`), a pendulum clock (`#clock`), a battery car
+(`#power`), what electricity can do (`#use`), the way of electricity from plant to socket (`#grid`), the role of the sun (`#sun`), steam, diesel, jet and rocket engines (`#engine`), hydraulics (`#digger`), a wind-up car (`#toy`), a pendulum clock (`#clock`), a battery car
 (`#ecar`), an electric bicycle (`#ebike`), a "forever machine" to bust (`#forever`) and a car (`#car`), where everything comes together.
 
 Open `index.html` in a browser. There is nothing to install or build. `node --test` checks the texts.
@@ -30,6 +30,10 @@ At the end of "first push", a machine links to its source in `#power`, and every
 back. The links follow from the machine's `trail` (`SOURCE` in `js/map.js`), so a new machine gets
 them by itself. A helper can also point to
 other machines with the same part (`also` in `js/use.js`). `#power/compare` compares the sources, with their limits. Addresses: `#power/wind` opens one source, `#crane/push` a machine's first push.
+
+Where a trail ends at the sun, a machine also links to `#sun`. That story shows what else it takes:
+water, air and minerals for grain, mud, pressure, warmth and time for oil and gas, and which sources
+do not come from the sun at all.
 
 ### Map
 
@@ -87,7 +91,7 @@ German is the first language. English and Nepali are planned.
 ## Files
 
 - `js/app.js`: the story engine, the same for every machine and language
-- `js/bike.js`, `js/barrow.js`, `js/scissors.js`, `js/crane.js`, `js/power.js`, `js/use.js`, `js/grid.js`, `js/engine.js`, `js/digger.js`, `js/toy.js`, `js/clock.js`, `js/ecar.js`, `js/ebike.js`, `js/forever.js`, `js/car.js`: pictures and movement of one machine
+- `js/bike.js`, `js/barrow.js`, `js/scissors.js`, `js/crane.js`, `js/power.js`, `js/use.js`, `js/grid.js`, `js/sun.js`, `js/engine.js`, `js/digger.js`, `js/toy.js`, `js/clock.js`, `js/ecar.js`, `js/ebike.js`, `js/forever.js`, `js/car.js`: pictures and movement of one machine
 - `js/lab.js`: the experiments in the lab
 - `js/map.js`: the map and the ways between places
 - `js/recall.js`: what a story builds on, and the questions about it

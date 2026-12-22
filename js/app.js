@@ -108,7 +108,7 @@
     () => {
       const p = m('push');
       if (!S.trail) return `<h1>${p.title}</h1><p>${p.ask}</p>${row(...Object.entries(p.options).map(([k, l]) => btn(`first-${k}`, l)))}${say(S.msg && m(S.msg))}`;
-      return `<h1>${p.title}</h1><ol class="trail">${M().trail.slice(0, S.trail).map((id, i) => `<li>${box(TRAIL[id])}${p.trail[i]}</li>`).join('')}</ol>${S.trail < 4 ? `<p>${p.trace[S.trail - 1]}</p>${row(btn('trace', t('ui.stepBack'), 'class="go"'))}` : say(p.done) + row(...sources(S.m).map((k) => btn(`source-${k}`, t(`ui.sources.${k}`))))}`;
+      return `<h1>${p.title}</h1><ol class="trail">${M().trail.slice(0, S.trail).map((id, i) => `<li>${box(TRAIL[id])}${p.trail[i]}</li>`).join('')}</ol>${S.trail < 4 ? `<p>${p.trace[S.trail - 1]}</p>${row(btn('trace', t('ui.stepBack'), 'class="go"'))}` : say(p.done) + row(...sources(S.m).map((k) => btn(`source-${k}`, t(`ui.sources.${k}`))), S.m !== 'sun' && M().trail.includes('sun') ? btn('sunny', t('ui.sun')) : '')}`;
     },
     () => {
       const p = m('helpers'), h = M().helpers.find((x) => x.id === S.spot), w = h && p.items[h.id];
@@ -124,7 +124,7 @@
       const p = m('friction'), ids = M().grounds;
       if (!S.guess) return `<h1>${p.title}</h1><p>${p.ask}</p>${row(...ids.map((k) => btn(`guess-${k}`, p.options[k])), btn('guess-none', p.none))}`;
       const all = S.rolled.length === ids.length && !busy;
-      return `<h1>${p.title}</h1><p>${p.meet}</p>${row(...ids.map((k) => btn(`roll-${k}`, p.options[k], `aria-pressed="${S.rolled.includes(k)}" ${busy ? 'disabled' : ''}`)))}${say(all ? `${S.guess === 'none' ? p.right : p.surprise} ${p.done}` : S.msg && m(S.msg))}${all ? row(btn('rub', t('lab.rub'))) : ''}`;
+      return `<h1>${p.title}</h1><p>${p.meet}</p>${row(...ids.map((k) => btn(`roll-${k}`, p.options[k], `aria-pressed="${S.rolled.includes(k)}" ${busy ? 'disabled' : ''}`)))}${say(all ? `${S.guess === 'none' ? p.right : p.surprise} ${p.done}` : S.msg && m(S.msg))}${all && M().rubs !== false ? row(btn('rub', t('lab.rub'))) : ''}`;
     },
     () => {
       const p = m('book'), on = row(...(kin(S.m) ? [btn('kin', t(`ui.kin.${S.m}`), M().grew ? '' : 'class="go"')] : []), btn('home', t('ui.home'), kin(S.m) && !M().grew ? '' : 'class="go"'), btn('map', t('map.title')), btn('again', t('ui.again')));
@@ -294,6 +294,7 @@
       next: () => (todo() ? nudge() : step(S.step + 1)), prev: () => (Q ? goto(kept?.where || back) : P ? goto(kept?.where || '') : L ? goto(kept?.where || base) : S.step ? step(S.step - 1) : S.to ? goto(S.to) : goto(S.from ? `${S.from}/push` : base)),
       map: () => { if (S) kept = { S, where: S.m }; goto('map'); }, place: () => { P.at = v; show(); }, walk: () => { P.at = v; show(); look(v, true); $(`#place-${v}`).focus({ preventScroll: true }); },
       source: () => { came = S.m; goto(v === 'all' ? 'power' : `power/${v}`); }, push: () => goto(`${v}/push`), kin: () => goto(kin(S.m)),
+      sunny: () => { prep = S.m; goto('sun'); },
       basis: () => { if (v) return spot(v); prep = S.m; goto(RECALL[S.m].from); }, return: () => goto(S.to), recall: () => { S.recall = v; show(); reveal(); },
       lang: () => { I18N.use(v); show(); },
       first: () => { if (v === M().first) { S.trail = 1; S.msg = null; } else S.msg = `push.wrong.${v}`; show(); reveal(); },
