@@ -9,7 +9,7 @@ const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(
 const files = readdirSync(new URL('lang/', root)).filter((f) => f.endsWith('.js'));
 // The same scripts in the same order as the page, without the engine, which needs a browser.
 const code = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]).filter((f) => f !== 'js/app.js').map(read).join('\n');
-const { LANG, MACHINES, EXTRAS, LAB, MAP, WAYS, CARDS, TRAIL, RECALL } = vm.runInNewContext(`${code}\n;({ LANG, MACHINES, EXTRAS, LAB, MAP, WAYS, CARDS, TRAIL, RECALL })`);
+const { LANG, MACHINES, EXTRAS, LAB, MAP, WAYS, CARDS, TRAIL, RECALL, ICONS } = vm.runInNewContext(`${code}\n;({ LANG, MACHINES, EXTRAS, LAB, MAP, WAYS, CARDS, TRAIL, RECALL, ICONS })`);
 
 const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'string' ? [[at + k, v]] : flat(v, `${at}${k}.`)));
 const de = new Map(flat(LANG.de));
@@ -86,6 +86,10 @@ test('the map shows every place once, with words and valid ways', () => {
   // The forever machine keeps its secret until the case is solved
   assert.equal(WAYS.near('forever').length, 0);
   assert.ok(!WAYS.near('power').includes('forever') && WAYS.near('forever', ['forever']).includes('power'));
+});
+
+test('every place and every experiment has an icon', () => {
+  for (const id of [...MAP.road, ...LAB.ids]) assert.match(ICONS[id] || '', /^</, id);
 });
 
 test('what a story builds on comes earlier on the yellow road, and its question has words', () => {

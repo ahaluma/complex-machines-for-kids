@@ -46,7 +46,7 @@ layouts of `MAP` and a short name in the language file. Visits stay in the brows
 
 `#lab` lets children change one simple machine at a time and see when a push gets stronger, weaker,
 redirected or shared. Parts of the machines link to their experiment (`LAB.PARTS` in `js/lab.js`).
-Newer experiments join several parts: a row of gears, open and crossed belts, a motor with wheels and
+The questions about the push stand only on the first page of the lab. Newer experiments join several parts: a row of gears, open and crossed belts, a motor with wheels and
 ropes, sharing a push, a crank, and friction on different floors (`#lab/friction`), which every story links to. Addresses can hold settings: `#lab/gears/small/big/chain`.
 
 ### What builds on what
@@ -77,6 +77,12 @@ Home, back and next stay at the bottom of the screen on every page (at the top o
 "next" is locked, a line above it says what is still to do (`todo` in `js/app.js`), and tapping it
 points to the place. A story left halfway goes on where it stopped until the page is reloaded.
 
+### Buttons
+
+Every button shows a picture and a word (`face` in `js/app.js`, pictures in `js/icons.js`). Helpers use
+their own small picture. Answers to a question only get a circle to tick, so that no picture gives the
+answer away. A new machine or experiment needs an icon with its id.
+
 ## Languages
 
 German is the first language. English and Nepali are planned.
@@ -94,6 +100,7 @@ German is the first language. English and Nepali are planned.
 - `js/bike.js`, `js/barrow.js`, `js/scissors.js`, `js/crane.js`, `js/power.js`, `js/use.js`, `js/grid.js`, `js/sun.js`, `js/engine.js`, `js/digger.js`, `js/toy.js`, `js/clock.js`, `js/ecar.js`, `js/ebike.js`, `js/forever.js`, `js/car.js`: pictures and movement of one machine
 - `js/lab.js`: the experiments in the lab
 - `js/map.js`: the map and the ways between places
+- `js/icons.js`: the pictures on the buttons
 - `js/recall.js`: what a story builds on, and the questions about it
 - `js/closeup.js`: tools for the moving close-ups of parts
 - `js/bikeparts.js`: the moving close-ups of the bicycle parts
