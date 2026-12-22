@@ -9,7 +9,7 @@ const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(
 const files = readdirSync(new URL('lang/', root)).filter((f) => f.endsWith('.js'));
 // The same scripts in the same order as the page, without the engine, which needs a browser.
 const code = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]).filter((f) => f !== 'js/app.js').map(read).join('\n');
-const { LANG, MACHINES, EXTRAS } = vm.runInNewContext(`${code}\n;({ LANG, MACHINES, EXTRAS })`);
+const { LANG, MACHINES, EXTRAS, LAB } = vm.runInNewContext(`${code}\n;({ LANG, MACHINES, EXTRAS, LAB })`);
 
 const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'string' ? [[at + k, v]] : flat(v, `${at}${k}.`)));
 const de = new Map(flat(LANG.de));
@@ -26,6 +26,35 @@ for (const f of files) {
 test('the extras have words', () => {
   assert.deepEqual(Object.keys(EXTRAS).sort(), Object.keys(LANG.de.extras).sort());
   for (const [x, pics] of Object.entries(EXTRAS)) assert.deepEqual(Object.keys(pics).sort(), Object.keys(LANG.de.extras[x].items).sort());
+});
+
+test('every experiment in the lab has words and a clean drawing for all settings', () => {
+  const w = LANG.de.lab, same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id);
+  same(LAB.ids, Object.keys(w.items));
+  same(Object.keys(LAB.QUESTIONS), Object.keys(w.questions));
+  for (const id of LAB.ids) {
+    const e = LAB[id], item = w.items[id];
+    for (const [c, all] of Object.entries(e.set)) same(['name', ...all], Object.keys(item.set[c]), id);
+    let sets = [[]];
+    for (const all of Object.values(e.set)) sets = sets.flatMap((s) => all.map((o) => [...s, o]));
+    for (const given of sets) {
+      const set = LAB.settings(id, given);
+      same(Object.values(set), given, id);
+      for (const k of e.says(set)) assert.ok(item.say[k], `${id} ${k}`);
+      for (const k of e.effects(set, e.gain(set))) assert.ok(w.effects[k], `${id} ${k}`);
+      for (const q of [0, 1, 2, 3.14, 5]) assert.doesNotMatch(e.draw(q, item.parts, set), /undefined|NaN/, id);
+    }
+  }
+  // The questions only point to experiments that show the answer
+  for (const [effect, list] of Object.entries(LAB.QUESTIONS)) for (const p of list) {
+    const [id, ...given] = p.split('/'), set = LAB.settings(id, given);
+    same(Object.values(set), given, p);
+    assert.ok(LAB[id].effects(set, LAB[id].gain(set)).includes(effect), p);
+  }
+  for (const [part, p] of Object.entries(LAB.PARTS)) {
+    const [m, h] = part.split('/');
+    assert.ok(MACHINES[m].helpers.some((x) => x.id === h) && LAB.ids.includes(p.split('/')[0]), part);
+  }
 });
 
 test('every machine has words for all of its parts', () => {

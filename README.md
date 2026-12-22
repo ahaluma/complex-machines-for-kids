@@ -24,6 +24,12 @@ At the end of "first push", a machine links to its source in `#power`, and every
 back. The links follow from the machine's `trail` (`SOURCE` in `js/app.js`), so a new machine gets
 them by itself. Addresses: `#power/wind` opens one source, `#crane/push` a machine's first push.
 
+### Lab
+
+`#lab` lets children change one simple machine at a time and see when a push gets stronger, weaker,
+redirected or shared. Parts of the machines link to their experiment (`LAB.PARTS` in `js/lab.js`).
+Addresses can hold settings: `#lab/gears/small/big/chain`.
+
 ### Extras
 
 Below the machines, the start page shows sensor, control, software and motor in a few
@@ -45,6 +51,7 @@ German is the first language. English and Nepali are planned.
 
 - `js/app.js`: the story engine, the same for every machine and language
 - `js/bike.js`, `js/barrow.js`, `js/scissors.js`, `js/crane.js`, `js/power.js`, `js/toy.js`, `js/forever.js`: pictures and movement of one machine
+- `js/lab.js`: the experiments in the lab
 - `js/closeup.js`: tools for the moving close-ups of parts
 - `js/bikeparts.js`: the moving close-ups of the bicycle parts
 - `js/draw.js`: shared drawing parts

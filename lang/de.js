@@ -12,6 +12,75 @@ LANG.de = {
     sources: { hand: 'So machen Muskeln Strom', wind: 'So macht Wind Strom', battery: 'So funktioniert eine Batterie', all: 'Alle Stromquellen vergleichen' },
     uses: 'Dieselbe Kraft steckt in:',
   },
+  // The lab: every setting has a text, and the words under parts stand in the drawing
+  lab: {
+    title: 'Das Labor',
+    lead: 'Hebel, Rolle, Zahnrad: Stell selbst ein, was passiert. Wann wird die Kraft größer, und wann kleiner?',
+    enter: 'Zum Labor',
+    try: 'Im Labor ausprobieren',
+    others: 'Mehr Versuche',
+    you: 'Du', force: 'Kraft', way: 'Weg',
+    note: 'Schau auf die Balken: Wird deine Kraft kleiner, wird dein Weg länger. Geschenkt gibt es nichts. In echt nimmt sich die Reibung auch noch ein bisschen.',
+    effects: { more: 'Kraft wird größer', less: 'Kraft wird kleiner', same: 'Kraft bleibt gleich', turn: 'Kraft wird umgeleitet', share: 'Kraft wird verteilt' },
+    when: 'Wann passiert was mit der Kraft?',
+    questions: {
+      more: { ask: 'Wann wird sie größer?', say: 'Wenn deine Hand einen langen Weg macht und die Last nur einen kurzen. Du drückst sanft, dafür länger.' },
+      less: { ask: 'Wann wird sie kleiner?', say: 'Wenn deine Hand nur einen kurzen Weg macht und die Last einen langen. Du musst fest drücken, dafür geht es schnell und weit.' },
+      turn: { ask: 'Wann wird sie umgeleitet?', say: 'Wenn du in eine Richtung drückst oder ziehst und die Last sich in eine andere bewegt.' },
+      share: { ask: 'Wann wird sie verteilt?', say: 'Wenn mehrere Seile oder Flächen sich die Arbeit teilen. Jedes trägt dann nur einen Teil.' },
+    },
+    items: {
+      lever: {
+        name: 'Hebel', load: 'Stein',
+        what: 'Ein Hebel ist ein Stab, der sich um einen festen Punkt dreht. Wie eine Wippe!',
+        set: { pivot: { name: 'Wo ist der Drehpunkt?', near: 'Nah am Stein', middle: 'In der Mitte', far: 'Nah an der Hand' } },
+        say: { near: 'Deine Seite ist lang. Du drückst sanft, aber ein weites Stück. Der schwere Stein geht nur ein kleines Stück hoch.', middle: 'Beide Seiten sind gleich lang. Du drückst so fest, wie der Stein schwer ist. Aber du darfst nach unten drücken, und er geht nach oben.', far: 'Deine Seite ist kurz. Jetzt musst du richtig fest drücken! Dafür saust der Stein ein weites Stück hoch.' },
+        parts: { pivot: 'Drehpunkt' },
+      },
+      pulley: {
+        name: 'Rolle', load: 'Stein',
+        what: 'Eine Rolle ist ein Rad mit einem Seil darüber. Mehrere zusammen heißen Flaschenzug.',
+        set: { ropes: { name: 'Wie viele Seile tragen den Stein?', one: 'Eins', two: 'Zwei', four: 'Vier' } },
+        say: { one: 'Eine feste Rolle macht nichts leichter. Aber du ziehst nach unten, und der Stein geht nach oben. Das ist bequemer.', two: 'Zwei Seilstücke teilen sich den Stein. Du ziehst viel leichter, musst dafür aber mehr Seil ziehen.', four: 'Vier Seilstücke teilen sich den Stein. Jetzt geht es ganz leicht! Aber schau, wie viel Seil du ziehst und wie wenig der Stein steigt.' },
+        parts: { wheel: 'Feste Rolle', carry: 'Jedes Seil trägt mit' },
+      },
+      ramp: {
+        name: 'Schiefe Ebene', load: 'Stein',
+        what: 'Eine schiefe Ebene ist eine Rampe. Sie macht aus einem steilen Weg einen langen, sanften.',
+        set: { slope: { name: 'Wie steil ist die Rampe?', steep: 'Steil', middle: 'Mittel', flat: 'Flach' } },
+        say: { steep: 'Der Weg ist kurz, aber du musst fast so fest ziehen, als würdest du den Stein gerade hochheben.', middle: 'Der Weg ist länger, und du ziehst schon leichter.', flat: 'Ein langer Weg, aber ganz sanft. Oben ist der Stein genauso hoch wie vorher.' },
+        parts: { path: 'dein Weg', height: 'Höhe', straight: 'gerade hoch' },
+      },
+      axle: {
+        name: 'Rad und Achse', load: 'Stein',
+        what: 'Ein Rad und eine Achse sitzen fest aneinander und drehen sich zusammen. Hier wickelt die gelbe Trommel das Seil auf.',
+        set: { grip: { name: 'Wo fasst deine Hand an?', wide: 'Außen am großen Rad', same: 'An der Trommel', tiny: 'Ganz innen' } },
+        say: { wide: 'Deine Hand läuft einen großen Kreis. Darum drehst du ganz leicht, und die Trommel zieht den Stein kräftig hoch.', same: 'Deine Hand und das Seil laufen gleich große Kreise. Die Kraft bleibt gleich.', tiny: 'Deine Hand läuft nur einen winzigen Kreis. Uff, ist das schwer! Dafür steigt der Stein weiter, als deine Hand läuft.' },
+        parts: { circle: 'Kreis deiner Hand', drum: 'Trommel' },
+      },
+      wedge: {
+        name: 'Keil', load: 'Knete',
+        what: 'Ein Keil sind zwei kleine Rampen, Rücken an Rücken. Hier schiebt er zwei Stücke Knete auseinander.',
+        set: { shape: { name: 'Wie dick ist der Keil?', slim: 'Schmal', middle: 'Mittel', wide: 'Dick' } },
+        say: { slim: 'Du drückst nach unten, und die Knete geht nach links und rechts. Der schmale Keil rutscht leicht hinein, öffnet aber nur einen kleinen Spalt.', middle: 'Deine Kraft geht nach unten hinein und kommt an beiden Seiten heraus. Der Spalt wird größer, dafür drückst du fester.', wide: 'Der dicke Keil macht einen breiten Spalt. Dafür musst du viel fester drücken.' },
+        parts: { wedge: 'Keil' },
+      },
+      screw: {
+        name: 'Schraube', load: 'Stein',
+        what: 'Eine Schraube ist eine Rampe, die um einen Stab gewickelt ist. Hier hebt sie den Stein wie ein Wagenheber.',
+        set: { thread: { name: 'Wie eng ist das Gewinde?', fine: 'Eng', middle: 'Mittel', coarse: 'Weit' } },
+        say: { fine: 'Viele leichte Drehungen, und der Stein steigt nur ein kleines bisschen. Dafür brauchst du kaum Kraft.', middle: 'Mit jeder Drehung steigt der Stein etwas mehr. Du musst auch etwas fester drehen.', coarse: 'Der Stein steigt schnell. Aber jede Drehung ist schwerer.' },
+        parts: { thread: 'Gewinde', turn: 'Du drehst' },
+      },
+      gears: {
+        name: 'Zahnräder und Kette', load: 'Stein',
+        what: 'Du drehst am goldenen Zahnrad. Das silberne zieht den Stein hoch. Such dir die Größen aus!',
+        set: { mine: { name: 'Dein goldenes Zahnrad', small: 'Klein', middle: 'Mittel', big: 'Groß' }, other: { name: 'Das silberne Zahnrad', small: 'Klein', middle: 'Mittel', big: 'Groß' }, link: { name: 'Wie sind sie verbunden?', chain: 'Mit einer Kette', teeth: 'Zahn an Zahn' } },
+        say: { more: 'Klein treibt Groß an: Du kurbelst oft und leicht. Das große Zahnrad dreht sich langsam, aber mit viel Kraft.', less: 'Groß treibt Klein an: Du musst fest kurbeln. Dafür dreht sich das kleine Zahnrad schnell, und der Stein saust hoch.', same: 'Beide sind gleich groß. Kraft und Tempo bleiben gleich.', chain: 'Die Kette bringt deine Kraft zu einem Zahnrad, das weiter weg ist. Beide drehen sich in dieselbe Richtung.', teeth: 'Zahn an Zahn drehen sich die beiden in entgegengesetzte Richtungen.' },
+        parts: { mine: 'Hier drehst du', other: 'Hier hängt der Stein' },
+      },
+    },
+  },
   // Not stories, only a short look beyond the machines above
   extras: {
     smart: {
