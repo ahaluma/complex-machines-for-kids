@@ -9,7 +9,7 @@ const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(
 const files = readdirSync(new URL('lang/', root)).filter((f) => f.endsWith('.js'));
 // The same scripts in the same order as the page, without the engine, which needs a browser.
 const code = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]).filter((f) => f !== 'js/app.js').map(read).join('\n');
-const { LANG, MACHINES, EXTRAS, LAB, MAP, WAYS, CARDS, TRAIL } = vm.runInNewContext(`${code}\n;({ LANG, MACHINES, EXTRAS, LAB, MAP, WAYS, CARDS, TRAIL })`);
+const { LANG, MACHINES, EXTRAS, LAB, MAP, WAYS, CARDS, TRAIL, RECALL } = vm.runInNewContext(`${code}\n;({ LANG, MACHINES, EXTRAS, LAB, MAP, WAYS, CARDS, TRAIL, RECALL })`);
 
 const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'string' ? [[at + k, v]] : flat(v, `${at}${k}.`)));
 const de = new Map(flat(LANG.de));
@@ -86,6 +86,22 @@ test('the map shows every place once, with words and valid ways', () => {
   // The forever machine keeps its secret until the case is solved
   assert.equal(WAYS.near('forever').length, 0);
   assert.ok(!WAYS.near('power').includes('forever') && WAYS.near('forever', ['forever']).includes('power'));
+});
+
+test('what a story builds on comes earlier on the yellow road, and its question has words', () => {
+  const same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id), words = LANG.de.recall, road = MAP.road;
+  same(Object.keys(RECALL), Object.keys(words));
+  for (const [id, r] of Object.entries(RECALL)) {
+    const [k, part] = r.from.split('/'), w = words[id];
+    assert.ok(road.indexOf(k) > 0 && road.indexOf(k) < road.indexOf(id), id);
+    assert.ok(['push', 'friction'].includes(part) || MACHINES[k].helpers.some((h) => h.id === part), r.from);
+    assert.ok(w.options[r.right] && Object.keys(w.options).length === 2, id);
+    assert.equal(!!r.need, !!w.why, id);
+  }
+  for (const [id, m] of Object.entries(MACHINES)) for (const h of m.helpers) {
+    assert.equal(!!h.before, !!LANG.de.machines[id].helpers.items[h.id].before, h.id);
+    if (h.before) assert.ok(m.helpers.some((x) => x.id === h.before), h.id);
+  }
 });
 
 test('every machine has words for all of its parts', () => {

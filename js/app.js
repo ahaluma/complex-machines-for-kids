@@ -5,7 +5,7 @@
   const $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /** A sign on the parts that are hard for many children under eight */
   const curious = () => `<span class="curious">${t('ui.curious')}</span>`;
-  const fresh = (m) => ({ m, step: 0, msg: null, trail: 0, found: [], spot: null, mode: null, still: false, round: Object.keys(MACHINES[m].rounds)[0], pick: null, won: [], guess: null, compare: null, rolled: [], land: null, clues: [], hint: null });
+  const fresh = (m) => ({ m, step: 0, msg: null, trail: 0, found: [], spot: null, mode: null, still: false, round: Object.keys(MACHINES[m].rounds)[0], pick: null, won: [], guess: null, compare: null, rolled: [], land: null, clues: [], hint: null, entry: 0, to: null, recall: null });
   let L = null; // the lab: { id, set, still, ask, back }, never together with S
   let kept = null; // a story that waits while the child is in the lab: { S, where }
   const paused = {}; // stories the child left before the end, by machine. They go on where they stopped.
@@ -18,6 +18,7 @@
   const { sources, kin, near } = WAYS;
   const order = () => Object.keys(MACHINES).filter((k) => !MACHINES[k].grew).flatMap((k) => (kin(k) ? [k, kin(k)] : [k]));
   let came = null; // the machine that linked to the power story
+  let prep = null; // the story that sent the child to an earlier one first
   const load = (k) => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   let solved = load('solved');
@@ -86,6 +87,22 @@
     run(live(M().coast), () => { if (!S.rolled.includes(id)) S.rolled.push(id); S.msg = `friction.after.${id}`; });
   }
 
+  /** Before a story: a look at an earlier one that it builds on, or a question about it for a child who has been there */
+  function recall() {
+    const r = RECALL[S.m];
+    if (!r || S.to || S.step !== S.entry) return '';
+    const k = r.from.split('/')[0], w = t(`recall.${S.m}`), there = btn('basis', t('ui.goTo', { name: t(`machines.${k}.name`) }));
+    if (!been(k)) return r.need ? `<section class="recall"><h2>${t('ui.first')}</h2><p>${w.why}</p>${row(there)}</section>` : '';
+    if (S.step) return '';
+    return `<section class="recall"><h2>${t('ui.recall')}</h2><p>${w.ask}</p>${row(...Object.entries(w.options).map(([o, l]) => btn(`recall-${o}`, l, `aria-pressed="${S.recall === o}"`)))}${S.recall ? say(S.recall === r.right ? w.win : w.wrong) : ''}${S.recall && S.recall !== r.right ? row(there) : ''}</section>`;
+  }
+  /** One page of a story, with that offer: below the introduction, or on top for a child who came in further along.
+   *  In an earlier story that a child was sent to, the way back to the later one stands on top. */
+  function page() {
+    const html = PAGES[S.step](), extra = S.to ? row(btn('return', t('ui.goOn', { name: t(`machines.${S.to}.name`) }))) : recall();
+    return S.step || S.to ? html.replace('</h1>', `</h1>${extra}`) : html + extra;
+  }
+
   const PAGES = [
     () => `<h1>${m('intro.title')}</h1>${m('intro.text').map((p) => `<p>${p}</p>`).join('')}`,
     () => {
@@ -97,7 +114,7 @@
       const p = m('helpers'), h = M().helpers.find((x) => x.id === S.spot), w = h && p.items[h.id];
       // The forever machine hides its source, so its name stays out until that case is solved.
       const uses = S.m === 'power' && h ? Object.keys(MACHINES).filter((k) => sources(k).includes(h.id) && (k !== 'forever' || k === S.from || solved.includes(k))) : [];
-      return `<h1>${p.title}</h1>${h ? `<div class="card"><svg viewBox="0 0 120 80" aria-hidden="true">${h.pic}</svg><div><b>${w.name}</b>${w.kind === w.name ? '' : w.kind}${h.curious ? curious() : ''}</div></div>${h.modes ? row(...h.modes.map((k) => btn(`mode-${k}`, w.modes[k], `aria-pressed="${S.mode === k}"`))) : ''}<p>${h.modes ? w.modeSay[S.mode] : w.say}</p>${closeup() ? row(btn('whole', t('ui.whole')), btn('still', t(S.still ? 'ui.turn' : 'ui.stop')), LAB.PARTS[`${S.m}/${h.id}`] ? btn('try', t('lab.try')) : '') : ''}` : `<p>${p.ask}</p>`}${h?.also ? `<p>${w.also}</p>${row(...h.also.map((k) => btn(`also-${k}`, t(`machines.${k.split('/')[0]}.name`))))}` : ''}${uses.length ? `<p>${t('ui.uses')}</p>${row(...uses.map((k) => btn(`push-${k}`, t(`machines.${k}.name`), k === S.from ? 'class="go"' : '')))}` : ''}${row(...M().helpers.map((x) => btn(`help-${x.id}`, p.items[x.id].name, `aria-pressed="${S.found.includes(x.id)}"`)))}${S.found.length === M().helpers.length ? say(p.done) : ''}`;
+      return `<h1>${p.title}</h1>${h ? `<div class="card"><svg viewBox="0 0 120 80" aria-hidden="true">${h.pic}</svg><div><b>${w.name}</b>${w.kind === w.name ? '' : w.kind}${h.curious ? curious() : ''}</div></div>${h.modes ? row(...h.modes.map((k) => btn(`mode-${k}`, w.modes[k], `aria-pressed="${S.mode === k}"`))) : ''}${h.before && !S.found.includes(h.before) && !solved.includes(S.m) ? `<section class="recall"><h2>${t('ui.first')}</h2><p>${w.before}</p>${row(btn(`basis-${h.before}`, t('ui.goTo', { name: p.items[h.before].name })))}</section>` : ''}<p>${h.modes ? w.modeSay[S.mode] : w.say}</p>${closeup() ? row(btn('whole', t('ui.whole')), btn('still', t(S.still ? 'ui.turn' : 'ui.stop')), LAB.PARTS[`${S.m}/${h.id}`] ? btn('try', t('lab.try')) : '') : ''}` : `<p>${p.ask}</p>`}${h?.also ? `<p>${w.also}</p>${row(...h.also.map((k) => btn(`also-${k}`, t(`machines.${k.split('/')[0]}.name`))))}` : ''}${uses.length ? `<p>${t('ui.uses')}</p>${row(...uses.map((k) => btn(`push-${k}`, t(`machines.${k}.name`), k === S.from ? 'class="go"' : '')))}` : ''}${row(...M().helpers.map((x) => btn(`help-${x.id}`, p.items[x.id].name, `aria-pressed="${S.found.includes(x.id)}"`)))}${S.found.length === M().helpers.length ? say(p.done) : ''}`;
     },
     () => {
       const p = m('trade'), r = p.rounds[S.round], won = S.won.includes(S.round) && !busy, off = busy ? 'disabled' : '';
@@ -215,7 +232,7 @@
     }).join('')}</ul>${extras()}<footer><button id="cards" data-a="cards"><b>${t('cards.title')}</b>${t('cards.card')}</button><button id="parents" data-a="parents"><b>${t('parents.title')}</b>${t('parents.card')}</button></footer>`;
     if (S) {
       $('#scene').setAttribute('aria-label', m('scene'));
-      $('#panel').innerHTML = `${PAGES[S.step]()}${'speechSynthesis' in self ? btn('hear', t('ui.hear')) : ''}${storyNav()}`;
+      $('#panel').innerHTML = `${page()}${'speechSynthesis' in self ? btn('hear', t('ui.hear')) : ''}${storyNav()}`;
     }
     if (L) {
       $('#scene').setAttribute('aria-label', t(`lab.items.${L.id}.name`));
@@ -245,14 +262,15 @@
       draw(); show(); scrollTo(0, 0); return;
     }
     const again = unfinished(paused[k]) ? paused[k] : null;
-    if (again && came) again.from = came;
-    S = MACHINES[k] ? again || { ...fresh(k), from: came } : null; came = null; kept = null; delete paused[k];
+    if (again) Object.assign(again, { from: came || again.from, to: prep });
+    S = MACHINES[k] ? again || { ...fresh(k), from: came, to: prep } : null; came = null; prep = null; kept = null; delete paused[k];
     if (S) visit(k); else base = '';
     if (S && part === 'push') Object.assign(S, { step: 1, trail: 4 });
     if (S && part === 'friction') S.step = 4;
     if (S && part === 'compare') Object.assign(S, { step: 5, compare: Object.keys(M().compare)[0] });
     const helper = S && M().helpers.find((h) => h.id === part);
     if (helper) S.step = 2;
+    if (S && !again) S.entry = S.step;
     if (S) pose();
     if (helper) spot(part); else show();
     scrollTo(0, 0);
@@ -273,9 +291,10 @@
     self.speechSynthesis?.cancel();
     const DO = {
       open: () => { kept = null; goto(v); }, home: () => goto(''), again: () => { delete paused[S.m]; open(S.m); },
-      next: () => (todo() ? nudge() : step(S.step + 1)), prev: () => (Q ? goto(kept?.where || back) : P ? goto(kept?.where || '') : L ? goto(kept?.where || base) : S.step ? step(S.step - 1) : goto(S.from ? `${S.from}/push` : base)),
+      next: () => (todo() ? nudge() : step(S.step + 1)), prev: () => (Q ? goto(kept?.where || back) : P ? goto(kept?.where || '') : L ? goto(kept?.where || base) : S.step ? step(S.step - 1) : S.to ? goto(S.to) : goto(S.from ? `${S.from}/push` : base)),
       map: () => { if (S) kept = { S, where: S.m }; goto('map'); }, place: () => { P.at = v; show(); }, walk: () => { P.at = v; show(); look(v, true); $(`#place-${v}`).focus({ preventScroll: true }); },
       source: () => { came = S.m; goto(v === 'all' ? 'power' : `power/${v}`); }, push: () => goto(`${v}/push`), kin: () => goto(kin(S.m)),
+      basis: () => { if (v) return spot(v); prep = S.m; goto(RECALL[S.m].from); }, return: () => goto(S.to), recall: () => { S.recall = v; show(); reveal(); },
       lang: () => { I18N.use(v); show(); },
       first: () => { if (v === M().first) { S.trail = 1; S.msg = null; } else S.msg = `push.wrong.${v}`; show(); reveal(); },
       trace: () => { S.trail++; show(); },

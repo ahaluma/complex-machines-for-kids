@@ -45,6 +45,13 @@ redirected or shared. Parts of the machines link to their experiment (`LAB.PARTS
 Newer experiments join several parts: a row of gears, open and crossed belts, a motor with wheels and
 ropes, sharing a push, a crank, and friction on different floors (`#lab/friction`), which every story links to. Addresses can hold settings: `#lab/gears/small/big/chain`.
 
+### What builds on what
+
+`js/recall.js` says which earlier story a story builds on. A child who has been there gets a short
+question about it on the first page. Where it matters (`need`), a child who has not been there is
+sent to that part first and finds a button back to the story. Both are offers, nothing is locked.
+Inside a story, a helper can name an easier one to look at first (`before` in `js/power.js`).
+
 ### Extras
 
 Below the machines, the start page shows sensor, control, software and motor in a few
@@ -83,6 +90,7 @@ German is the first language. English and Nepali are planned.
 - `js/bike.js`, `js/barrow.js`, `js/scissors.js`, `js/crane.js`, `js/power.js`, `js/use.js`, `js/grid.js`, `js/engine.js`, `js/digger.js`, `js/toy.js`, `js/clock.js`, `js/ecar.js`, `js/ebike.js`, `js/forever.js`, `js/car.js`: pictures and movement of one machine
 - `js/lab.js`: the experiments in the lab
 - `js/map.js`: the map and the ways between places
+- `js/recall.js`: what a story builds on, and the questions about it
 - `js/closeup.js`: tools for the moving close-ups of parts
 - `js/bikeparts.js`: the moving close-ups of the bicycle parts
 - `js/draw.js`: shared drawing parts
