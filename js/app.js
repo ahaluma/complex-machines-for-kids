@@ -8,7 +8,7 @@
   let kept = null; // a story that waits while the child is in the lab: { S, where }
   let S = null, V = {}, anim = 0, busy = false;
   // Where a machine's push comes from: steps of the trail that have a source in the power story.
-  const SOURCE = { legs: 'hand', arm: 'hand', turbine: 'wind', battery: 'battery', plug: 'all' };
+  const SOURCE = { legs: 'hand', arm: 'hand', turbine: 'wind', battery: 'battery', plug: 'all', fire: 'steam' };
   const sources = (k) => (k === 'power' ? [] : [...new Set(MACHINES[k].trail.map((id) => SOURCE[id]).filter(Boolean))]);
   // Some machines grew out of an older one (grew: 'toy'). They stand next to each other and link to each other.
   const kin = (k) => MACHINES[k].grew || Object.keys(MACHINES).find((x) => MACHINES[x].grew === k);
