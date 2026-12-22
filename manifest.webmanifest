@@ -1,0 +1,14 @@
+{
+  "name": "Aufgemacht!",
+  "short_name": "Aufgemacht!",
+  "description": "Große Maschinen sind keine Zauberei. In jeder steckt eine Mannschaft aus einfachen Helfern.",
+  "lang": "de",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#8fd3f4",
+  "theme_color": "#8fd3f4",
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
