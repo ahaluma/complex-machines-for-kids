@@ -14,6 +14,7 @@ const RECALL = {
   power: { from: 'ecar/motor', right: 'turn' },
   grid: { from: 'power/wind', right: 'magnet', need: true },
   use: { from: 'power/wind', right: 'stop', need: true },
+  sun: { from: 'power/water', right: 'sun' },
   engine: { from: 'power/steam', right: 'steam' },
   forever: { from: 'bike/friction', right: 'heat', need: true },
   car: { from: 'engine/diesel', right: 'inside', need: true },

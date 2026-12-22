@@ -8,7 +8,7 @@ const WAYS = (() => {
   const kin = (k) => MACHINES[k].grew || Object.keys(MACHINES).find((x) => MACHINES[x].grew === k);
   /** The places that a machine's own story leads to */
   const from = (k) => (k === 'lab' ? [] : [
-    ...(Object.keys(LAB.PARTS).some((p) => p.startsWith(`${k}/`)) ? ['lab'] : []), ...(sources(k).length ? ['power'] : []), ...(kin(k) ? [kin(k)] : []),
+    ...(Object.keys(LAB.PARTS).some((p) => p.startsWith(`${k}/`)) ? ['lab'] : []), ...(sources(k).length ? ['power'] : []), ...(k !== 'sun' && MACHINES[k].trail.includes('sun') ? ['sun'] : []), ...(kin(k) ? [kin(k)] : []),
     ...MACHINES[k].helpers.flatMap((h) => (h.also || []).map((a) => a.split('/')[0])),
   ]);
   /** All places next to one, in the order of the road. The forever machine keeps its source secret until the case is solved. */
@@ -20,19 +20,19 @@ const MAP = (() => {
   // Each land and its places. The yellow road visits them in this order, simple ones first.
   const lands = {
     lab: { color: '#b9c4f0', places: ['lab'] }, garden: { color: '#a9dd8c', places: ['barrow', 'scissors', 'clock'] }, street: { color: '#ffd9a0', places: ['bike', 'ebike', 'toy', 'ecar'] },
-    site: { color: '#f0c48a', places: ['crane', 'digger'] }, power: { color: '#fff0a8', places: ['power', 'grid', 'use'] }, fire: { color: '#ffb59e', places: ['engine'] }, fair: { color: '#e3c4f2', places: ['forever'] }, track: { color: '#d3d8e6', places: ['car'] },
+    site: { color: '#f0c48a', places: ['crane', 'digger'] }, power: { color: '#fff0a8', places: ['power', 'grid', 'use'] }, field: { color: '#cdea7a', places: ['sun'] }, fire: { color: '#ffb59e', places: ['engine'] }, fair: { color: '#e3c4f2', places: ['forever'] }, track: { color: '#d3d8e6', places: ['car'] },
   };
   const road = Object.values(lands).flatMap((l) => l.places);
   // Two layouts of the same map: r is the size of a place, land the width of an island, names where the lands are written
   const wide = {
-    w: 880, h: 830, r: 42, land: 150,
-    at: { lab: [105, 130], barrow: [290, 130], scissors: [425, 150], clock: [560, 125], bike: [750, 140], ebike: [790, 290], toy: [650, 330], ecar: [505, 320], crane: [330, 345], digger: [150, 340], power: [115, 540], grid: [235, 650], use: [370, 565], engine: [560, 600], forever: [760, 670], car: [775, 470] },
-    names: { garden: [425, 48], street: [748, 52], site: [240, 262], power: [246, 508], fire: [560, 516], fair: [694, 594], track: [625, 452] },
+    w: 880, h: 880, r: 42, land: 150,
+    at: { lab: [105, 130], barrow: [290, 130], scissors: [425, 150], clock: [560, 125], bike: [750, 140], ebike: [790, 290], toy: [650, 330], ecar: [505, 320], crane: [330, 345], digger: [150, 340], power: [115, 540], grid: [235, 650], use: [370, 565], sun: [440, 750], engine: [560, 600], forever: [760, 670], car: [775, 470] },
+    names: { garden: [425, 48], street: [748, 52], site: [240, 262], power: [246, 508], field: [298, 768], fire: [560, 516], fair: [694, 594], track: [625, 452] },
   };
   const tall = {
-    w: 390, h: 1660, r: 37, land: 124,
-    at: { lab: [195, 90], barrow: [75, 285], scissors: [195, 310], clock: [315, 285], bike: [315, 485], ebike: [190, 475], toy: [75, 545], ecar: [200, 625], crane: [310, 820], digger: [165, 835], power: [80, 1025], grid: [195, 1085], use: [312, 1020], engine: [272, 1245], forever: [108, 1365], car: [265, 1545] },
-    names: { garden: [205, 208], street: [195, 408], site: [140, 752], power: [195, 975], fire: [160, 1195], fair: [100, 1296], track: [270, 1456] },
+    w: 390, h: 1830, r: 37, land: 124,
+    at: { lab: [195, 90], barrow: [75, 285], scissors: [195, 310], clock: [315, 285], bike: [315, 485], ebike: [190, 475], toy: [75, 545], ecar: [200, 625], crane: [310, 820], digger: [165, 835], power: [80, 1025], grid: [195, 1085], use: [312, 1020], sun: [120, 1255], engine: [280, 1400], forever: [108, 1530], car: [265, 1712] },
+    names: { garden: [205, 208], street: [195, 408], site: [140, 752], power: [195, 975], field: [235, 1205], fire: [165, 1358], fair: [90, 1461], track: [275, 1622] },
   };
   /** A soft curve through all points */
   const curve = (P) => P.slice(1).reduce((d, p, i) => {
