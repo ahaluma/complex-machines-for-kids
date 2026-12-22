@@ -12,18 +12,32 @@ LANG.de = {
     sources: { hand: 'So machen Muskeln Strom', wind: 'So macht Wind Strom', battery: 'So funktioniert eine Batterie', all: 'Alle Stromquellen vergleichen' },
     uses: 'Dieselbe Kraft steckt in:',
   },
-  // Not a story, only a short look at what else sits in modern machines
+  // Not stories, only a short look beyond the machines above
   extras: {
-    title: 'Extras: Maschinen mit Köpfchen',
-    lead: 'Manche Maschinen haben noch mehr Helfer, zum Beispiel die Schiebetür im Supermarkt. Sie geht auf, sobald du kommst. Hat sie dich gesehen?',
-    items: {
-      feel: { name: 'Fühler', say: 'Er merkt, dass sich etwas ändert: Da kommt jemand! Man nennt ihn auch Sensor. Er macht einen ähnlichen Job wie deine Augen und Ohren.' },
-      decide: { name: 'Steuerung', say: 'Sie bekommt die Nachricht vom Fühler und schaut, welche Regel passt. Dann sagt sie den anderen Helfern, was sie tun sollen.' },
-      rules: { name: 'Software', say: 'Das sind die Regeln, wie bei einem Rezept: Wenn jemand kommt, dann Tür auf. Ausgedacht haben sie Menschen.' },
-      act: { name: 'Motor', say: 'Er zieht die Tür auf, mit Rädern und Riemen. Seinen Schubs bekommt er vom Strom. Die Steuerung sagt nur, wann.' },
+    smart: {
+      title: 'Extras: Maschinen mit Köpfchen',
+      lead: 'Manche Maschinen haben noch mehr Helfer, zum Beispiel die Schiebetür im Supermarkt. Sie geht auf, sobald du kommst. Hat sie dich gesehen?',
+      items: {
+        feel: { name: 'Fühler', say: 'Er merkt, dass sich etwas ändert: Da kommt jemand! Man nennt ihn auch Sensor. Er macht einen ähnlichen Job wie deine Augen und Ohren.' },
+        decide: { name: 'Steuerung', say: 'Sie bekommt die Nachricht vom Fühler und schaut, welche Regel passt. Dann sagt sie den anderen Helfern, was sie tun sollen.' },
+        rules: { name: 'Software', say: 'Das sind die Regeln, wie bei einem Rezept: Wenn jemand kommt, dann Tür auf. Ausgedacht haben sie Menschen.' },
+        act: { name: 'Motor', say: 'Er zieht die Tür auf, mit Rädern und Riemen. Seinen Schubs bekommt er vom Strom. Die Steuerung sagt nur, wann.' },
+      },
+      home: 'Spielt es nach: Ein Kind ist die Maschine, ein anderes denkt sich eine Regel aus, zum Beispiel: Wenn ich klatsche, dann geh einen Schritt. Was passiert, wenn die Regel nicht genau genug ist?',
+      link: 'Woher kommt der Strom?',
     },
-    home: 'Spielt es nach: Ein Kind ist die Maschine, ein anderes denkt sich eine Regel aus, zum Beispiel: Wenn ich klatsche, dann geh einen Schritt. Was passiert, wenn die Regel nicht genau genug ist?',
-    link: 'Woher kommt der Strom?',
+    places: {
+      title: 'Jede Maschine hat ihren Platz',
+      lead: 'Fahr mal mit dem Fahrrad über einen See! Geht nicht? Warum eigentlich?',
+      items: {
+        land: { name: 'An Land', say: 'Räder brauchen festen Boden, an dem sie sich abstoßen können. Auf glattem Eis drehen sie durch. Hier hilft uns die Reibung sogar!' },
+        water: { name: 'Im Wasser', say: 'Wasser trägt das Boot, aber es bremst auch stark. Die Schiffsschraube drückt Wasser nach hinten, und das Boot fährt nach vorn.' },
+        air: { name: 'In der Luft', say: 'Luft trägt ein Flugzeug nur, wenn genug davon um die Flügel strömt. Darum muss es schnell und möglichst leicht sein.' },
+        space: { name: 'Im Weltall', say: 'Dort gibt es fast keine Luft. Flügel und Propeller helfen da nicht. Eine Rakete stößt ihr eigenes Gas nach hinten aus und fliegt nach vorn.' },
+      },
+      rule: 'Die Regeln der Natur bleiben überall gleich, aber die Umgebung ist anders. Darum braucht jede Maschine andere Helfer.',
+      home: 'Probier es in der Badewanne: Zieh deine flache Hand erst durch die Luft und dann durch das Wasser. Was bremst mehr?',
+    },
   },
   machines: {
     bike: {

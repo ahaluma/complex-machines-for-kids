@@ -105,8 +105,11 @@
   // The switch appears as soon as a second language is registered.
   const languages = () => (Object.keys(LANG).length < 2 ? '' : `<div class="row" role="group" aria-label="${t('ui.language')}">${Object.entries(LANG).map(([c, l]) => btn(`lang-${c}`, l.name, `lang="${c}" aria-pressed="${c === I18N.code}"`)).join('')}</div>`);
 
-  // A short outlook below the machines, not a story of its own
-  const extras = () => `<section id="extras"><h2>${t('extras.title')}</h2><p>${t('extras.lead')}</p><ol>${Object.keys(EXTRAS).map((k) => `<li><svg viewBox="0 0 120 80" aria-hidden="true">${EXTRAS[k]}</svg><h3>${t(`extras.items.${k}.name`)}</h3><p>${t(`extras.items.${k}.say`)}</p></li>`).join('')}</ol><p>${t('extras.home')}</p><button data-a="open-power">${t('extras.link')}</button></section>`;
+  // A short outlook below the machines, not stories of their own
+  const extras = () => Object.entries(EXTRAS).map(([x, pics]) => {
+    const w = t(`extras.${x}`);
+    return `<section class="extras" id="extras-${x}"><h2>${w.title}</h2><p>${w.lead}</p><ol>${Object.entries(pics).map(([k, pic]) => `<li><svg viewBox="0 0 120 80" aria-hidden="true">${pic}</svg><h3>${w.items[k].name}</h3><p>${w.items[k].say}</p></li>`).join('')}</ol>${w.rule ? `<p><strong>${w.rule}</strong></p>` : ''}<p>${w.home}</p>${w.link ? `<button data-a="open-power">${w.link}</button>` : ''}</section>`;
+  }).join('');
 
   function show() {
     const id = document.activeElement?.id;

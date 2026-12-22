@@ -26,7 +26,8 @@ them by itself. Addresses: `#power/wind` opens one source, `#crane/push` a machi
 
 ### Extras
 
-Below the machines, the start page shows sensor, control, software and motor in a few sentences.
+Below the machines, the start page shows sensor, control, software and motor in a few
+sentences, and why land, water, air and space need different machines.
 Explaining these in depth is out of scope. Pictures: `EXTRAS` in `js/draw.js`, words: `extras`.
 
 ## Languages

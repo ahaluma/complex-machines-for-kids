@@ -23,7 +23,10 @@ for (const f of files) {
     for (const [k, v] of mine) { assert.ok(v.trim(), `${k} is empty`); assert.equal(holes(v), holes(de.get(k)), k); }
   });
 }
-test('the extras have words', () => assert.deepEqual(Object.keys(EXTRAS).sort(), Object.keys(LANG.de.extras.items).sort()));
+test('the extras have words', () => {
+  assert.deepEqual(Object.keys(EXTRAS).sort(), Object.keys(LANG.de.extras).sort());
+  for (const [x, pics] of Object.entries(EXTRAS)) assert.deepEqual(Object.keys(pics).sort(), Object.keys(LANG.de.extras[x].items).sort());
+});
 
 test('every machine has words for all of its parts', () => {
   assert.deepEqual(Object.keys(MACHINES).sort(), Object.keys(LANG.de.machines).sort());
