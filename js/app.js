@@ -4,6 +4,8 @@
 {
   const $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fresh = (m) => ({ m, step: 0, msg: null, trail: 0, found: [], spot: null, mode: null, still: false, round: Object.keys(MACHINES[m].rounds)[0], pick: null, won: [], guess: null, rolled: [], land: null });
+  let L = null; // the lab: { id, set, still, ask, back }, never together with S
+  let kept = null; // a story that waits while the child is in the lab: { S, where }
   let S = null, V = {}, anim = 0, busy = false;
   // Where a machine's push comes from: steps of the trail that have a source in the power story.
   const SOURCE = { legs: 'hand', arm: 'hand', turbine: 'wind', battery: 'battery', plug: 'all' };
@@ -18,18 +20,18 @@
   const row = (...b) => `<div class="row">${b.join('')}</div>`;
 
   // A helper can have a close-up that fills the stage. It keeps turning, and a finger can turn it too.
-  const closeup = () => (S?.step === 2 && S.spot && M().closeups?.[S.spot]) || null;
+  const closeup = () => (L ? (q) => LAB[L.id].draw(q, t(`lab.items.${L.id}.parts`), L.set) : S?.step === 2 && S.spot && M().closeups?.[S.spot]) || null;
   let angle = 0.6, spin = 0;
-  function drawCloseup() { $('#scene').innerHTML = closeup()(angle, m(`helpers.items.${S.spot}.parts`), S.mode); }
+  function drawCloseup() { $('#scene').innerHTML = closeup()(angle, S && m(`helpers.items.${S.spot}.parts`), S?.mode); }
   function turn() {
     cancelAnimationFrame(spin);
     document.body.classList.toggle('zoom', !!closeup());
     if (!closeup()) return;
     drawCloseup();
-    if (S.still) return;
+    if ((S || L).still) return;
     let last = performance.now();
     const go = (n) => {
-      if (!closeup() || S.still) return;
+      if (!closeup() || (S || L).still) return;
       if (drag === null) angle += Math.min(0.05, Math.max(0, n - last) / 1000) * 0.9;
       last = n; drawCloseup(); spin = requestAnimationFrame(go);
     };
@@ -83,7 +85,7 @@
       const p = m('helpers'), h = M().helpers.find((x) => x.id === S.spot), w = h && p.items[h.id];
       // The forever machine hides its source, so its name stays out until that case is solved.
       const uses = S.m === 'power' && h ? Object.keys(MACHINES).filter((k) => sources(k).includes(h.id) && (k !== 'forever' || k === S.from || solved.includes(k))) : [];
-      return `<h1>${p.title}</h1>${h ? `<div class="card"><svg viewBox="0 0 120 80" aria-hidden="true">${h.pic}</svg><div><b>${w.name}</b>${w.kind === w.name ? '' : w.kind}</div></div>${h.modes ? row(...h.modes.map((k) => btn(`mode-${k}`, w.modes[k], `aria-pressed="${S.mode === k}"`))) : ''}<p>${h.modes ? w.modeSay[S.mode] : w.say}</p>${closeup() ? row(btn('whole', t('ui.whole')), btn('still', t(S.still ? 'ui.turn' : 'ui.stop'))) : ''}` : `<p>${p.ask}</p>`}${uses.length ? `<p>${t('ui.uses')}</p>${row(...uses.map((k) => btn(`push-${k}`, t(`machines.${k}.name`), k === S.from ? 'class="go"' : '')))}` : ''}${row(...M().helpers.map((x) => btn(`help-${x.id}`, p.items[x.id].name, `aria-pressed="${S.found.includes(x.id)}"`)))}${S.found.length === M().helpers.length ? say(p.done) : ''}`;
+      return `<h1>${p.title}</h1>${h ? `<div class="card"><svg viewBox="0 0 120 80" aria-hidden="true">${h.pic}</svg><div><b>${w.name}</b>${w.kind === w.name ? '' : w.kind}</div></div>${h.modes ? row(...h.modes.map((k) => btn(`mode-${k}`, w.modes[k], `aria-pressed="${S.mode === k}"`))) : ''}<p>${h.modes ? w.modeSay[S.mode] : w.say}</p>${closeup() ? row(btn('whole', t('ui.whole')), btn('still', t(S.still ? 'ui.turn' : 'ui.stop')), LAB.PARTS[`${S.m}/${h.id}`] ? btn('try', t('lab.try')) : '') : ''}` : `<p>${p.ask}</p>`}${uses.length ? `<p>${t('ui.uses')}</p>${row(...uses.map((k) => btn(`push-${k}`, t(`machines.${k}.name`), k === S.from ? 'class="go"' : '')))}` : ''}${row(...M().helpers.map((x) => btn(`help-${x.id}`, p.items[x.id].name, `aria-pressed="${S.found.includes(x.id)}"`)))}${S.found.length === M().helpers.length ? say(p.done) : ''}`;
     },
     () => {
       const p = m('trade'), r = p.rounds[S.round], won = S.won.includes(S.round) && !busy, off = busy ? 'disabled' : '';
@@ -105,6 +107,21 @@
   // The switch appears as soon as a second language is registered.
   const languages = () => (Object.keys(LANG).length < 2 ? '' : `<div class="row" role="group" aria-label="${t('ui.language')}">${Object.entries(LANG).map(([c, l]) => btn(`lang-${c}`, l.name, `lang="${c}" aria-pressed="${c === I18N.code}"`)).join('')}</div>`);
 
+  // The lab shows one experiment: settings, what they do to the push, and the way to the others
+  function labPage() {
+    const w = t('lab'), e = LAB[L.id], item = w.items[L.id], g = e.gain(L.set), unit = 24, q = L.ask;
+    const bar = (who, v, k) => `<span>${who}</span><i class="${k}" style="width:${Math.min(100, unit * v).toFixed(1)}%"></i>`;
+    const where = (p) => { const [id, ...set] = p.split('/'); return `<button data-a="lab-${p}">${w.items[id].name}</button>`; };
+    return `<h1>${item.name}</h1><p>${item.what}</p>
+      ${Object.entries(e.set).map(([c, all]) => `<div class="set" role="group" aria-label="${item.set[c].name}"><b>${item.set[c].name}</b>${row(...all.map((o) => btn(`set-${c}-${o}`, item.set[c][o], `aria-pressed="${L.set[c] === o}"`)))}</div>`).join('')}
+      <ul class="effects">${e.effects(L.set, g).map((k) => `<li class="${k}">${w.effects[k]}</li>`).join('')}</ul>
+      ${say(e.says(L.set).map((k) => item.say[k]).join(' '))}
+      <div class="bars" aria-hidden="true"><b>${w.force}</b><div>${bar(w.you, 1 / g, 'you')}${bar(item.load, 1, 'load')}</div><b>${w.way}</b><div>${bar(w.you, g, 'you')}${bar(item.load, 1, 'load')}</div></div>
+      <p>${w.note}</p>${row(btn('still', t(L.still ? 'ui.turn' : 'ui.stop')))}
+      <h2>${w.others}</h2>${row(...LAB.ids.filter((id) => id !== L.id).map((id) => where(id)))}
+      <h2>${w.when}</h2>${row(...Object.keys(LAB.QUESTIONS).map((k) => btn(`ask-${k}`, w.questions[k].ask, `aria-pressed="${q === k}"`)))}${q ? `<p>${w.questions[q].say}</p>${row(...LAB.QUESTIONS[q].map(where))}` : ''}`;
+  }
+
   // A short outlook below the machines, not stories of their own
   const extras = () => Object.entries(EXTRAS).map(([x, pics]) => {
     const w = t(`extras.${x}`);
@@ -113,8 +130,8 @@
 
   function show() {
     const id = document.activeElement?.id;
-    document.body.className = S ? `story${closeup() ? ' zoom' : ''}` : 'shelf';
-    $('#shelf').innerHTML = S ? '' : `<header><h1>${t('ui.title')}</h1><p>${t('ui.lead')}</p>${languages()}</header><ul>${Object.keys(MACHINES).map((k) => {
+    document.body.className = S || L ? `story${closeup() ? ' zoom' : ''}` : 'shelf';
+    $('#shelf').innerHTML = S || L ? '' : `<header><h1>${t('ui.title')}</h1><p>${t('ui.lead')}</p>${languages()}</header><button id="open-lab" class="lab" data-a="open-lab"><svg viewBox="0 -14 400 252" aria-hidden="true">${LAB.gears.draw(1.2, { mine: '', other: '' }, LAB.settings('gears'))}</svg><span><b>${t('lab.title')}</b>${t('lab.lead')}<em>${t('lab.enter')}</em></span></button><ul>${Object.keys(MACHINES).map((k) => {
       const s = fresh(k);
       return `<li><button id="open-${k}" data-a="open-${k}"><svg viewBox="0 -14 400 252" aria-hidden="true">${MACHINES[k].draw(s, MACHINES[k].pose(s), '')}</svg><span><b>${t(`machines.${k}.name`)}</b>${solved.includes(k) ? `<small>${t('ui.solved')}</small>` : ''}</span></button></li>`;
     }).join('')}</ul>${extras()}`;
@@ -122,7 +139,11 @@
       $('#scene').setAttribute('aria-label', m('scene'));
       $('#panel').innerHTML = `${PAGES[S.step]()}${'speechSynthesis' in self ? btn('hear', t('ui.hear')) : ''}<nav>${btn('prev', t('ui.back'))}<span class="dots" role="img" aria-label="${t('ui.part', { n: S.step + 1, m: PAGES.length })}">${PAGES.map((_, i) => `<i class="${i <= S.step ? 'on' : ''}"></i>`).join('')}</span>${S.step < 5 ? btn('next', S.step ? t('ui.next') : t('ui.open'), `class="go" ${ready() ? '' : 'disabled'}`) : ''}</nav>`;
     }
-    document.title = S ? m('intro.title') : t('ui.title');
+    if (L) {
+      $('#scene').setAttribute('aria-label', t(`lab.items.${L.id}.name`));
+      $('#panel').innerHTML = `${labPage()}${'speechSynthesis' in self ? btn('hear', t('ui.hear')) : ''}<nav>${btn('prev', t('ui.back'))}</nav>`;
+    }
+    document.title = L ? t('lab.title') : S ? m('intro.title') : t('ui.title');
     if (id) document.getElementById(id)?.focus({ preventScroll: true });
   }
   function step(n) {
@@ -130,10 +151,17 @@
     if (n === 5 && !solved.includes(S.m)) { solved.push(S.m); try { localStorage.setItem('solved', JSON.stringify(solved)); } catch {} }
     show(); scrollTo(0, 0);
   }
-  /** where: 'crane', 'crane/push' (its first push, already traced) or 'power/wind' (one helper). */
+  /** where: 'lab', 'lab/lever/near', 'crane', 'crane/push' (its first push, already traced) or 'power/wind' (one helper). */
   function open(where) {
     const [k, part] = where.split('/');
-    cancelAnimationFrame(anim); busy = false; S = MACHINES[k] ? { ...fresh(k), from: came } : null; came = null;
+    cancelAnimationFrame(anim); busy = false; L = null;
+    if (kept?.where === where) { S = kept.S; kept = null; pose(); show(); scrollTo(0, 0); return; }
+    if (k === 'lab') {
+      const [, id, ...given] = where.split('/'), at = LAB.ids.includes(id) ? id : LAB.ids[0];
+      S = null; L = { id: at, set: LAB.settings(at, given), still: calm, ask: null }; angle = 0.6;
+      draw(); show(); scrollTo(0, 0); return;
+    }
+    S = MACHINES[k] ? { ...fresh(k), from: came } : null; came = null;
     if (S && part === 'push') Object.assign(S, { step: 1, trail: 4 });
     const helper = S && M().helpers.find((h) => h.id === part);
     if (helper) S.step = 2;
@@ -150,11 +178,11 @@
   }
 
   function act(a) {
-    const [k, v] = a.split('-');
+    const [k, v, x] = a.split('-');
     self.speechSynthesis?.cancel();
     const DO = {
-      open: () => goto(v), home: () => goto(''), again: () => open(S.m),
-      next: () => step(S.step + 1), prev: () => (S.step ? step(S.step - 1) : goto(S.from ? `${S.from}/push` : '')),
+      open: () => { kept = null; goto(v); }, home: () => goto(''), again: () => open(S.m),
+      next: () => step(S.step + 1), prev: () => (L ? goto(kept?.where || '') : S.step ? step(S.step - 1) : goto(S.from ? `${S.from}/push` : '')),
       source: () => { came = S.m; goto(v === 'all' ? 'power' : `power/${v}`); }, push: () => goto(`${v}/push`),
       lang: () => { I18N.use(v); show(); },
       first: () => { if (v === M().first) { S.trail = 1; S.msg = null; } else S.msg = `push.wrong.${v}`; show(); },
@@ -162,7 +190,12 @@
       help: () => spot(v),
       mode: () => { S.mode = v; draw(); show(); },
       whole: () => { S.spot = null; draw(); show(); },
-      still: () => { S.still = !S.still; draw(); show(); },
+      // The story waits under its own address, so the browser's back button finds it too
+      try: () => { const where = `${S.m}/${S.spot}`; kept = { S, where }; history.replaceState(null, '', `#${where}`); goto(`lab/${LAB.PARTS[where]}`); },
+      lab: () => goto(`lab/${v}`),
+      set: () => { L.set[v] = x; draw(); show(); },
+      ask: () => { L.ask = L.ask === v ? null : v; show(); },
+      still: () => { const now = S || L; now.still = !now.still; draw(); show(); },
       pick: () => { S.pick = v; S.msg = null; pose(); show(); },
       ride,
       round: () => { S.round = Object.keys(M().rounds)[1]; S.pick = null; S.msg = null; pose(); show(); },
