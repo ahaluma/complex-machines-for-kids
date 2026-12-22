@@ -5,6 +5,10 @@
   const $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fresh = (m) => ({ m, step: 0, msg: null, trail: 0, found: [], spot: null, mode: null, still: false, round: Object.keys(MACHINES[m].rounds)[0], pick: null, won: [], guess: null, rolled: [], land: null });
   let S = null, V = {}, anim = 0, busy = false;
+  // Where a machine's push comes from: steps of the trail that have a source in the power story.
+  const SOURCE = { legs: 'hand', arm: 'hand', turbine: 'wind', battery: 'battery', plug: 'all' };
+  const sources = (k) => (k === 'power' ? [] : [...new Set(MACHINES[k].trail.map((id) => SOURCE[id]).filter(Boolean))]);
+  let came = null; // the machine that linked to the power story
   let solved = [];
   try { solved = JSON.parse(localStorage.getItem('solved')) || []; } catch {}
 
@@ -73,11 +77,13 @@
     () => {
       const p = m('push');
       if (!S.trail) return `<h1>${p.title}</h1><p>${p.ask}</p>${row(...Object.entries(p.options).map(([k, l]) => btn(`first-${k}`, l)))}${say(S.msg && m(S.msg))}`;
-      return `<h1>${p.title}</h1><ol class="trail">${M().trail.slice(0, S.trail).map((id, i) => `<li>${box(TRAIL[id])}${p.trail[i]}</li>`).join('')}</ol>${S.trail < 4 ? `<p>${p.trace[S.trail - 1]}</p>${row(btn('trace', t('ui.stepBack'), 'class="go"'))}` : say(p.done)}`;
+      return `<h1>${p.title}</h1><ol class="trail">${M().trail.slice(0, S.trail).map((id, i) => `<li>${box(TRAIL[id])}${p.trail[i]}</li>`).join('')}</ol>${S.trail < 4 ? `<p>${p.trace[S.trail - 1]}</p>${row(btn('trace', t('ui.stepBack'), 'class="go"'))}` : say(p.done) + row(...sources(S.m).map((k) => btn(`source-${k}`, t(`ui.sources.${k}`))))}`;
     },
     () => {
       const p = m('helpers'), h = M().helpers.find((x) => x.id === S.spot), w = h && p.items[h.id];
-      return `<h1>${p.title}</h1>${h ? `<div class="card"><svg viewBox="0 0 120 80" aria-hidden="true">${h.pic}</svg><div><b>${w.name}</b>${w.kind === w.name ? '' : w.kind}</div></div>${h.modes ? row(...h.modes.map((k) => btn(`mode-${k}`, w.modes[k], `aria-pressed="${S.mode === k}"`))) : ''}<p>${h.modes ? w.modeSay[S.mode] : w.say}</p>${closeup() ? row(btn('whole', t('ui.whole')), btn('still', t(S.still ? 'ui.turn' : 'ui.stop'))) : ''}` : `<p>${p.ask}</p>`}${row(...M().helpers.map((x) => btn(`help-${x.id}`, p.items[x.id].name, `aria-pressed="${S.found.includes(x.id)}"`)))}${S.found.length === M().helpers.length ? say(p.done) : ''}`;
+      // The forever machine hides its source, so its name stays out until that case is solved.
+      const uses = S.m === 'power' && h ? Object.keys(MACHINES).filter((k) => sources(k).includes(h.id) && (k !== 'forever' || k === S.from || solved.includes(k))) : [];
+      return `<h1>${p.title}</h1>${h ? `<div class="card"><svg viewBox="0 0 120 80" aria-hidden="true">${h.pic}</svg><div><b>${w.name}</b>${w.kind === w.name ? '' : w.kind}</div></div>${h.modes ? row(...h.modes.map((k) => btn(`mode-${k}`, w.modes[k], `aria-pressed="${S.mode === k}"`))) : ''}<p>${h.modes ? w.modeSay[S.mode] : w.say}</p>${closeup() ? row(btn('whole', t('ui.whole')), btn('still', t(S.still ? 'ui.turn' : 'ui.stop'))) : ''}` : `<p>${p.ask}</p>`}${uses.length ? `<p>${t('ui.uses')}</p>${row(...uses.map((k) => btn(`push-${k}`, t(`machines.${k}.name`), k === S.from ? 'class="go"' : '')))}` : ''}${row(...M().helpers.map((x) => btn(`help-${x.id}`, p.items[x.id].name, `aria-pressed="${S.found.includes(x.id)}"`)))}${S.found.length === M().helpers.length ? say(p.done) : ''}`;
     },
     () => {
       const p = m('trade'), r = p.rounds[S.round], won = S.won.includes(S.round) && !busy, off = busy ? 'disabled' : '';
@@ -118,7 +124,17 @@
     if (n === 5 && !solved.includes(S.m)) { solved.push(S.m); try { localStorage.setItem('solved', JSON.stringify(solved)); } catch {} }
     show(); scrollTo(0, 0);
   }
-  function open(k) { cancelAnimationFrame(anim); busy = false; S = MACHINES[k] ? fresh(k) : null; if (S) pose(); show(); scrollTo(0, 0); }
+  /** where: 'crane', 'crane/push' (its first push, already traced) or 'power/wind' (one helper). */
+  function open(where) {
+    const [k, part] = where.split('/');
+    cancelAnimationFrame(anim); busy = false; S = MACHINES[k] ? { ...fresh(k), from: came } : null; came = null;
+    if (S && part === 'push') Object.assign(S, { step: 1, trail: 4 });
+    const helper = S && M().helpers.find((h) => h.id === part);
+    if (helper) S.step = 2;
+    if (S) pose();
+    if (helper) spot(part); else show();
+    scrollTo(0, 0);
+  }
   const goto = (k) => { if (location.hash.slice(1) === k) open(k); else location.hash = k; };
   function spot(id) {
     S.spot = id; S.mode = M().helpers.find((h) => h.id === id).modes?.[0] || null;
@@ -132,7 +148,8 @@
     self.speechSynthesis?.cancel();
     const DO = {
       open: () => goto(v), home: () => goto(''), again: () => open(S.m),
-      next: () => step(S.step + 1), prev: () => (S.step ? step(S.step - 1) : goto('')),
+      next: () => step(S.step + 1), prev: () => (S.step ? step(S.step - 1) : goto(S.from ? `${S.from}/push` : '')),
+      source: () => { came = S.m; goto(v === 'all' ? 'power' : `power/${v}`); }, push: () => goto(`${v}/push`),
       lang: () => { I18N.use(v); show(); },
       first: () => { if (v === M().first) { S.trail = 1; S.msg = null; } else S.msg = `push.wrong.${v}`; show(); },
       trace: () => { S.trail++; show(); },

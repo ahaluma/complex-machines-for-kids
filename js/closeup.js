@@ -30,6 +30,21 @@ const CLOSE = {};
   /** An arrow that shows a push. len can shrink and grow. */
   const arrow = (x, y, a, len) => `<g transform="translate(${x} ${y}) rotate(${deg(a)})" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0H${len}M${len - 9} -8L${len} 0L${len - 9} 8" stroke="${INK}" stroke-width="10"/><path d="M0 0H${len}M${len - 9} -8L${len} 0L${len - 9} 8" stroke="#ff8a5c" stroke-width="5.5"/></g>`;
 
+  /** A gear with real teeth: n teeth of size m, a red spoke shows how it turns. */
+  function gearwheel(x, y, n, m, rot, fill) {
+    const R = (n * m) / 2, st = TAU / n;
+    let d = '';
+    for (let i = 0; i < n; i++) { const a = rot + i * st; d += [[R - m * 1.15, -0.27], [R, -0.235], [R + m * 0.9, -0.12], [R + m * 0.9, 0.12], [R, 0.235], [R - m * 1.15, 0.27]].map(([r, k], j) => `${i || j ? 'L' : 'M'}${pt(at(x, y, r, a + k * st))}`).join(''); }
+    return `<path d="${d}Z" transform="translate(0 3)" fill="#0b1a40" opacity=".55"/><path d="${d}Z" fill="${fill}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="${(R * 0.72).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M${x} ${y}L${pt(at(x, y, R * 0.72, rot))}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${x} ${y}L${pt(at(x, y, R * 0.72, rot))}" stroke="#ff5a36" stroke-width="4" stroke-linecap="round"/>`;
+  }
+
+  /** A belt around a small pulley p (radius r) and a big one b (radius R). It moves with q. */
+  function belt(p, r, b, R, q) {
+    const d = Math.atan2(b[1] - p[1], b[0] - p[0]), g = Math.acos((r - R) / Math.hypot(b[0] - p[0], b[1] - p[1]));
+    const path = `M${pt(at(...p, r, d - g))}L${pt(at(...b, R, d - g))}A${R} ${R} 0 1 1 ${pt(at(...b, R, d + g))}L${pt(at(...p, r, d + g))}A${r} ${r} 0 0 1 ${pt(at(...p, r, d - g))}z`;
+    return `<path d="${path}" fill="none" stroke="#0c1020" stroke-width="7"/><path d="${path}" fill="none" stroke="#8f9bc4" stroke-width="2" stroke-dasharray="7 7" stroke-dashoffset="${(-q * 20).toFixed(1)}"/>`;
+  }
+
   const bolt = (q, w) => {
     // Tighten, then loosen: one turn moves the screw by one step of the thread.
     const pitch = 13, k = Math.abs((((q / TAU / 4) % 2) + 2) % 2 - 1), turns = 4 * (1 - k), sink = turns * pitch, X = 120, r = 21;
@@ -46,5 +61,5 @@ const CLOSE = {};
       ${label(w.head, 206, 22, X + 34, top + 9)}${label(w.thread, 206, 96, X + r + 2, Math.max(top + 42, 82), 'middle')}<text class="tag" x="312" y="206" text-anchor="middle">${w.ramp}</text><text class="tag soft" x="312" y="222" text-anchor="middle">${w.stick}</text>`);
   };
 
-  Object.assign(CLOSE, { TAU, at, pt, deg, swing, stage, label, hub, soft, arrow, bolt });
+  Object.assign(CLOSE, { TAU, at, pt, deg, swing, stage, label, hub, soft, arrow, gearwheel, belt, bolt });
 }

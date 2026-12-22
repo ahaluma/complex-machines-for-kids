@@ -1,7 +1,7 @@
 // The tower crane. h is how high the load hangs (0 on the ground, 1 at the top). The motor winds up
 // rope at a steady pace, so with more strands the same rope lifts less far, but more gently.
 {
-  const { TAU, at, pt, deg, swing, stage, label, hub, soft, arrow } = CLOSE;
+  const { TAU, at, pt, deg, swing, stage, label, hub, soft, gearwheel } = CLOSE;
   const JIB = 40, H = 84, TOWER = 112, KEEP = { fresh: 0.76, squeak: 0.5, rust: 0.27 };
   const LOAD = { block: 30, tarp: 16 };
 
@@ -28,12 +28,6 @@
   }
 
   const grooved = (x, y, r, a) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#gold)" stroke="${INK}" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="${r - 5}" fill="none" stroke="#a86c08" stroke-width="1.5"/><g transform="rotate(${deg(a)} ${x} ${y})"><circle cx="${x + r * 0.5}" cy="${y}" r="3" fill="#17306b"/><circle cx="${x - r * 0.5}" cy="${y}" r="3" fill="#17306b"/></g><circle cx="${x}" cy="${y}" r="4" fill="url(#steel)" stroke="${INK}" stroke-width="1.5"/>`;
-  function gearwheel(x, y, n, m, rot, fill) {
-    const R = (n * m) / 2, st = TAU / n;
-    let d = '';
-    for (let i = 0; i < n; i++) { const a = rot + i * st; d += [[R - m * 1.15, -0.27], [R, -0.235], [R + m * 0.9, -0.12], [R + m * 0.9, 0.12], [R, 0.235], [R - m * 1.15, 0.27]].map(([r, k], j) => `${i || j ? 'L' : 'M'}${pt(at(x, y, r, a + k * st))}`).join(''); }
-    return `<path d="${d}Z" transform="translate(0 3)" fill="#0b1a40" opacity=".55"/><path d="${d}Z" fill="${fill}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="${(R * 0.72).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M${x} ${y}L${pt(at(x, y, R * 0.72, rot))}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${x} ${y}L${pt(at(x, y, R * 0.72, rot))}" stroke="#ff5a36" stroke-width="4" stroke-linecap="round"/>`;
-  }
 
   const closeups = {
     // Four strands carry the load. When it rises one step, four steps of rope come out on the right.
