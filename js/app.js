@@ -7,15 +7,18 @@
   let L = null; // the lab: { id, set, still, ask, back }, never together with S
   let kept = null; // a story that waits while the child is in the lab: { S, where }
   let S = null, V = {}, anim = 0, busy = false;
-  // Where a machine's push comes from: steps of the trail that have a source in the power story.
-  const SOURCE = { legs: 'hand', arm: 'hand', turbine: 'wind', battery: 'battery', plug: 'all', fire: 'steam' };
-  const sources = (k) => (k === 'power' ? [] : [...new Set(MACHINES[k].trail.map((id) => SOURCE[id]).filter(Boolean))]);
-  // Some machines grew out of an older one (grew: 'toy'). They stand next to each other and link to each other.
-  const kin = (k) => MACHINES[k].grew || Object.keys(MACHINES).find((x) => MACHINES[x].grew === k);
+  let P = null; // the map: { at }, never together with S or L
+  let base = ''; // where "back" leads from the start of a story: the start page or the map
+  const { sources, kin, near } = WAYS;
   const order = () => Object.keys(MACHINES).filter((k) => !MACHINES[k].grew).flatMap((k) => (kin(k) ? [k, kin(k)] : [k]));
   let came = null; // the machine that linked to the power story
-  let solved = [];
-  try { solved = JSON.parse(localStorage.getItem('solved')) || []; } catch {}
+  const load = (k) => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  let solved = load('solved');
+  let seen = load('seen'); // places the child has been to, the latest one last
+  const been = (k) => seen.includes(k) || solved.includes(k);
+  const latest = () => seen.at(-1) || solved.at(-1) || 'lab';
+  function visit(k) { seen = [...seen.filter((x) => x !== k), k]; save('seen', seen); }
 
   const M = () => MACHINES[S.m], m = (path) => t(`machines.${S.m}.${path}`);
   const btn = (act, label, extra = '') => `<button id="${act}" data-a="${act}" ${extra}>${label}</button>`;
@@ -102,7 +105,7 @@
     },
     () => {
       const p = m('book');
-      return `<h1>${p.title}</h1><ul class="book">${p.items.map(([q, a]) => `<li><b>${q}</b>${a}</li>`).join('')}</ul>${p.compare ? `<h2>${p.compare.title}</h2><p>${p.compare.ask}</p>${row(...Object.entries(p.compare.items).map(([k, c]) => btn(`compare-${k}`, c.ask, `aria-pressed="${S.compare === k}"`)))}${say(S.compare && p.compare.items[S.compare].say)}<p>${p.compare.sum}</p>` : ''}${say(p.home)}${row(...(kin(S.m) ? [btn('kin', t(`ui.kin.${S.m}`), M().grew ? '' : 'class="go"')] : []), btn('home', t('ui.home'), kin(S.m) && !M().grew ? '' : 'class="go"'), btn('again', t('ui.again')))}`;
+      return `<h1>${p.title}</h1><ul class="book">${p.items.map(([q, a]) => `<li><b>${q}</b>${a}</li>`).join('')}</ul>${p.compare ? `<h2>${p.compare.title}</h2><p>${p.compare.ask}</p>${row(...Object.entries(p.compare.items).map(([k, c]) => btn(`compare-${k}`, c.ask, `aria-pressed="${S.compare === k}"`)))}${say(S.compare && p.compare.items[S.compare].say)}<p>${p.compare.sum}</p>` : ''}${say(p.home)}${row(...(kin(S.m) ? [btn('kin', t(`ui.kin.${S.m}`), M().grew ? '' : 'class="go"')] : []), btn('home', t('ui.home'), kin(S.m) && !M().grew ? '' : 'class="go"'), btn('map', t('map.title')), btn('again', t('ui.again')))}`;
     },
   ];
   const ready = () => !busy && [true, S.trail === 4, S.found.length === M().helpers.length, S.won.length === Object.keys(M().rounds).length, S.rolled.length === M().grounds.length, true][S.step];
@@ -131,10 +134,30 @@
     return `<section class="extras" id="extras-${x}"><h2>${w.title}</h2><p>${w.lead}</p><ol>${Object.entries(pics).map(([k, pic]) => `<li><svg viewBox="0 0 120 80" aria-hidden="true">${pic}</svg><h3>${w.items[k].name}</h3><p>${w.items[k].say}</p></li>`).join('')}</ol>${w.rule ? `<p><strong>${w.rule}</strong></p>` : ''}<p>${w.home}</p>${w.link ? `<button data-a="open-power">${w.link}</button>` : ''}</section>`;
   }).join('');
 
+  // The map: all places, and the shortcuts of the one that the child tapped
+  const broad = matchMedia('(min-width: 1100px)');
+  const thumb = (k) => (k === 'lab' ? LAB.gears.draw(1.2, { mine: '', other: '' }, LAB.settings('gears')) : MACHINES[k].draw(fresh(k), MACHINES[k].pose(fresh(k)), ''));
+  function mapPage() {
+    const w = t('map'), A = broad.matches ? MAP.wide : MAP.tall, here = latest(), links = near(P.at, solved), secret = P.at === 'forever' && !links.length;
+    const say = secret ? w.secret : P.at === 'lab' ? w.lab : w[links.length > 1 ? 'ways' : 'way'];
+    const place = (k) => {
+      const [x, y] = A.at[k], is = [been(k) ? 'seen' : '', links.includes(k) ? 'near' : ''].join(' ');
+      const label = [w.places[k], solved.includes(k) ? w.is.solved : w.is[been(k) ? 'seen' : 'fresh'], ...(k === here ? [w.is.here] : [])].join(', ');
+      return `<button id="place-${k}" data-a="place-${k}" class="place ${is}" style="--x:${x};--y:${y}" aria-label="${label}" aria-pressed="${k === P.at}"><span><svg viewBox="0 -14 400 252" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${thumb(k)}</svg>${solved.includes(k) ? `<svg class="star" viewBox="0 0 24 24" aria-hidden="true">${MAP.star}</svg>` : ''}${k === here ? `<svg class="pin" viewBox="0 0 30 40" aria-hidden="true">${MAP.pin}</svg>` : ''}</span><b>${w.places[k]}</b></button>`;
+    };
+    return `<header><div><h1>${w.title}</h1><p>${w.lead}</p></div>${btn('home', t('ui.back'))}</header>
+      <div class="sea"><div class="land" style="--w:${A.w};--h:${A.h};--r:${A.r}"><svg viewBox="0 0 ${A.w} ${A.h}" aria-hidden="true">${MAP.ground(A)}${MAP.shortcuts(A, P.at, links)}</svg>${Object.entries(A.names).map(([k, [x, y]]) => `<strong style="--x:${x};--y:${y}">${w.lands[k]}</strong>`).join('')}${MAP.road.map(place).join('')}</div></div>
+      <ul class="legend">${Object.entries(MAP.legend).map(([k, pic]) => `<li><svg viewBox="0 0 34 34" aria-hidden="true">${pic}</svg>${w.legend[k]}</li>`).join('')}</ul>
+      <div class="ticket" aria-live="polite"><div><h2>${w.places[P.at]}</h2><button id="open-${P.at}" data-a="open-${P.at}" class="go">${t('ui.open')}</button></div><p>${say}</p>${links.length ? row(...links.map((k) => btn(`walk-${k}`, w.places[k]))) : ''}</div>`;
+  }
+  /** Brings a place into view, above the ticket at the bottom of a phone */
+  const look = (k, how) => document.getElementById(`place-${k}`).scrollIntoView({ block: 'center', behavior: how && !calm ? 'smooth' : 'instant' });
+
   function show() {
     const id = document.activeElement?.id;
-    document.body.className = S || L ? `story${closeup() ? ' zoom' : ''}` : 'shelf';
-    $('#shelf').innerHTML = S || L ? '' : `<header><h1>${t('ui.title')}</h1><p>${t('ui.lead')}</p>${languages()}</header><button id="open-lab" class="lab" data-a="open-lab"><svg viewBox="0 -14 400 252" aria-hidden="true">${LAB.gears.draw(1.2, { mine: '', other: '' }, LAB.settings('gears'))}</svg><span><b>${t('lab.title')}</b>${t('lab.lead')}<em>${t('lab.enter')}</em></span></button><ul>${order().map((k) => {
+    document.body.className = P ? 'atlas' : S || L ? `story${closeup() ? ' zoom' : ''}` : 'shelf';
+    $('#atlas').innerHTML = P ? mapPage() : '';
+    $('#shelf').innerHTML = S || L || P ? '' : `<header><h1>${t('ui.title')}</h1><p>${t('ui.lead')}</p>${languages()}</header><button id="map" class="lab sea" data-a="map"><svg viewBox="0 30 880 710" aria-hidden="true">${MAP.small(MAP.road.filter(been))}</svg><span><b>${t('map.title')}</b>${t('map.card')}<em>${t('map.enter')}</em></span></button><button id="open-lab" class="lab" data-a="open-lab"><svg viewBox="0 -14 400 252" aria-hidden="true">${LAB.gears.draw(1.2, { mine: '', other: '' }, LAB.settings('gears'))}</svg><span><b>${t('lab.title')}</b>${t('lab.lead')}<em>${t('lab.enter')}</em></span></button><ul>${order().map((k) => {
       const s = fresh(k);
       return `<li><button id="open-${k}" data-a="open-${k}"><svg viewBox="0 -14 400 252" aria-hidden="true">${MACHINES[k].draw(s, MACHINES[k].pose(s), '')}</svg><span><b>${t(`machines.${k}.name`)}</b>${solved.includes(k) ? `<small>${t('ui.solved')}</small>` : ''}</span></button></li>`;
     }).join('')}</ul>${extras()}`;
@@ -146,25 +169,28 @@
       $('#scene').setAttribute('aria-label', t(`lab.items.${L.id}.name`));
       $('#panel').innerHTML = `${labPage()}${'speechSynthesis' in self ? btn('hear', t('ui.hear')) : ''}<nav>${btn('prev', t('ui.back'))}</nav>`;
     }
-    document.title = L ? t('lab.title') : S ? m('intro.title') : t('ui.title');
+    document.title = P ? t('map.title') : L ? t('lab.title') : S ? m('intro.title') : t('ui.title');
     if (id) document.getElementById(id)?.focus({ preventScroll: true });
   }
   function step(n) {
     S.step = n; S.msg = null; pose();
-    if (n === 5 && !solved.includes(S.m)) { solved.push(S.m); try { localStorage.setItem('solved', JSON.stringify(solved)); } catch {} }
+    if (n === 5 && !solved.includes(S.m)) { solved.push(S.m); save('solved', solved); }
     show(); scrollTo(0, 0);
   }
   /** where: 'lab', 'lab/lever/near', 'crane', 'crane/push' (its first push, already traced), 'power/compare' (the notebook with a comparison) or 'power/wind' (one helper). */
   function open(where) {
     const [k, part] = where.split('/');
-    cancelAnimationFrame(anim); busy = false; L = null;
+    cancelAnimationFrame(anim); busy = false; L = null; P = null;
     if (kept?.where === where) { S = kept.S; kept = null; pose(); show(); scrollTo(0, 0); return; }
+    if (k === 'map') { S = null; kept = null; base = 'map'; P = { at: latest() }; show(); scrollTo(0, 0); if (!broad.matches) look(P.at); return; }
     if (k === 'lab') {
+      visit(k);
       const [, id, ...given] = where.split('/'), at = LAB.ids.includes(id) ? id : LAB.ids[0];
       S = null; L = { id: at, set: LAB.settings(at, given), still: calm, ask: null }; angle = 0.6;
       draw(); show(); scrollTo(0, 0); return;
     }
     S = MACHINES[k] ? { ...fresh(k), from: came } : null; came = null;
+    if (S) visit(k); else base = '';
     if (S && part === 'push') Object.assign(S, { step: 1, trail: 4 });
     if (S && part === 'compare') Object.assign(S, { step: 5, compare: Object.keys(M().compare)[0] });
     const helper = S && M().helpers.find((h) => h.id === part);
@@ -189,7 +215,8 @@
     self.speechSynthesis?.cancel();
     const DO = {
       open: () => { kept = null; goto(v); }, home: () => goto(''), again: () => open(S.m),
-      next: () => step(S.step + 1), prev: () => (L ? goto(kept?.where || '') : S.step ? step(S.step - 1) : goto(S.from ? `${S.from}/push` : '')),
+      next: () => step(S.step + 1), prev: () => (L ? goto(kept?.where || base) : S.step ? step(S.step - 1) : goto(S.from ? `${S.from}/push` : base)),
+      map: () => goto('map'), place: () => { P.at = v; show(); }, walk: () => { P.at = v; show(); look(v, true); $(`#place-${v}`).focus({ preventScroll: true }); },
       source: () => { came = S.m; goto(v === 'all' ? 'power' : `power/${v}`); }, push: () => goto(`${v}/push`), kin: () => goto(kin(S.m)),
       lang: () => { I18N.use(v); show(); },
       first: () => { if (v === M().first) { S.trail = 1; S.msg = null; } else S.msg = `push.wrong.${v}`; show(); },
@@ -222,6 +249,9 @@
   $('#scene').addEventListener('keydown', (e) => { const g = e.target.closest('[data-spot]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); spot(g.dataset.spot); } });
   addEventListener('hashchange', () => open(location.hash.slice(1)));
 
+  broad.addEventListener('change', () => { if (P) show(); });
+
+  history.scrollRestoration = 'manual'; // every page chooses its own place to start
   I18N.start();
   const start = (d) => { if (d?.m && MACHINES[d.m]) { S = { ...fresh(d.m), ...d }; pose(); show(); } else open(location.hash.slice(1)); };
   const hot = self.claude?.hot;

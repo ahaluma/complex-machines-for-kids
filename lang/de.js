@@ -13,6 +13,18 @@ LANG.de = {
     uses: 'Dieselbe Kraft steckt in:',
     kin: { power: 'Weiter: Was Strom alles kann', use: 'Woher der Strom kommt', toy: 'Weiter zum Batterie-Auto', ecar: 'Zum Aufziehauto', bike: 'Weiter zum Elektrofahrrad', ebike: 'Zum Fahrrad ohne Motor' },
   },
+  // The map: places have short names here, because little room is left under each picture
+  map: {
+    title: 'Landkarte', lead: 'Tippe auf einen Ort. Wohin führt er?',
+    card: 'Sieh nach, wo du schon warst und wohin die Wege führen.', enter: 'Zur Landkarte',
+    lands: { garden: 'Haus und Garten', street: 'Straße', site: 'Baustelle', power: 'Stromland', fire: 'Feuerland', fair: 'Jahrmarkt' },
+    places: { lab: 'Das Labor', barrow: 'Schubkarre', scissors: 'Schere', clock: 'Pendeluhr', bike: 'Fahrrad', ebike: 'Elektrofahrrad', toy: 'Aufziehauto', ecar: 'Batterie-Auto', crane: 'Kran', digger: 'Bagger', power: 'Stromgeneratoren', grid: 'Weg des Stroms', use: 'Was Strom kann', engine: 'Motoren mit Feuer', forever: 'Für-immer-Maschine' },
+    is: { fresh: 'noch nicht besucht', seen: 'schon besucht', solved: 'Fall gelöst', here: 'hier warst du zuletzt' },
+    ways: 'Von hier führen Abkürzungen zu:', way: 'Von hier führt eine Abkürzung zu:',
+    lab: 'Hier probierst du Hebel, Rollen und Zahnräder selbst aus. Diese Maschinen benutzen sie:',
+    secret: 'Der Erfinder verrät seine Tricks nicht. Löse den Fall, dann siehst du auch hier eine Abkürzung.',
+    legend: { fresh: 'Grau: Hier warst du noch nicht.', seen: 'Bunt: Hier warst du schon.', solved: 'Stern: Fall gelöst!', here: 'Nadel: Hier warst du zuletzt.', road: 'Gelber Weg: von einfach bis knifflig.', short: 'Rote Punkte: Abkürzungen.' },
+  },
   // The lab: every setting has a text, and the words under parts stand in the drawing
   lab: {
     title: 'Das Labor',

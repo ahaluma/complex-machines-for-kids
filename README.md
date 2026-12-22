@@ -25,9 +25,16 @@ files), and `#use` follows the generators the same way. They reuse the older dra
 ### Links between machines and their energy source
 
 At the end of "first push", a machine links to its source in `#power`, and every source there links
-back. The links follow from the machine's `trail` (`SOURCE` in `js/app.js`), so a new machine gets
+back. The links follow from the machine's `trail` (`SOURCE` in `js/map.js`), so a new machine gets
 them by itself. A helper can also point to
 other machines with the same part (`also` in `js/use.js`). `#power/compare` compares the sources, with their limits. Addresses: `#power/wind` opens one source, `#crane/push` a machine's first push.
+
+### Map
+
+`#map` shows every place as an island world: the yellow road visits all of them from simple to tricky,
+dotted shortcuts show where a place leads, and places the child has been to turn from grey to colour.
+The shortcuts follow from the links above (`WAYS` in `js/map.js`). A new machine needs a spot in both
+layouts of `MAP` and a short name in the language file. Visits stay in the browser (`localStorage`).
 
 ### Lab
 
@@ -58,6 +65,7 @@ German is the first language. English and Nepali are planned.
 - `js/app.js`: the story engine, the same for every machine and language
 - `js/bike.js`, `js/barrow.js`, `js/scissors.js`, `js/crane.js`, `js/power.js`, `js/use.js`, `js/grid.js`, `js/engine.js`, `js/digger.js`, `js/toy.js`, `js/clock.js`, `js/ecar.js`, `js/ebike.js`, `js/forever.js`: pictures and movement of one machine
 - `js/lab.js`: the experiments in the lab
+- `js/map.js`: the map and the ways between places
 - `js/closeup.js`: tools for the moving close-ups of parts
 - `js/bikeparts.js`: the moving close-ups of the bicycle parts
 - `js/draw.js`: shared drawing parts
