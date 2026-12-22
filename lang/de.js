@@ -318,7 +318,7 @@ LANG.de = {
     },
     power: {
       name: 'Stromgeneratoren',
-      scene: 'Eine Landschaft mit Windrad, Wasserrad, Dampfkraftwerk, Fahrrad, Solardach und Batterie',
+      scene: 'Eine Landschaft mit Windrad, Wasserrad, Dampfkraftwerk, Atomkraftwerk, Fahrrad, Solardach und Batterie',
       board: { diff: 'anders', same: 'gleich', still: 'nichts dreht sich', store: 'Vorrat' },
       intro: { title: 'Wer macht den Strom?', text: ['Du drückst auf den Schalter, und die Lampe leuchtet. Irgendwo muss gerade jemand oder etwas diesen Strom machen. Aber wer?', 'Hier stehen viele Stromquellen. Sie sehen ganz verschieden aus. Komm, wir suchen, was bei ihnen gleich ist.'] },
       push: {
@@ -337,11 +337,12 @@ LANG.de = {
           wind: { name: 'Windrad', kind: 'Wind dreht', say: 'Puste gegen ein Windrädchen, und es dreht sich. Beim großen Windrad pustet der Wind. Innen dreht sich dann ein Magnet an einem aufgewickelten Kupferdraht vorbei, der Spule. Das schubst den Strom im Draht an. Kein Wind, kein Strom.', parts: { turn: 'Flügel', drive: 'Wind schiebt', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator' } },
           water: { name: 'Wasserrad', kind: 'Wasser dreht', say: 'Halte einen Löffel unter den Wasserhahn. Spürst du, wie das Wasser drückt? Hier fällt es auf die Schaufeln und dreht das Rad. Und rechts? Da sitzt wieder der Generator mit Magnet und Spule. Die Sonne hat das Wasser als Wolke nach oben gebracht, und die Schwerkraft zieht es herunter.', parts: { turn: 'Schaufelrad', drive: 'Das Wasser fällt', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator' } },
           steam: { name: 'Dampfkraftwerk', kind: 'Dampf dreht', say: 'Wenn Wasser im Topf kocht, klappert der Deckel. Der Dampf drückt ihn hoch. Schau dir das nur von Weitem und mit einem Erwachsenen an, denn Dampf ist sehr heiß! Im Kraftwerk pustet Dampf gegen ein Rad mit vielen Schaufeln, die Turbine. Das Feuer brennt zum Beispiel mit Kohle, Gas oder Holz.', parts: { turn: 'Turbine', drive: 'Der Dampf pustet', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator' } },
+          atom: { name: 'Atomkraftwerk', kind: 'Dampf dreht, Uran heizt', modes: { plant: 'Das Kraftwerk', split: 'Uran-Spaltung' }, modeSay: { plant: 'Schau genau hin: Dampf, Turbine, Magnet, Spule. Das kennst du alles vom Dampfkraftwerk! Neu ist nur, was das Wasser heiß macht. Hier brennt kein Feuer. In den Brennstäben steckt Uran, ein schweres Metall aus Gestein. Es ist älter als die Erde und stammt nicht von unserer Sonne, sondern von uralten Sternen.', split: 'Stups eine Murmel in einen Haufen Murmeln, und er fliegt auseinander. Alles besteht aus winzigen Teilchen, den Atomen. Trifft ein noch kleineres Teilchen den Kern von einem Uran-Atom, zerbricht er. Dabei wird es sehr heiß, und neue Teilchen fliegen zum nächsten Kern. Im Kraftwerk fangen besondere Stäbe viele davon ein, damit es nicht zu heiß wird.' }, parts: { turn: 'Turbine', drive: 'Der Dampf pustet', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator', rods: 'Brennstäbe', core: 'Uran-Kern', tiny: 'Teilchen', heat: 'Hitze!', next: 'Die nächsten Kerne' } },
           hand: { name: 'Fahrrad-Dynamo', kind: 'Muskeln drehen', say: 'Ein Dynamo ist ein kleiner Generator am Fahrrad. Du trittst, das Rad dreht sich, und der Magnet im Dynamo dreht sich mit. Schon leuchtet die Lampe. Dafür musst du ein kleines bisschen kräftiger treten. Geschenkt ist der Strom nicht!', parts: { turn: 'Rad', drive: 'Deine Beine treten', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator' } },
           solar: { name: 'Solarzelle', kind: 'Licht schubst', say: 'Manche Taschenrechner haben oben ein dunkles Feld. Das ist eine Solarzelle. Hier dreht sich gar nichts! Das Licht schubst in der Solarzelle winzige Teilchen an, und die laufen als Strom durch den Draht. Zieht eine Wolke vorbei, wird die Lampe schwächer.', parts: { sun: 'Sonnenlicht', cell: 'Solarzelle', still: 'Nichts dreht sich', lamp: 'Lampe' } },
           battery: { name: 'Batterie', kind: 'Ein Vorrat', modes: { use: 'Leuchten', charge: 'Aufladen' }, modeSay: { use: 'Eine Batterie ist wie eine Brotdose für Schubs: Vorher muss jemand etwas hineintun. In ihr stecken zwei verschiedene Stoffe. Verbindet man sie mit Draht und Lampe, verändern sich die Stoffe langsam, und dabei fließt Strom. Sind sie verbraucht, ist die Batterie leer.', charge: 'Manche Batterien kann man wieder füllen, zum Beispiel im Handy. Sie heißen Akkus. Der Strom vom Ladegerät macht die Veränderung der Stoffe rückgängig. Gewöhnliche Batterien darf man nicht aufladen. Und aufmachen darf man keine, das ist gefährlich.' }, parts: { one: 'Stoff eins', two: 'Stoff zwei', store: 'Vorrat', lamp: 'Lampe', plug: 'Ladegerät' } },
         },
-        done: 'Hast du es bemerkt? Bei Wind, Wasser, Dampf und Fahrrad steckt innen immer dasselbe: ein Magnet, der sich an einer Spule dreht. Anders ist nur, wer dreht. Die Solarzelle und die Batterie machen es ohne Drehen.',
+        done: 'Hast du es bemerkt? Bei Wind, Wasser, Dampf, Atomkraft und Fahrrad steckt innen immer dasselbe: ein Magnet, der sich an einer Spule dreht. Anders ist nur, wer dreht. Die Solarzelle und die Batterie machen es ohne Drehen.',
       },
       trade: {
         rounds: {
@@ -350,7 +351,10 @@ LANG.de = {
             fail: 'Dunkel geblieben! Schau noch einmal hin: Was braucht diese Stromquelle, und ist das gerade da?', next: 'Und am Abend?' },
           evening: { title: 'Sonne für den Abend', ask: 'Am Tag scheint die Sonne aufs Dach. Die Lampe brauchst du aber erst am Abend. Was schließt du an?', options: { solar: 'Nur die Solarzelle', battery: 'Solarzelle und Akku' }, go: 'Einen Tag warten!',
             win: 'Geschafft! Am Tag hat die Solarzelle den Akku gefüllt. Am Abend gibt er den Strom wieder her.',
-            fail: 'Am Tag gab es viel Strom, aber abends ist es dunkel. Wo könnte man den Strom vom Tag aufheben?' },
+            fail: 'Am Tag gab es viel Strom, aber abends ist es dunkel. Wo könnte man den Strom vom Tag aufheben?', next: 'Und ein ganzes Dorf?' },
+          village: { title: 'Ein Dorf ohne Abgase', ask: 'Ein Dorf will nur Strom aus Sonne, Wind und Wasser. Es soll bei jedem Wetter hell sein, auch nachts. Was baust du?', options: { sun: 'Nur Solarzellen', air: 'Nur Windräder', mix: 'Von allem etwas und Akkus' }, go: 'Tag und Nacht testen!',
+            win: 'Hell bei Wind, bei Stille und in der Nacht! Wenn eine Quelle Pause macht, helfen die anderen. Dafür musst du viel mehr bauen als nur eine Sache.',
+            fail: 'Das ging nur eine Weile gut, dann hat deine Stromquelle Pause gemacht. Wer könnte einspringen?' },
         },
         sum: 'Jede Stromquelle hat ihre gute Seite. Sonne und Wind kosten keinen Brennstoff, sind aber nicht immer da. Das Feuer im Kraftwerk brennt, wann man will, aber es verbraucht Brennstoff und macht Abgase. Ein Akku hebt Strom auf, muss aber vorher gefüllt werden.',
       },
@@ -366,7 +370,18 @@ LANG.de = {
       },
       book: {
         title: 'Fall gelöst, Strom-Detektiv!',
-        items: [['Was ist gleich?', 'Bei Wind, Wasser, Dampf und Fahrrad dreht sich ein Magnet an einer Spule. Und alle brauchen einen Schubs von außen.'], ['Was ist anders?', 'Wer dreht: Luft, Wasser, Dampf oder deine Beine. Bei der Solarzelle dreht sich nichts, da schubst das Licht.'], ['Und die Batterie?', 'Sie ist ein Vorrat. Sie gibt nur her, was vorher in ihr steckte.']],
+        items: [['Was ist gleich?', 'Bei Wind, Wasser, Dampf, Atomkraft und Fahrrad dreht sich ein Magnet an einer Spule. Und alle brauchen einen Schubs von außen.'], ['Was ist anders?', 'Wer dreht: Luft, Wasser, Dampf oder deine Beine. Bei der Solarzelle dreht sich nichts, da schubst das Licht.'], ['Und die Batterie?', 'Sie ist ein Vorrat. Sie gibt nur her, was vorher in ihr steckte.']],
+        compare: {
+          title: 'Welche Stromquelle ist besser?', ask: 'Das kommt darauf an, was du fragst. Tippe auf eine Frage und schau ins Bild.',
+          items: {
+            fumes: { ask: 'Macht sie Abgase?', marks: { solar: 'keine', wind: 'keine', water: 'keine', steam: 'sehr viele', atom: 'keine' }, say: 'Gemeint ist: beim Strommachen. Kohle und Gas machen Abgase, die das Klima aufheizen. Beim Bauen entstehen aber bei allen ein paar.' },
+            always: { ask: 'Ist sie immer da?', marks: { solar: 'nur bei Licht', wind: 'nur bei Wind', water: 'meistens', steam: 'ja', atom: 'ja, fast immer' }, say: 'Das ist die größte Grenze von Sonne und Wind. Nachts und bei Windstille braucht man Speicher oder eine andere Quelle.' },
+            supply: { ask: 'Reicht der Nachschub?', marks: { solar: 'für immer neu', wind: 'für immer neu', water: 'für immer neu', steam: 'wird weniger', atom: 'wird weniger' }, say: 'Sonne, Wind und Wasser kommen immer wieder. Darum heißen sie erneuerbar. Kohle, Gas und Uran holt man aus der Erde, und dort wachsen sie nicht schnell genug nach.' },
+            waste: { ask: 'Bleibt Gefährliches übrig?', marks: { solar: 'kaum', wind: 'kaum', water: 'kaum', steam: 'Asche und Ruß', atom: 'ja, sehr lange' }, say: 'Der Müll aus dem Atomkraftwerk strahlt. Man sieht und riecht das nicht, aber es macht krank. Er muss viele, viele tausend Jahre sicher eingeschlossen sein. Unfälle sind selten, können aber sehr schlimm sein.' },
+            space: { ask: 'Braucht sie viel Platz?', marks: { solar: 'viel, auch Dächer', wind: 'viel Abstand', water: 'oft ganze Täler', steam: 'auch für Kohle', atom: 'wenig' }, say: 'Für große Wasserkraftwerke staut man Flüsse auf, und das verändert das Leben von Fischen und Menschen. Solarzellen passen gut auf Dächer, wo sonst nichts ist.' },
+          },
+          sum: 'Erneuerbare Quellen haben große Vorteile: keine Abgase beim Strommachen und immer neuer Nachschub. Ihre Grenzen sind Wetter und Platz. Darum mischt man sie und baut Speicher und Leitungen. Bei der Atomkraft sind sich die Menschen nicht einig: Deutschland hat seine Atomkraftwerke abgeschaltet, andere Länder nutzen sie weiter.',
+        },
         home: 'Geh auf Suche: Was läuft bei dir zu Hause mit Batterie, was mit Steckdose und was mit Sonnenlicht? Nur schauen, nichts aufschrauben!',
       },
     },

@@ -3,7 +3,7 @@
 // language (lang/*.js) brings the words. Nothing here is specific to one machine or language.
 {
   const $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fresh = (m) => ({ m, step: 0, msg: null, trail: 0, found: [], spot: null, mode: null, still: false, round: Object.keys(MACHINES[m].rounds)[0], pick: null, won: [], guess: null, rolled: [], land: null });
+  const fresh = (m) => ({ m, step: 0, msg: null, trail: 0, found: [], spot: null, mode: null, still: false, round: Object.keys(MACHINES[m].rounds)[0], pick: null, won: [], guess: null, compare: null, rolled: [], land: null });
   let L = null; // the lab: { id, set, still, ask, back }, never together with S
   let kept = null; // a story that waits while the child is in the lab: { S, where }
   let S = null, V = {}, anim = 0, busy = false;
@@ -102,10 +102,10 @@
     },
     () => {
       const p = m('book');
-      return `<h1>${p.title}</h1><ul class="book">${p.items.map(([q, a]) => `<li><b>${q}</b>${a}</li>`).join('')}</ul>${say(p.home)}${row(...(kin(S.m) ? [btn('kin', t(`ui.kin.${S.m}`), M().grew ? '' : 'class="go"')] : []), btn('home', t('ui.home'), kin(S.m) && !M().grew ? '' : 'class="go"'), btn('again', t('ui.again')))}`;
+      return `<h1>${p.title}</h1><ul class="book">${p.items.map(([q, a]) => `<li><b>${q}</b>${a}</li>`).join('')}</ul>${p.compare ? `<h2>${p.compare.title}</h2><p>${p.compare.ask}</p>${row(...Object.entries(p.compare.items).map(([k, c]) => btn(`compare-${k}`, c.ask, `aria-pressed="${S.compare === k}"`)))}${say(S.compare && p.compare.items[S.compare].say)}<p>${p.compare.sum}</p>` : ''}${say(p.home)}${row(...(kin(S.m) ? [btn('kin', t(`ui.kin.${S.m}`), M().grew ? '' : 'class="go"')] : []), btn('home', t('ui.home'), kin(S.m) && !M().grew ? '' : 'class="go"'), btn('again', t('ui.again')))}`;
     },
   ];
-  const ready = () => !busy && [true, S.trail === 4, S.found.length === M().helpers.length, S.won.length === 2, S.rolled.length === M().grounds.length, true][S.step];
+  const ready = () => !busy && [true, S.trail === 4, S.found.length === M().helpers.length, S.won.length === Object.keys(M().rounds).length, S.rolled.length === M().grounds.length, true][S.step];
 
   // The switch appears as soon as a second language is registered.
   const languages = () => (Object.keys(LANG).length < 2 ? '' : `<div class="row" role="group" aria-label="${t('ui.language')}">${Object.entries(LANG).map(([c, l]) => btn(`lang-${c}`, l.name, `lang="${c}" aria-pressed="${c === I18N.code}"`)).join('')}</div>`);
@@ -154,7 +154,7 @@
     if (n === 5 && !solved.includes(S.m)) { solved.push(S.m); try { localStorage.setItem('solved', JSON.stringify(solved)); } catch {} }
     show(); scrollTo(0, 0);
   }
-  /** where: 'lab', 'lab/lever/near', 'crane', 'crane/push' (its first push, already traced) or 'power/wind' (one helper). */
+  /** where: 'lab', 'lab/lever/near', 'crane', 'crane/push' (its first push, already traced), 'power/compare' (the notebook with a comparison) or 'power/wind' (one helper). */
   function open(where) {
     const [k, part] = where.split('/');
     cancelAnimationFrame(anim); busy = false; L = null;
@@ -166,6 +166,7 @@
     }
     S = MACHINES[k] ? { ...fresh(k), from: came } : null; came = null;
     if (S && part === 'push') Object.assign(S, { step: 1, trail: 4 });
+    if (S && part === 'compare') Object.assign(S, { step: 5, compare: Object.keys(M().compare)[0] });
     const helper = S && M().helpers.find((h) => h.id === part);
     if (helper) S.step = 2;
     if (S) pose();
@@ -202,7 +203,8 @@
       still: () => { const now = S || L; now.still = !now.still; draw(); show(); },
       pick: () => { S.pick = v; S.msg = null; pose(); show(); },
       ride,
-      round: () => { S.round = Object.keys(M().rounds)[1]; S.pick = null; S.msg = null; pose(); show(); },
+      round: () => { const all = Object.keys(M().rounds); S.round = all[all.indexOf(S.round) + 1]; S.pick = null; S.msg = null; pose(); show(); },
+      compare: () => { S.compare = S.compare === v ? null : v; draw(); show(); },
       guess: () => { S.guess = v; show(); },
       roll: () => coast(v),
       hear() {

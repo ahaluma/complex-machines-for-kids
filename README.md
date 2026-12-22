@@ -27,7 +27,7 @@ files), and `#use` follows the generators the same way. They reuse the older dra
 At the end of "first push", a machine links to its source in `#power`, and every source there links
 back. The links follow from the machine's `trail` (`SOURCE` in `js/app.js`), so a new machine gets
 them by itself. A helper can also point to
-other machines with the same part (`also` in `js/use.js`). Addresses: `#power/wind` opens one source, `#crane/push` a machine's first push.
+other machines with the same part (`also` in `js/use.js`). `#power/compare` compares the sources, with their limits. Addresses: `#power/wind` opens one source, `#crane/push` a machine's first push.
 
 ### Lab
 

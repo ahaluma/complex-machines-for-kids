@@ -72,6 +72,8 @@ test('every machine has words for all of its parts', () => {
     same(Object.keys(m.rounds), Object.keys(w.trade.rounds));
     for (const [r, answer] of Object.entries(m.rounds)) assert.ok(w.trade.rounds[r].options[answer], `${id} ${r}`);
     for (const k of ['options', 'flags', 'after']) same(m.grounds, Object.keys(w.friction[k]));
+    same(Object.keys(m.compare || {}), Object.keys(w.book.compare?.items || {}));
+    for (const [q, marks] of Object.entries(m.compare || {})) same(Object.keys(marks), Object.keys(w.book.compare.items[q].marks));
     assert.equal(m.trail.length, w.push.trail.length);
   }
 });
