@@ -116,7 +116,7 @@
   MACHINES.grid = {
     closeups,
     helpers: [
-      { id: 'trafo', at: [64, 190], pic: PIC.gears, modes: ['up', 'down'] }, { id: 'line', at: [104, 112], pic: PIC.crowd }, { id: 'lake', at: [190, 142], pic: PIC.bucket, modes: ['store', 'give'] },
+      { id: 'trafo', curious: true, at: [64, 190], pic: PIC.gears, modes: ['up', 'down'] }, { id: 'line', curious: true, at: [104, 112], pic: PIC.crowd }, { id: 'lake', at: [190, 142], pic: PIC.bucket, modes: ['store', 'give'] },
       { id: 'fuse', at: [364, 140], pic: PIC.sleeve, modes: ['one', 'much'] }, { id: 'circuit', at: [364, 186], pic: PIC.track, modes: ['closed', 'open'] },
     ],
     first: 'plant',

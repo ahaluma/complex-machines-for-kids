@@ -10,7 +10,8 @@ LANG.de = {
     hear: 'Vorlesen', part: 'Teil {n} von {m}', language: 'Sprache', solved: 'Fall gelöst', stepBack: 'Einen Schritt zurück',
     whole: 'Ganze Maschine', stop: 'Anhalten', turn: 'Drehen',
     sources: { hand: 'So machen Muskeln Strom', wind: 'So macht Wind Strom', battery: 'So funktioniert eine Batterie', steam: 'So macht Dampf Strom', all: 'Alle Stromquellen vergleichen' },
-    uses: 'Dieselbe Kraft steckt in:',
+    uses: 'Dieser Schubs steckt auch in:',
+    curious: 'Für Neugierige',
     kin: { power: 'Weiter: Was Strom alles kann', use: 'Woher der Strom kommt', toy: 'Weiter zum Batterie-Auto', ecar: 'Zum Aufziehauto', bike: 'Weiter zum Elektrofahrrad', ebike: 'Zum Fahrrad ohne Motor' },
   },
   // The map: places have short names here, because little room is left under each picture
@@ -40,7 +41,7 @@ LANG.de = {
       more: { ask: 'Wann wird sie größer?', say: 'Wenn deine Hand einen langen Weg macht und die Last nur einen kurzen. Du drückst sanft, dafür länger.' },
       less: { ask: 'Wann wird sie kleiner?', say: 'Wenn deine Hand nur einen kurzen Weg macht und die Last einen langen. Du musst fest drücken, dafür geht es schnell und weit.' },
       turn: { ask: 'Wann wird sie umgeleitet?', say: 'Wenn du in eine Richtung drückst oder ziehst und die Last sich in eine andere bewegt.' },
-      share: { ask: 'Wann wird sie verteilt?', say: 'Wenn mehrere Seile oder Flächen sich die Arbeit teilen. Jedes trägt dann nur einen Teil.' },
+      share: { ask: 'Wann wird sie verteilt?', say: 'Wenn mehrere mithelfen, zum Beispiel vier Seile. Jedes trägt dann nur einen Teil.' },
     },
     items: {
       lever: {
@@ -89,7 +90,7 @@ LANG.de = {
         name: 'Zahnräder und Kette', load: 'Stein',
         what: 'Du drehst am goldenen Zahnrad. Das silberne zieht den Stein hoch. Such dir die Größen aus!',
         set: { mine: { name: 'Dein goldenes Zahnrad', small: 'Klein', middle: 'Mittel', big: 'Groß' }, other: { name: 'Das silberne Zahnrad', small: 'Klein', middle: 'Mittel', big: 'Groß' }, link: { name: 'Wie sind sie verbunden?', chain: 'Mit einer Kette', teeth: 'Zahn an Zahn' } },
-        say: { more: 'Klein treibt Groß an: Du kurbelst oft und leicht. Das große Zahnrad dreht sich langsam, aber mit viel Kraft.', less: 'Groß treibt Klein an: Du musst fest kurbeln. Dafür dreht sich das kleine Zahnrad schnell, und der Stein saust hoch.', same: 'Beide sind gleich groß. Kraft und Tempo bleiben gleich.', chain: 'Die Kette bringt deine Kraft zu einem Zahnrad, das weiter weg ist. Beide drehen sich in dieselbe Richtung.', teeth: 'Zahn an Zahn drehen sich die beiden in entgegengesetzte Richtungen.' },
+        say: { more: 'Klein treibt Groß an: Du kurbelst oft und leicht. Das große Zahnrad dreht sich langsam, aber mit viel Kraft.', less: 'Groß treibt Klein an: Du musst fest kurbeln. Dafür dreht sich das kleine Zahnrad schnell, und der Stein saust hoch.', same: 'Beide sind gleich groß. Kraft und Tempo bleiben gleich.', chain: 'Die Kette bringt deine Kraft zu einem Zahnrad, das weiter weg ist. Beide drehen sich in dieselbe Richtung.', teeth: 'Zahn an Zahn: Dreht sich eins links herum, dreht sich das andere rechts herum.' },
         parts: { mine: 'Hier drehst du', other: 'Hier hängt der Stein' },
       },
       train: {
@@ -172,8 +173,8 @@ LANG.de = {
         options: { chain: 'Die Kette', pedal: 'Die Pedale', legs: 'Meine Beine' },
         wrong: { chain: 'Die Kette gibt den Schubs nur weiter. Wer zieht an der Kette?', pedal: 'Fast! Aber Pedale bewegen sich erst, wenn etwas auf sie drückt. Was drückt da?' },
         trail: ['Beine', 'Frühstück', 'Pflanzen', 'Sonne'],
-        trace: ['Woher haben deine Beine ihre Kraft?', 'Und woher hat sie das Frühstück?', 'Und woher haben sie die Pflanzen?'],
-        done: 'Die Kraft in deinen Beinen war einmal Sonnenlicht! Sie wurde weitergereicht wie der Stab beim Staffellauf. Das Fahrrad macht selbst keine Kraft.',
+        trace: ['Woher haben deine Beine ihren Schubs?', 'Und woher hat ihn das Frühstück?', 'Und woher haben ihn die Pflanzen?'],
+        done: 'Der Schubs aus deinen Beinen war einmal Sonnenlicht! Er wurde weitergereicht wie der Stab beim Staffellauf. Das Fahrrad macht selbst keinen Schubs. Erwachsene nennen den Schubs Energie.',
       },
       helpers: {
         title: 'Finde die Helfer',
@@ -182,11 +183,11 @@ LANG.de = {
           crank: { name: 'Pedale', kind: 'Rad und Achse', say: 'Einen Türknauf drehst du ganz leicht. Nur den dünnen Stab dahinter zu drehen, wäre richtig schwer. Pedale machen denselben Trick. Deine Füße laufen einen großen Kreis, darum dürfen sie sanft drücken.', parts: { pedal: 'Pedal', crank: 'Kurbel', axle: 'Achse', ring: 'Zahnrad' } },
           gears: { name: 'Zahnräder', kind: 'Zahnräder', say: 'Drück deine Fingerknöchel ineinander wie die Zähne von einem Reißverschluss. Bewegst du eine Faust, muss die andere mit. Ein Zahnrad ist ein Kreis aus winzigen Hebeln. Schau auf die roten Hebel: Unter derselben Kette dreht sich das große Rad langsam und das kleine schnell.', parts: { chain: 'Kette', big: 'Großes Zahnrad', slow: 'langsam, viel Kraft', small: 'Kleines Zahnrad', fast: 'schnell, wenig Kraft', lever: 'Winziger Hebel' } },
           chain: { name: 'Kette und Riemen', kind: 'Zieht, was weit weg ist', modes: { chain: 'Kette', belt: 'Riemen' }, modeSay: { chain: 'Haltet zu zweit ein Springseil. Ziehst du an deinem Ende, spürt es das andere Kind sofort, auch wenn es weit weg steht. Die Kette macht das ohne Pause. Jedes Glied greift um einen Zahn, darum rutscht nichts durch.', belt: 'Manche Fahrräder haben statt der Kette einen Riemen. Er ist aus einem Stück, biegsam und leise, und er braucht kein Öl. Innen hat er kleine Zähne, die in die Lücken vom Zahnrad greifen. Ziehen kann er genauso wie die Kette.' }, parts: { chain: 'Kette', belt: 'Riemen', link: 'Kettenglied', cog: 'Riemenzahn', front: 'Vorne, bei den Pedalen', back: 'Am Hinterrad' } },
-          wheel: { name: 'Räder', kind: 'Rad und Achse', say: 'Schieb ein schweres Buch über den Teppich. Es kratzt und bremst. Leg jetzt runde Stifte darunter und schieb noch mal. Es gleitet! Räder machen aus Kratzen ein Rollen.', parts: { tyre: 'Reifen', rim: 'Felge', spoke: 'Speiche', axle: 'Achse' } },
+          wheel: { name: 'Räder', kind: 'Rad und Achse', say: 'Schieb ein schweres Buch über den Teppich. Es kratzt und bremst. Leg jetzt runde Stifte darunter und schieb noch mal. Es rollt! Räder machen aus Kratzen ein Rollen.', parts: { tyre: 'Reifen', rim: 'Felge', spoke: 'Speiche', axle: 'Achse' } },
           brake: { name: 'Bremsgriff', kind: 'Hebel', say: 'Leg ein Lineal quer über einen Stift und ein Buch auf das kurze Ende. Drück auf das lange Ende. Das Buch geht hoch! Auch der Bremsgriff ist ein Hebel. Deine Finger bewegen sich ein langes Stück, und die Bremse drückt ein kurzes Stück ganz fest zu.', parts: { handle: 'Bremsgriff', pivot: 'Drehpunkt', cable: 'Bremszug', pad: 'Bremsklotz' } },
           bolt: { name: 'Schrauben', kind: 'Schraube', say: 'Dreh den Deckel auf ein Marmeladenglas. Ein paar leichte Drehungen, und er sitzt fest. Eine Schraube ist eine Rampe, die sich um einen Stab wickelt. Solche kleinen Schrauben halten das ganze Fahrrad zusammen.', parts: { head: 'Kopf', thread: 'Gewinde', ramp: 'Eine Rampe,', stick: 'um einen Stab gewickelt' } },
         },
-        done: 'Das ist die ganze Mannschaft! Die Helfer geben deine Kraft weiter und verändern sie. Dazutun können sie nichts.',
+        done: 'Das ist die ganze Mannschaft! Die Helfer geben deinen Schubs weiter. Sie machen daraus viel Kraft oder viel Tempo. Mehr Schubs wird es nie.',
       },
       trade: {
         rounds: {
@@ -225,8 +226,8 @@ LANG.de = {
         options: { wheel: 'Das Rad', handle: 'Die Griffe', muscle: 'Meine Muskeln' },
         wrong: { wheel: 'Das Rad rollt erst, wenn jemand schiebt. Wer schiebt?', handle: 'Fast! Aber die Griffe warten, bis jemand sie anhebt. Wer hebt sie an?' },
         trail: ['Muskeln', 'Apfel', 'Baum', 'Sonne'],
-        trace: ['Woher haben deine Muskeln ihre Kraft?', 'Und woher hat sie der Apfel?', 'Und woher hat sie der Baum?'],
-        done: 'Ganz am Anfang war die Sonne! Die Schubkarre ist nicht stärker als du. Sie macht selbst keine Kraft, sie hilft dir nur, deine gut zu benutzen.',
+        trace: ['Woher haben deine Muskeln ihren Schubs?', 'Und woher hat ihn der Apfel?', 'Und woher hat ihn der Baum?'],
+        done: 'Ganz am Anfang war die Sonne! Die Schubkarre ist nicht stärker als du. Den Schubs gibst immer du. Sie tauscht nur: Du hebst leichter, dafür einen längeren Weg.',
       },
       helpers: {
         title: 'Finde die Helfer',
@@ -237,7 +238,7 @@ LANG.de = {
           ramp: { name: 'Schräge Wand', kind: 'Schiefe Ebene', say: 'Auf der Rutsche kommst du von allein ins Rutschen, denn die Erde zieht dich nach unten. Die Wanne ist vorne schräg wie eine Rutsche. Kippst du die Schubkarre nach vorne, rutscht alles heraus.', parts: { wall: 'Schräge Wand', pivot: 'Drehpunkt' } },
           bolt: { name: 'Schrauben', kind: 'Schraube', say: 'Dreh den Deckel auf ein Marmeladenglas. Ein paar leichte Drehungen, und er sitzt fest. Eine Schraube ist eine Rampe, die sich um einen Stab wickelt. Solche Schrauben halten Wanne und Griffe zusammen.', parts: { head: 'Kopf', thread: 'Gewinde', ramp: 'Eine Rampe,', stick: 'um einen Stab gewickelt' } },
         },
-        done: 'Das ist die ganze Mannschaft! Zusammen machen sie das Heben und Schieben leicht. Die Kraft kommt trotzdem von dir.',
+        done: 'Das ist die ganze Mannschaft! Zusammen machen sie das Heben und Schieben leicht. Der Schubs kommt trotzdem von dir.',
       },
       trade: {
         rounds: {
@@ -251,14 +252,14 @@ LANG.de = {
         sum: 'Das ist der Tausch in jedem Hebel: leicht heben, dafür kommt die Last nur ein kleines Stück hoch. Oder schwer heben, dafür kommt sie weit hoch. Beides zusammen gibt es nicht.',
       },
       friction: {
-        title: 'Wie weit reicht deine Kraft?',
-        ask: 'Du hast einen Apfel gegessen und schiebst los. Rate zuerst. Welche Schubkarre fährt für immer, ohne neue Kraft?',
+        title: 'Wie weit reicht dein Schubs?',
+        ask: 'Du hast einen Apfel gegessen und schiebst los. Rate zuerst. Welche Schubkarre fährt für immer, ohne neuen Schubs?',
         options: { oil: 'Mit Öl an der Achse', dry: 'Mit Quietsche-Rad', flat: 'Mit plattem Reifen' }, none: 'Keine',
         flags: { oil: 'Öl', dry: 'Quietsch', flat: 'Platt' },
-        meet: 'Das ist die Reibung, unsere kleine Diebin. Überall, wo etwas reibt, nimmt sie sich ein bisschen von deiner Kraft. Schieb jede Schubkarre, bis du müde bist.',
-        after: { oil: 'Das ging weit! Öl macht es der Diebin schwer. Aber auch hier war die Kraft einmal alle. Probier noch eine.', dry: 'Quietsch! Das Geräusch und die warme Achse kommen von deiner Kraft. Probier noch eine.', flat: 'Der platte Reifen wird bei jeder Drehung geknetet. Das kostet viel Kraft. Probier noch eine.' },
+        meet: 'Das ist die Reibung, unsere kleine Diebin. Überall, wo etwas reibt, nimmt sie sich ein bisschen von deinem Schubs. Schieb jede Schubkarre, bis du müde bist.',
+        after: { oil: 'Das ging weit! Öl macht es der Diebin schwer. Aber auch hier war der Schubs irgendwann alle. Probier noch eine.', dry: 'Quietsch! Das Geräusch und die warme Achse kommen von deinem Schubs. Probier noch eine.', flat: 'Der platte Reifen wird bei jeder Drehung geknetet. Das kostet viel Schubs. Probier noch eine.' },
         right: 'Richtig geraten!', surprise: 'Überraschung!',
-        done: 'Keine Schubkarre fährt für immer. Öl und ein praller Reifen machen den Weg länger, aber ein bisschen Kraft wird immer zu Wärme und Geräusch. Dann brauchst du eine Pause und noch einen Apfel.',
+        done: 'Keine Schubkarre fährt für immer. Öl und ein praller Reifen machen den Weg länger, aber ein bisschen Schubs wird immer zu Wärme und Geräusch. Dann brauchst du eine Pause und noch einen Apfel.',
       },
       book: {
         title: 'Fall gelöst, Maschinen-Detektiv!',
@@ -276,18 +277,18 @@ LANG.de = {
         options: { blade: 'Die Klingen', handle: 'Die Griffe', hand: 'Meine Hand' },
         wrong: { blade: 'Die Klingen gehen erst zu, wenn die Griffe zugehen. Wer bewegt die Griffe?', handle: 'Fast! Aber die Griffe warten, bis jemand sie zusammendrückt. Wer drückt?' },
         trail: ['Muskeln', 'Brot', 'Getreide', 'Sonne'],
-        trace: ['Woher haben deine Handmuskeln ihre Kraft?', 'Und woher hat sie das Brot?', 'Und woher hat sie das Getreide?'],
-        done: 'Sogar in einem kleinen Schnipp steckt Sonnenlicht! Die Schere macht selbst keine Kraft. Sie bringt die Kraft deiner Hand genau dorthin, wo du schneiden willst.',
+        trace: ['Woher haben deine Handmuskeln ihren Schubs?', 'Und woher hat ihn das Brot?', 'Und woher hat ihn das Getreide?'],
+        done: 'Sogar in einem kleinen Schnipp steckt Sonnenlicht! Die Schere macht selbst keinen Schubs. Sie bringt den Schubs aus deiner Hand genau dorthin, wo du schneiden willst.',
       },
       helpers: {
         title: 'Finde die Helfer',
         ask: 'Tippe an der Schere auf ein Fragezeichen. Hinter jedem steckt ein Trick, den du schon kennst.',
         items: {
-          lever: { name: 'Zwei Hälften', kind: 'Hebel', say: 'Denk an eine Wippe. Wer ganz außen sitzt, hebt den anderen leicht hoch. Jede Hälfte der Schere ist so eine Wippe. Auf der einen Seite drücken deine Finger, auf der anderen schneidet die Klinge.', parts: { handle: 'Griff', push: 'hier drückst du', pivot: 'Drehpunkt', blade: 'Klinge', cut: 'hier schneidet sie' } },
-          wedge: { name: 'Klingen', kind: 'Keil', say: 'Leg zwei Kissen dicht nebeneinander. Mach deine Hände vorne spitz und schieb sie dazwischen. Die Kissen gehen auseinander! Eine Klinge ist auch vorne ganz dünn und wird dann dicker. So drängt sie das Papier auseinander.', parts: { blade: 'Klinge', paper: 'Papier', apart: 'nach unten drücken, zur Seite schieben' } },
+          lever: { name: 'Zwei Hälften', kind: 'Hebel', say: 'Denk an eine Wippe. Sitzt du ganz außen und ein anderes Kind nah an der Mitte, hebst du es leicht hoch. Jede Hälfte der Schere ist so eine Wippe. Auf der einen Seite drücken deine Finger, auf der anderen schneidet die Klinge.', parts: { handle: 'Griff', push: 'hier drückst du', pivot: 'Drehpunkt', blade: 'Klinge', cut: 'hier schneidet sie' } },
+          wedge: { name: 'Klingen', kind: 'Keil', say: 'Leg zwei Kissen dicht nebeneinander. Mach deine Hände vorne spitz und schieb sie dazwischen. Die Kissen gehen auseinander! Auch jede Klinge hat eine dünne Kante, wie ein Keil. Die beiden Klingen gleiten dicht aneinander vorbei. Zusammen trennen sie das Papier.', parts: { blade: 'Klinge', paper: 'Papier', apart: 'nach unten drücken, zur Seite schieben' } },
           bolt: { name: 'Schraube', kind: 'Schraube', say: 'Dreh den Deckel auf ein Marmeladenglas. Ein paar leichte Drehungen, und er sitzt fest. Die Schraube in der Mitte hält beide Hälften zusammen. Und sie ist der Punkt, um den sich alles dreht, wie die Mitte einer Wippe.', parts: { head: 'Kopf', thread: 'Gewinde', ramp: 'Eine Rampe,', stick: 'um einen Stab gewickelt' } },
         },
-        done: 'Zwei Hebel, zwei Keile und eine Schraube, mehr ist es nicht! Zusammen verändern sie deine Kraft. Dazutun können sie nichts.',
+        done: 'Zwei Hebel, zwei Keile und eine Schraube, mehr ist es nicht! Sie geben deinen Schubs weiter und machen daraus viel Kraft oder viel Weg. Mehr Schubs wird es nie.',
       },
       trade: {
         rounds: {
@@ -302,13 +303,13 @@ LANG.de = {
       },
       friction: {
         title: 'Wie oft macht es schnipp?',
-        ask: 'Du isst einen Bissen Brot und schnippelst los. Rate zuerst. Welche Schere schneidet für immer, ohne neue Kraft?',
+        ask: 'Du isst einen Bissen Brot und schnippelst los. Rate zuerst. Welche Schere schneidet für immer, ohne neuen Schubs?',
         options: { oil: 'Gut geölte Schere', rust: 'Rostige Schere', glue: 'Klebrige Schere' }, none: 'Keine',
         flags: { oil: 'Geölt', rust: 'Rostig', glue: 'Klebrig' },
-        meet: 'Das ist die Reibung, unsere kleine Diebin. Bei jedem Schnipp reiben die Klingen aneinander, und sie nimmt sich etwas Kraft. Probier jede Schere, bis deine Hand müde ist.',
-        after: { oil: 'So viele Schnipsel! Die Klingen gleiten gut. Aber auch hier war die Kraft einmal alle. Probier noch eine.', rust: 'Krrr! Rost ist rau und voller winziger Hubbel. Die kosten bei jedem Schnipp Kraft. Probier noch eine.', glue: 'Bäh, alles klebt! Fast deine ganze Kraft geht ins Auseinanderziehen. Probier noch eine.' },
+        meet: 'Das ist die Reibung, unsere kleine Diebin. Bei jedem Schnipp reiben die Klingen aneinander, und sie nimmt sich etwas Schubs. Probier jede Schere, bis deine Hand müde ist.',
+        after: { oil: 'So viele Schnipsel! Die Klingen gleiten gut. Aber auch hier war der Schubs irgendwann alle. Probier noch eine.', rust: 'Krrr! Rost ist rau und voller winziger Hubbel. Die kosten bei jedem Schnipp Schubs. Probier noch eine.', glue: 'Bäh, alles klebt! Fast dein ganzer Schubs geht ins Auseinanderziehen. Probier noch eine.' },
         right: 'Richtig geraten!', surprise: 'Überraschung!',
-        done: 'Keine Schere schneidet für immer. Bei jedem Schnipp wird etwas Kraft zu Wärme und Geräusch. Das Schnipp, das du hörst, gehört dazu! Dann braucht deine Hand eine Pause und du noch ein Stück Brot.',
+        done: 'Keine Schere schneidet für immer. Bei jedem Schnipp wird etwas Schubs zu Wärme und Geräusch. Das Schnipp, das du hörst, gehört dazu! Dann braucht deine Hand eine Pause und du noch ein Stück Brot.',
       },
       book: {
         title: 'Fall gelöst, Maschinen-Detektiv!',
@@ -336,9 +337,9 @@ LANG.de = {
           pulley: { name: 'Rollen', kind: 'Flaschenzug', say: 'An der Fahnenstange ziehst du das Seil nach unten, und die Fahne geht nach oben. Das macht die Rolle. Beim Kran läuft das Seil über mehrere Rollen hin und her. So hängt die Last an vielen Seilstücken, und jedes trägt nur einen Teil.', parts: { fixed: 'Feste Rolle', loose: 'Lose Rolle', rope: 'Seil', long: 'langer Weg', load: 'Last', short: 'kurzer Weg' } },
           drum: { name: 'Seiltrommel', kind: 'Rad und Achse', say: 'Denk an eine Garnrolle. Drehst du sie, wickelt sich der Faden auf. Die Seiltrommel ist eine Garnrolle für dicke Seile. Außen dreht ein großes Zahnrad, innen wickelt die dünnere Trommel das Seil auf. Das macht das Ziehen leichter.', parts: { gear: 'Zahnrad', drum: 'Trommel', axle: 'Achse', rope: 'Seil' } },
           gears: { name: 'Motor und Zahnräder', kind: 'Zahnräder', say: 'Der Motor dreht sich sehr schnell, aber nicht sehr stark. Darum treibt er mit einem kleinen Zahnrad ein großes an. Das große dreht sich langsam, dafür mit viel Kraft. Das kennst du vom Fahrrad am Berg.', parts: { motor: 'Motor', small: 'Kleines Zahnrad', fast: 'schnell, wenig Kraft', big: 'Großes Zahnrad', slow: 'langsam, viel Kraft' } },
-          balance: { name: 'Gegengewicht', kind: 'Hebel', say: 'Der lange Arm ist eine riesige Wippe. Auf einer Seite hängt die Last, auf der anderen sitzt ein schweres Gewicht aus Beton. Fährt die Last weiter hinaus, zieht sie stärker nach unten. Ohne das Gegengewicht würde der Kran umkippen.', parts: { weight: 'Gegengewicht', pivot: 'Drehpunkt', load: 'Last', far: 'weiter außen zieht sie stärker' } },
+          balance: { name: 'Gegengewicht', kind: 'Hebel', say: 'Der lange Arm ist eine riesige Wippe. Auf einer Seite hängt die Last, auf der anderen sitzt ein schweres Gewicht aus Beton. Die Last bleibt immer gleich schwer. Aber je weiter sie draußen hängt, desto leichter kippt sie den Kran um. Das Gegengewicht hält dagegen.', parts: { weight: 'Gegengewicht', pivot: 'Drehpunkt', load: 'Last', far: 'weiter außen kippt es leichter' } },
         },
-        done: 'Rollen, Rad und Achse, Zahnräder und Hebel: Der große Kran ist eine Mannschaft aus kleinen Helfern. Zusammen verändern sie die Kraft vom Motor. Dazutun können sie nichts.',
+        done: 'Rollen, Rad und Achse, Zahnräder und Hebel: Der große Kran ist eine Mannschaft aus kleinen Helfern. Sie geben den Schubs vom Motor weiter und machen daraus viel Kraft oder viel Tempo. Mehr Schubs wird es nie.',
       },
       trade: {
         rounds: {
@@ -353,11 +354,11 @@ LANG.de = {
       },
       friction: {
         title: 'Kann der Kran sich selbst antreiben?',
-        ask: 'Eine schlaue Idee: Sinkt die Last, dreht sie den Motor rückwärts, und der macht wieder Strom. Moderne Kräne können das wirklich! Mit dem Strom geht die Last wieder hoch. Rate zuerst: Welcher Kran macht so für immer weiter?',
+        ask: 'Eine schlaue Idee: Die Last sinkt und dreht den Motor rückwärts. Jetzt macht der Motor Strom. Moderne Kräne können das wirklich! Der Strom hebt die Last wieder hoch. Rate zuerst: Welcher Kran macht so für immer weiter?',
         options: { fresh: 'Nagelneuer Kran', squeak: 'Quietschender Kran', rust: 'Rostiger Kran' }, none: 'Keiner',
         flags: { fresh: 'Nagelneu', squeak: 'Quietsch', rust: 'Rostig' },
         meet: 'Pass auf die Reibung auf, unsere kleine Diebin. Zieh das Stromkabel ab und lass die Last los. Der rote Strich zeigt, wie hoch sie beim ersten Mal wieder kommt.',
-        after: { fresh: 'Ganz schön hoch! Aber jedes Mal fehlt ein Stück, bis die Last unten bleibt. Probier noch einen Kran.', squeak: 'Quietsch! Bei jeder Runde wird Kraft zu Geräusch und Wärme. Probier noch einen Kran.', rust: 'Schon beim ersten Mal kommt die Last kaum noch hoch. Rost bremst alles. Probier noch einen Kran.' },
+        after: { fresh: 'Ganz schön hoch! Aber jedes Mal fehlt ein Stück, bis die Last unten bleibt. Probier noch einen Kran.', squeak: 'Quietsch! Bei jeder Runde wird Schubs zu Geräusch und Wärme. Probier noch einen Kran.', rust: 'Schon beim ersten Mal kommt die Last kaum noch hoch. Rost bremst alles. Probier noch einen Kran.' },
         right: 'Richtig geraten!', surprise: 'Überraschung!',
         done: 'Kein Kran treibt sich selbst an. Die Last gibt nur zurück, was der Motor vorher hineingesteckt hat, und die Diebin nimmt jedes Mal etwas davon weg. So eine Maschine, die für immer läuft, nennt man Perpetuum Mobile. Es gibt sie nur in Geschichten.',
       },
@@ -387,11 +388,11 @@ LANG.de = {
         items: {
           wind: { name: 'Windrad', kind: 'Wind dreht', say: 'Puste gegen ein Windrädchen, und es dreht sich. Beim großen Windrad pustet der Wind. Innen dreht sich dann ein Magnet an einem aufgewickelten Kupferdraht vorbei, der Spule. Das schubst den Strom im Draht an. Kein Wind, kein Strom.', parts: { turn: 'Flügel', drive: 'Wind schiebt', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator' } },
           water: { name: 'Wasserrad', kind: 'Wasser dreht', say: 'Halte einen Löffel unter den Wasserhahn. Spürst du, wie das Wasser drückt? Hier fällt es auf die Schaufeln und dreht das Rad. Und rechts? Da sitzt wieder der Generator mit Magnet und Spule. Die Sonne hat das Wasser als Wolke nach oben gebracht, und die Schwerkraft zieht es herunter.', parts: { turn: 'Schaufelrad', drive: 'Das Wasser fällt', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator' } },
-          steam: { name: 'Dampfkraftwerk', kind: 'Dampf dreht', say: 'Wenn Wasser im Topf kocht, klappert der Deckel. Der Dampf drückt ihn hoch. Schau dir das nur von Weitem und mit einem Erwachsenen an, denn Dampf ist sehr heiß! Im Kraftwerk pustet Dampf gegen ein Rad mit vielen Schaufeln, die Turbine. Das Feuer brennt zum Beispiel mit Kohle, Gas oder Holz.', parts: { turn: 'Turbine', drive: 'Der Dampf pustet', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator' } },
-          atom: { name: 'Atomkraftwerk', kind: 'Dampf dreht, Uran heizt', modes: { plant: 'Das Kraftwerk', split: 'Uran-Spaltung' }, modeSay: { plant: 'Schau genau hin: Dampf, Turbine, Magnet, Spule. Das kennst du alles vom Dampfkraftwerk! Neu ist nur, was das Wasser heiß macht. Hier brennt kein Feuer. In den Brennstäben steckt Uran, ein schweres Metall aus Gestein. Es ist älter als die Erde und stammt nicht von unserer Sonne, sondern von uralten Sternen.', split: 'Stups eine Murmel in einen Haufen Murmeln, und er fliegt auseinander. Alles besteht aus winzigen Teilchen, den Atomen. Trifft ein noch kleineres Teilchen den Kern von einem Uran-Atom, zerbricht er. Dabei wird es sehr heiß, und neue Teilchen fliegen zum nächsten Kern. Im Kraftwerk fangen besondere Stäbe viele davon ein, damit es nicht zu heiß wird.' }, parts: { turn: 'Turbine', drive: 'Der Dampf pustet', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator', rods: 'Brennstäbe', core: 'Uran-Kern', tiny: 'Teilchen', heat: 'Hitze!', next: 'Die nächsten Kerne' } },
+          steam: { name: 'Dampfkraftwerk', kind: 'Dampf dreht', say: 'Kocht Wasser im Topf, klappert der Deckel. Der Dampf drückt ihn hoch. Dampf ist sehr heiß: Schau nur von Weitem und mit einem Erwachsenen zu! Im Kraftwerk macht ein Feuer den Dampf. Er pustet gegen ein Rad mit vielen Schaufeln, die Turbine.', parts: { turn: 'Turbine', drive: 'Der Dampf pustet', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator' } },
+          atom: { name: 'Atomkraftwerk', kind: 'Dampf dreht, Uran heizt', modes: { plant: 'Das Kraftwerk', split: 'Uran-Spaltung' }, modeSay: { plant: 'Dampf, Turbine, Magnet, Spule: Das kennst du vom Dampfkraftwerk! Neu ist nur, was das Wasser heiß macht. Hier brennt kein Feuer. In den Brennstäben steckt Uran, ein schweres Metall aus Gestein. Es stammt nicht von unserer Sonne, sondern von uralten Sternen.', split: 'Stups eine Murmel in einen Haufen Murmeln, und er fliegt auseinander. So ähnlich ist es hier: Ein winziges Teilchen trifft einen Uran-Kern, und er zerbricht. Dabei wird es sehr heiß. Neue Teilchen fliegen zum nächsten Kern. Besondere Stäbe fangen viele davon ein, damit es nicht zu heiß wird.' }, parts: { turn: 'Turbine', drive: 'Der Dampf pustet', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator', rods: 'Brennstäbe', core: 'Uran-Kern', tiny: 'Teilchen', heat: 'Hitze!', next: 'Die nächsten Kerne' } },
           hand: { name: 'Fahrrad-Dynamo', kind: 'Muskeln drehen', say: 'Ein Dynamo ist ein kleiner Generator am Fahrrad. Du trittst, das Rad dreht sich, und der Magnet im Dynamo dreht sich mit. Schon leuchtet die Lampe. Dafür musst du ein kleines bisschen kräftiger treten. Geschenkt ist der Strom nicht!', parts: { turn: 'Rad', drive: 'Deine Beine treten', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator' } },
           solar: { name: 'Solarzelle', kind: 'Licht schubst', say: 'Manche Taschenrechner haben oben ein dunkles Feld. Das ist eine Solarzelle. Hier dreht sich gar nichts! Das Licht schubst in der Solarzelle winzige Teilchen an, und die laufen als Strom durch den Draht. Zieht eine Wolke vorbei, wird die Lampe schwächer.', parts: { sun: 'Sonnenlicht', cell: 'Solarzelle', still: 'Nichts dreht sich', lamp: 'Lampe' } },
-          battery: { name: 'Batterie', kind: 'Ein Vorrat', modes: { use: 'Leuchten', charge: 'Aufladen' }, modeSay: { use: 'Eine Batterie ist wie eine Brotdose für Schubs: Vorher muss jemand etwas hineintun. In ihr stecken zwei verschiedene Stoffe. Verbindet man sie mit Draht und Lampe, verändern sich die Stoffe langsam, und dabei fließt Strom. Sind sie verbraucht, ist die Batterie leer.', charge: 'Manche Batterien kann man wieder füllen, zum Beispiel im Handy. Sie heißen Akkus. Der Strom vom Ladegerät macht die Veränderung der Stoffe rückgängig. Gewöhnliche Batterien darf man nicht aufladen. Und aufmachen darf man keine, das ist gefährlich.' }, parts: { one: 'Stoff eins', two: 'Stoff zwei', store: 'Vorrat', lamp: 'Lampe', plug: 'Ladegerät' } },
+          battery: { name: 'Batterie', kind: 'Ein Vorrat', modes: { use: 'Leuchten', charge: 'Aufladen' }, modeSay: { use: 'Eine Batterie ist wie eine Brotdose für Schubs: Vorher muss jemand etwas hineintun. In ihr stecken zwei verschiedene Stoffe. Verbindet man sie mit Draht und Lampe, verändern sich die Stoffe langsam, und dabei fließt Strom. Sind sie verbraucht, ist die Batterie leer.', charge: 'Manche Batterien kann man wieder füllen, zum Beispiel im Handy. Sie heißen Akkus. Der Strom vom Ladegerät verwandelt die Stoffe wieder zurück. Gewöhnliche Batterien darf man nicht aufladen. Und aufmachen darf man keine, das ist gefährlich.' }, parts: { one: 'Stoff eins', two: 'Stoff zwei', store: 'Vorrat', lamp: 'Lampe', plug: 'Ladegerät' } },
         },
         done: 'Hast du es bemerkt? Bei Wind, Wasser, Dampf, Atomkraft und Fahrrad steckt innen immer dasselbe: ein Magnet, der sich an einer Spule dreht. Anders ist nur, wer dreht. Die Solarzelle und die Batterie machen es ohne Drehen.',
       },
@@ -427,7 +428,7 @@ LANG.de = {
           items: {
             fumes: { ask: 'Macht sie Abgase?', marks: { solar: 'keine', wind: 'keine', water: 'keine', steam: 'sehr viele', atom: 'keine' }, say: 'Gemeint ist: beim Strommachen. Kohle und Gas machen Abgase, die das Klima aufheizen. Beim Bauen entstehen aber bei allen ein paar.' },
             always: { ask: 'Ist sie immer da?', marks: { solar: 'nur bei Licht', wind: 'nur bei Wind', water: 'meistens', steam: 'ja', atom: 'ja, fast immer' }, say: 'Das ist die größte Grenze von Sonne und Wind. Nachts und bei Windstille braucht man Speicher oder eine andere Quelle.' },
-            supply: { ask: 'Reicht der Nachschub?', marks: { solar: 'für immer neu', wind: 'für immer neu', water: 'für immer neu', steam: 'wird weniger', atom: 'wird weniger' }, say: 'Sonne, Wind und Wasser kommen immer wieder. Darum heißen sie erneuerbar. Kohle, Gas und Uran holt man aus der Erde, und dort wachsen sie nicht schnell genug nach.' },
+            supply: { ask: 'Reicht der Nachschub?', marks: { solar: 'für immer neu', wind: 'für immer neu', water: 'für immer neu', steam: 'wird weniger', atom: 'wird weniger' }, say: 'Sonne, Wind und Wasser kommen immer wieder. Darum heißen sie erneuerbar. Kohle, Gas und Uran holt man aus der Erde. Kohle und Gas brauchen Millionen Jahre, bis sie neu entstehen. Uran kommt gar nicht nach.' },
             waste: { ask: 'Bleibt Gefährliches übrig?', marks: { solar: 'kaum', wind: 'kaum', water: 'kaum', steam: 'Asche und Ruß', atom: 'ja, sehr lange' }, say: 'Der Müll aus dem Atomkraftwerk strahlt. Man sieht und riecht das nicht, aber es macht krank. Er muss viele, viele tausend Jahre sicher eingeschlossen sein. Unfälle sind selten, können aber sehr schlimm sein.' },
             space: { ask: 'Braucht sie viel Platz?', marks: { solar: 'viel, auch Dächer', wind: 'viel Abstand', water: 'oft ganze Täler', steam: 'auch für Kohle', atom: 'wenig' }, say: 'Für große Wasserkraftwerke staut man Flüsse auf, und das verändert das Leben von Fischen und Menschen. Solarzellen passen gut auf Dächer, wo sonst nichts ist.' },
           },
@@ -440,7 +441,7 @@ LANG.de = {
       name: 'Was Strom alles kann',
       scene: 'Eine Küche mit Toaster, Radio, Lampe, Ventilator und Türklingel',
       board: { same: 'gleich', diff: 'anders', warm: 'macht warm', bright: 'macht hell', magnet: 'macht magnetisch' },
-      intro: { title: 'Was kann man mit Strom machen?', text: ['Der Toaster wird heiß, die Lampe hell, der Ventilator dreht sich, und das Radio singt. Alle bekommen denselben Strom!', 'Wie kann derselbe Strom so viel Verschiedenes? Komm, wir schauen in die Geräte hinein. In echt lassen wir sie zu, und in Steckdosen steckt man nie etwas hinein. Das ist lebensgefährlich!'] },
+      intro: { title: 'Was kann man mit Strom machen?', text: ['Der Toaster wird heiß, die Lampe hell, der Ventilator dreht sich, und das Radio singt. Alle bekommen Strom aus der Steckdose!', 'Wie kann Strom so viel Verschiedenes? Komm, wir schauen in die Geräte hinein. In echt lassen wir sie zu, und in Steckdosen steckt man nie etwas hinein. Das ist lebensgefährlich!'] },
       push: {
         title: 'Woher kommt der Schubs?',
         ask: 'Der Toaster wird heiß, und der Ventilator dreht sich. Was treibt beide an?',
@@ -456,9 +457,9 @@ LANG.de = {
         items: {
           heat: { name: 'Toaster', kind: 'Strom macht warm', say: 'Reib deine Hände schnell aneinander. Sie werden warm! Im Toaster ist ein dünner Draht. Winzige Teilchen drängeln sich als Strom hindurch und stoßen überall an. Davon wird der Draht so heiß, dass er glüht. Herd, Föhn und Wasserkocher heizen genauso.', parts: { wire: 'Heizdraht', crowd: 'Der Strom drängelt', bread: 'Brot' } },
           light: { name: 'Lampe', kind: 'Strom macht hell', modes: { glow: 'Alte Glühlampe', led: 'LED-Lampe' }, modeSay: { glow: 'Die alte Glühlampe macht es wie der Toaster: Ein ganz dünner Draht wird so heiß, dass er hell leuchtet. Das meiste wird aber Wärme und nur wenig Licht.', led: 'In der LED-Lampe sitzen winzige Plättchen. Wenn Strom hindurchfließt, leuchten sie direkt, ganz ohne glühenden Draht. Darum braucht sie viel weniger Strom und wird nur ein wenig warm.' }, parts: { wire: 'Glühdraht', chip: 'Leucht-Plättchen', light: 'Licht', much: 'viel Wärme', little: 'wenig Wärme' } },
-          motor: { name: 'Ventilator', kind: 'Strom macht magnetisch, das dreht', say: 'Halte zwei Magnete aneinander. Mal ziehen sie sich an, mal schubsen sie sich weg. Im Motor wird aufgewickelter Draht, die Spule, durch Strom zum Magneten. Zwei Spulen wechseln sich ab und ziehen den Magneten in der Mitte immer weiter herum. So wird aus Strom ein Drehen.', parts: { magnet: 'Magnet', coil: 'Spule', fan: 'Flügel', plug: 'Steckdose' }, also: 'So einen Motor findest du auch hier:' },
+          motor: { name: 'Ventilator', kind: 'Strom macht magnetisch, das dreht', say: 'Nimm zwei große Magnete, zum Beispiel von einer Spielzeugbahn. Nie in den Mund nehmen! Mal ziehen sie sich an, mal schubsen sie sich weg. Im Motor wird aufgewickelter Draht, die Spule, durch Strom zum Magneten. Zwei Spulen wechseln sich ab und ziehen den Magneten in der Mitte immer weiter herum. So wird aus Strom ein Drehen.', parts: { magnet: 'Magnet', coil: 'Spule', fan: 'Flügel', plug: 'Steckdose' }, also: 'So einen Motor findest du auch hier:' },
           bell: { name: 'Türklingel', kind: 'Strom macht magnetisch, das zieht', modes: { on: 'Drücken', off: 'Loslassen' }, modeSay: { on: 'Dingdong! Der Knopf lässt den Strom durch die Spule fließen. Sie wird zum Magneten und zieht den eisernen Hebel heran. Der Hammer schlägt gegen die Glocke.', off: 'Kein Strom, kein Magnet! Die Spule lässt den Hebel los, und die Feder zieht ihn zurück. Einen Magneten, den man ein- und ausschalten kann, nennt man Elektromagnet.' }, parts: { magnet: 'Elektromagnet', gong: 'Glocke', spring: 'Feder', button: 'Knopf' } },
-          sound: { name: 'Lautsprecher', kind: 'Strom macht magnetisch, das wackelt', say: 'Schlag auf eine Trommel. Das Fell wackelt, und du hörst einen Ton. Im Lautsprecher klebt eine Spule an einer Tüte aus dünnem Material, der Membran. Der Strom wechselt ganz schnell, und der Magnet zieht und schubst die Spule hin und her. Die Membran wackelt und schubst die Luft bis zu deinem Ohr.', parts: { magnet: 'Magnet', coil: 'Spule', cone: 'Membran', air: 'Die Luft wackelt' } },
+          sound: { name: 'Lautsprecher', kind: 'Strom macht magnetisch, das wackelt', say: 'Schlag auf eine Trommel. Das Fell wackelt, und du hörst einen Ton. Im Lautsprecher wackelt eine dünne Tüte, die Membran. An ihr klebt eine Spule. Ein Magnet zieht und schubst die Spule ganz schnell hin und her. So kommt der Ton zu deinem Ohr.', parts: { magnet: 'Magnet', coil: 'Spule', cone: 'Membran', air: 'Die Luft wackelt' } },
         },
         done: 'Fünf Geräte, aber nur drei Tricks: Strom macht warm, hell oder magnetisch. Ventilator, Klingel und Lautsprecher benutzen alle den Magnet-Trick!',
       },
@@ -485,14 +486,14 @@ LANG.de = {
       },
       book: {
         title: 'Fall gelöst, Strom-Detektiv!',
-        items: [['Was ist gleich?', 'Alle Geräte bekommen denselben Strom. Er bringt den Schubs von der Stromquelle.'], ['Was ist anders?', 'Was daraus wird: Der Toaster macht Wärme, die Lampe Licht. Ventilator, Klingel und Lautsprecher benutzen einen Magneten.'], ['Und die Diebin?', 'Überall wird ein Teil zu Wärme. Darum wird zum Beispiel ein Handy beim Laden ein bisschen warm.']],
+        items: [['Was ist gleich?', 'Alle Geräte bekommen Strom. Er bringt den Schubs von der Stromquelle.'], ['Was ist anders?', 'Was daraus wird: Der Toaster macht Wärme, die Lampe Licht. Ventilator, Klingel und Lautsprecher benutzen einen Magneten.'], ['Und die Diebin?', 'Überall wird ein Teil zu Wärme. Darum wird zum Beispiel ein Handy beim Laden ein bisschen warm.']],
         home: 'Geh auf Strom-Safari: Welche Geräte zu Hause machen warm, welche hell, welche drehen sich, und welche machen Töne? Manche können mehrere Dinge zugleich, zum Beispiel der Föhn. Nur schauen, nichts aufschrauben!',
       },
     },
     grid: {
       name: 'Der Weg des Stroms',
       scene: 'Ein Windrad, große Strommasten, ein See auf einem Berg und ein Haus',
-      board: { plant: 'Kraftwerk', up: 'Trafo: stärker', line: 'Leitung', down: 'Trafo: schwächer', home: 'Zu Hause', store: 'See als Speicher' },
+      board: { plant: 'Kraftwerk', up: 'Trafo: mehr Druck', line: 'Leitung', down: 'Trafo: weniger Druck', home: 'Zu Hause', store: 'See als Speicher' },
       intro: { title: 'Wie kommt der Strom zu dir?', text: ['Das Windrad steht weit weg am Meer. Deine Lampe hängt im Kinderzimmer. Trotzdem leuchtet sie sofort, wenn du auf den Schalter drückst.', 'Wer hilft dem Strom auf dem langen Weg? Komm, wir gehen mit. Bleib in echt immer weit weg von Strommasten und Leitungen. Sie sind lebensgefährlich!'] },
       push: {
         title: 'Woher kommt der Schubs?',
@@ -507,7 +508,7 @@ LANG.de = {
         title: 'Helfer am Wegesrand',
         ask: 'Tippe auf ein Fragezeichen. Was macht dieser Helfer mit dem Strom?',
         items: {
-          trafo: { name: 'Transformator', kind: 'Der Tauscher', modes: { up: 'Hinter dem Kraftwerk', down: 'Vor deinem Haus' }, modeSay: { up: 'Zahnräder tauschen: schnell und schwach gegen langsam und stark. Ein Transformator, kurz Trafo, tauscht auch, nur mit Strom. Aus viel Strom mit wenig Druck macht er wenig Strom mit viel Druck. Zwei Spulen sitzen dafür auf einem Eisenring. Die erste macht das Eisen magnetisch, immer hin und her, und das schubst den Strom in der zweiten an.', down: 'Vor deinem Haus steht der gleiche Helfer andersherum. Jetzt hat die zweite Spule nur wenige Runden Draht. So wird der starke Druck wieder klein, denn für Lampen und Toaster wäre er viel zu gefährlich.' }, parts: { iron: 'Eisenring', few: 'wenige Runden', many: 'viele Runden', weak: 'wenig Druck', strong: 'viel Druck' } },
+          trafo: { name: 'Transformator', kind: 'Der Tauscher', modes: { up: 'Hinter dem Kraftwerk', down: 'Vor deinem Haus' }, modeSay: { up: 'Ein Transformator, kurz Trafo, tauscht, so wie Zahnräder. Hinein kommt viel Strom mit wenig Druck. Heraus kommt wenig Strom mit viel Druck. Innen sitzen zwei Spulen auf einem Eisenring. Die erste macht das Eisen magnetisch, immer hin und her. Das schubst den Strom in der zweiten an.', down: 'Vor deinem Haus steht der gleiche Helfer andersherum. Jetzt hat die zweite Spule nur wenige Runden Draht. So wird der starke Druck wieder klein, passend für Lampen und Toaster. Aber auch der kleine Druck in der Steckdose ist lebensgefährlich!' }, parts: { iron: 'Eisenring', few: 'wenige Runden', many: 'viele Runden', weak: 'wenig Druck', strong: 'viel Druck' } },
           line: { name: 'Hochspannungsleitung', kind: 'Wenig Gedränge, viel Druck', say: 'Wollen viele Kinder zugleich durch einen engen Flur, reiben sie sich aneinander und kommen ins Schwitzen. Im Draht ist es ähnlich: Viel Strom macht ihn heiß, und die Wärme ist verloren. Darum schickt man lieber wenig Strom mit viel Druck. Der Druck heißt Spannung.', parts: { crowd: 'Viel Strom, wenig Druck: heiß', few: 'Wenig Strom, viel Druck: kühl', same: 'Beide bringen gleich viel ans Ziel' } },
           lake: { name: 'Pumpspeicherwerk', kind: 'Ein See als Akku', modes: { store: 'Aufheben', give: 'Hergeben' }, modeSay: { store: 'Trag einen kleinen Eimer Wasser die Treppe hinauf. Das ist anstrengend, und die Mühe steckt danach oben im Wasser. Scheint mittags viel Sonne, bleibt Strom übrig. Damit pumpt ein Motor Wasser hinauf in den oberen See.', give: 'Am Abend brauchen alle Strom, aber die Sonne ist weg. Jetzt darf das Wasser herunterfallen. Es dreht das Rad, und aus dem Motor wird ein Generator. Man bekommt nicht ganz so viel zurück, wie man hineingesteckt hat.' }, parts: { top: 'Oberer See', low: 'Unterer See', pump: 'Motor pumpt', gen: 'Generator', sun: 'Strom übrig', night: 'Strom fehlt' } },
           fuse: { name: 'Sicherung', kind: 'Der Aufpasser', modes: { one: 'Ein Gerät', much: 'Zu viele Geräte' }, modeSay: { one: 'Alles gut! Der Strom fließt durch die Sicherung zum Gerät. Sie passt nur auf und tut sonst nichts.', much: 'Zu viele Geräte an einem Draht, und er wird heiß wie im Toaster. Das wäre gefährlich! Die Sicherung merkt das und klappt den Weg auf. Klack, alles aus. Danach schaut ein Erwachsener nach, was los war.' }, parts: { fuse: 'Sicherung', on: 'Weg frei', off: 'Klack, aus!', things: 'Geräte' } },
@@ -554,7 +555,7 @@ LANG.de = {
         wrong: { wheels: 'Eine Rakete hat gar keine Räder! Es muss etwas sein, das alle vier haben.', tank: 'Fast! Im Tank liegt der Treibstoff nur herum. Erst wenn er brennt, passiert etwas. Was wird dabei heiß und braucht viel Platz?' },
         trail: ['Feuer', 'Treibstoff', 'Uraltes Leben', 'Sonne'],
         trace: ['Das Feuer macht das Gas heiß, und heißes Gas will mehr Platz. Was brennt da?', 'Und woraus sind Kohle und Diesel entstanden?', 'Und wovon haben diese Pflanzen und winzigen Meerestiere gelebt?'],
-        done: 'In Kohle und Diesel steckt uraltes Sonnenlicht. Das Feuer holt es heraus und macht Gas heiß. Heißes Gas braucht mehr Platz und schiebt alles weg, was im Weg ist. Das ist der ganze Trick!',
+        done: 'In Kohle und Diesel steckt uraltes Sonnenlicht. Das Feuer holt es heraus und macht Gas heiß. Auch Dampf ist ein Gas. Heißes Gas braucht mehr Platz und schiebt alles weg, was im Weg ist. Das ist der ganze Trick!',
       },
       helpers: {
         title: 'Vier Wege, ein Trick',
@@ -562,7 +563,7 @@ LANG.de = {
         items: {
           steam: { name: 'Dampfmaschine', kind: 'Feuer draußen, Kolben drinnen', say: 'Kocht Wasser im Topf, hebt der Dampf den Deckel. Schau dabei nur von Weitem zu! In der Dampfmaschine drückt Dampf aus dem Kessel gegen einen Kolben, erst von der einen Seite, dann von der anderen. Eine Stange macht aus dem Hin und Her ein Drehen.', parts: { steam: 'Dampf', piston: 'Kolben', boiler: 'Kessel mit Feuer', wheel: 'Rad' } },
           diesel: { name: 'Dieselmotor', kind: 'Feuer drinnen', say: 'Pumpst du einen Reifen auf, wird die Luftpumpe warm. Zusammengedrückte Luft wird nämlich heiß. Im Dieselmotor drückt der Kolben die Luft so fest zusammen, dass der Diesel von selbst anfängt zu brennen. Das heiße Gas stößt den Kolben hinunter, und die Kurbel dreht sich.', parts: { in: 'Luft rein', squeeze: 'Drücken', fire: 'Feuer!', out: 'Abgas raus', piston: 'Kolben', wheel: 'Kurbel' } },
-          jet: { name: 'Düsentriebwerk', kind: 'Luft vorn rein, hinten raus', say: 'Ein Föhn saugt hinten Luft an, macht sie warm und pustet sie vorn hinaus. Das Triebwerk ist viel, viel stärker. Es saugt Luft ein, drückt sie zusammen und heizt sie mit Feuer auf. Das heiße Gas schießt nach hinten, und das Flugzeug wird nach vorn geschoben. Unterwegs dreht das Gas noch die Turbine, und die treibt vorn das Schaufelrad an.', parts: { fan: 'Schaufelrad', squeeze: 'Drücken', fire: 'Feuer', turbine: 'Turbine', back: 'Gas nach hinten', push: 'Schub nach vorn' } },
+          jet: { name: 'Düsentriebwerk', kind: 'Luft vorn rein, hinten raus', say: 'Ein Föhn saugt hinten Luft an und pustet sie vorn warm hinaus. Das Triebwerk ist viel, viel stärker. Es saugt Luft ein, drückt sie zusammen und macht sie mit Feuer heiß. Das heiße Gas schießt nach hinten. Das schiebt das Flugzeug nach vorn.', parts: { fan: 'Schaufelrad', squeeze: 'Drücken', fire: 'Feuer', turbine: 'Turbine', back: 'Gas nach hinten', push: 'Schub nach vorn' } },
           rocket: { name: 'Raketentriebwerk', kind: 'Bringt alles selbst mit', say: 'Lass einen aufgeblasenen Luftballon los. Die Luft saust nach hinten, der Ballon nach vorn. Die Rakete macht es genauso, nur mit heißem Gas. Feuer braucht Sauerstoff, und im Weltall gibt es keinen. Darum nimmt die Rakete ihren eigenen im Tank mit.', parts: { fuel: 'Treibstoff', air: 'Sauerstoff', fire: 'Feuer', back: 'Gas nach unten', push: 'Schub nach oben' } },
         },
         done: 'Feuer macht Gas heiß, und heißes Gas schiebt. Das ist bei allen vieren gleich. Dampfmaschine und Dieselmotor machen daraus ein Drehen. Triebwerk und Rakete stoßen das Gas nach hinten aus.',
@@ -597,7 +598,7 @@ LANG.de = {
     digger: {
       name: 'Bagger und Bremse',
       scene: 'Ein gelber Bagger und ein blaues Auto auf einer Baustelle',
-      board: { same: 'derselbe Trick', small: 'kleiner Kolben', oil: 'Öl', big: 'großer Kolben', motor: 'Motor', foot: 'Fuß' },
+      board: { same: 'derselbe Trick', small: 'kleiner Kolben', oil: 'Druck', big: 'großer Kolben', motor: 'Motor', foot: 'Fuß' },
       intro: { title: 'Wie wird ein Bagger so stark?', text: ['Ein Bagger hebt Steine, die kein Mensch bewegen kann. Dabei bewegt die Fahrerin nur einen kleinen Hebel. Und wo sind die Seile?', 'Es gibt keine! Der Schubs läuft durch Schläuche voller Öl. Das nennt man Hydraulik. Schau bei echten Baggern nur von Weitem zu.'] },
       push: {
         title: 'Woher kommt der Schubs?',
@@ -616,7 +617,7 @@ LANG.de = {
           valve: { name: 'Ventil', kind: 'Zeigt dem Öl den Weg', modes: { up: 'Arm hoch', down: 'Arm runter' }, modeSay: { up: 'Ein Wasserhahn macht den Weg für das Wasser auf und zu. Das Ventil im Bagger kann noch mehr: Es sucht aus, wohin das Öl darf. Hier fließt es zum Heben. Deine Hand braucht dafür nur ganz wenig Kraft.', down: 'Hebel in die andere Richtung, und das Öl nimmt den anderen Weg. Jetzt geht der Arm wieder herunter.' }, parts: { up: 'Arm hoch', down: 'Arm runter', lever: 'Hebel', pump: 'von der Pumpe' } },
           arm: { name: 'Zylinder', kind: 'Der Muskel vom Bagger', modes: { out: 'Ausfahren', in: 'Einfahren' }, modeSay: { out: 'Kennst du eine Spritze ohne Nadel, zum Beispiel für Hustensaft? Drückt man Saft hinein, rutscht der Kolben nach hinten. Der Zylinder macht es genauso: Öl drückt gegen den Kolben, und die Stange fährt heraus.', in: 'Jetzt kommt das Öl von der anderen Seite und schiebt den Kolben zurück. Das alte Öl fließt durch den ersten Schlauch wieder hinaus.' }, parts: { piston: 'Kolben', rod: 'Stange', push: 'Öl schiebt hinaus', back: 'Öl schiebt zurück' } },
           press: { name: 'Der Kraft-Tausch', kind: 'Klein schiebt groß', say: 'Stell dir zwei Spritzen vor, eine dünne und eine dicke, verbunden mit einem Schlauch. Du drückst die dünne sanft und weit hinein. Die dicke geht nur ein kleines Stück hoch, aber mit viel mehr Kraft. Geschenkt ist nichts: Du tauschst einen langen, leichten Weg gegen einen kurzen, starken.', parts: { small: 'Kleiner Kolben', big: 'Großer Kolben', oil: 'Öl gibt den Druck weiter' } },
-          brake: { name: 'Autobremse', kind: 'Derselbe Trick im Auto', modes: { on: 'Bremsen', off: 'Loslassen' }, modeSay: { on: 'Drück beide Hände fest gegen ein Buch, und es rutscht nicht mehr. Im Auto drückt ein Fuß auf das Pedal. Das Öl, die Bremsflüssigkeit, trägt den Druck zu allen Rädern zugleich. Dort klemmen Beläge eine Scheibe ein. Hier darf unsere kleine Diebin, die Reibung, richtig zugreifen!', off: 'Fuß weg, Druck weg. Die Beläge lassen los, und die Scheibe dreht sich wieder frei.' }, parts: { pedal: 'Pedal', oil: 'Öl', pad: 'Bremsbelag', disc: 'Bremsscheibe' } },
+          brake: { name: 'Autobremse', kind: 'Derselbe Trick im Auto', modes: { on: 'Bremsen', off: 'Loslassen' }, modeSay: { on: 'Drück beide Hände fest gegen ein Buch, und es rutscht nicht mehr. Im Auto drückt ein Fuß auf das Pedal. Hier trägt eine besondere Flüssigkeit den Druck, die Bremsflüssigkeit. Sie bringt ihn zu allen Rädern zugleich. Dort klemmen Beläge eine Scheibe ein. Hier darf unsere kleine Diebin, die Reibung, richtig zugreifen!', off: 'Fuß weg, Druck weg. Die Beläge lassen los, und die Scheibe dreht sich wieder frei.' }, parts: { pedal: 'Pedal', oil: 'Flüssigkeit', pad: 'Bremsbelag', disc: 'Bremsscheibe' } },
         },
         done: 'Die Pumpe schiebt, das Ventil zeigt den Weg, der Zylinder drückt. Das Öl ist der Bote dazwischen. Weil es sich nicht zusammendrücken lässt, kommt der Druck fast sofort überall an.',
       },
@@ -643,7 +644,7 @@ LANG.de = {
       },
       book: {
         title: 'Fall gelöst, Bagger-Detektiv!',
-        items: [['Woher kommt der Schubs?', 'Beim Bagger vom Motor, bei der Bremse von einem Fuß.'], ['Wer gibt ihn weiter?', 'Öl in Schläuchen. Es lässt sich nicht zusammendrücken und kommt um jede Ecke.'], ['Wie wird er stärker?', 'Ein kleiner Kolben geht weit, ein großer nur kurz. Dafür drückt der große viel kräftiger.']],
+        items: [['Woher kommt der Schubs?', 'Beim Bagger vom Motor, bei der Bremse von einem Fuß.'], ['Wer gibt ihn weiter?', 'Eine Flüssigkeit in Schläuchen, beim Bagger ist es Öl. Sie lässt sich nicht zusammendrücken und kommt um jede Ecke.'], ['Wie wird die Kraft größer?', 'Ein kleiner Kolben geht weit, ein großer nur kurz. Dafür drückt der große viel kräftiger.']],
         home: 'Füll einen Gefrierbeutel mit Wasser und verschließ ihn gut. Leg ihn in die Badewanne und drück vorsichtig auf eine Seite. Was macht die andere Seite?',
       },
     },
@@ -657,7 +658,7 @@ LANG.de = {
         options: { spring: 'Die Feder', key: 'Der Schlüssel', finger: 'Meine Finger' },
         wrong: { spring: 'Die Feder schiebt das Auto an, das stimmt. Aber sie gibt nur zurück, was jemand hineingedreht hat. Wer war das?', key: 'Fast! Aber der Schlüssel dreht sich nicht von selbst. Wer dreht ihn?' },
         trail: ['Muskeln', 'Frühstück', 'Pflanzen', 'Sonne'],
-        trace: ['Woher haben deine Finger ihre Kraft?', 'Und woher hat sie das Frühstück?', 'Und woher haben sie die Pflanzen?'],
+        trace: ['Woher haben deine Finger ihren Schubs?', 'Und woher hat ihn das Frühstück?', 'Und woher haben ihn die Pflanzen?'],
         done: 'Das Auto fährt mit geborgtem Schubs! Du steckst ihn mit dem Schlüssel hinein, die Feder hebt ihn auf, und später gibt sie ihn zurück. Am Anfang war auch hier die Sonne.',
       },
       helpers: {
@@ -668,7 +669,7 @@ LANG.de = {
           spring: { name: 'Feder', kind: 'Hebt den Schubs auf', say: 'Nimm ein Gummiband zwischen zwei Finger und zieh sie sanft auseinander. Spürst du, wie es zurückwill? So ist es auch mit der Feder, einem langen, aufgerollten Metallband. Drehst du am Schlüssel, wird sie enger. Dann will sie wieder locker werden und dreht dabei die Zahnräder.', parts: { spring: 'Feder', rod: 'Achse', fixed: 'hier ist sie fest', tight: 'gespannt', loose: 'locker' } },
           gears: { name: 'Zahnräder und Räder', kind: 'Zahnräder', say: 'Die Feder dreht sich nur langsam. Darum treibt sie ein großes Zahnrad an, und das treibt ein kleines. Das kleine dreht sich viel schneller, und mit ihm die Räder. Dafür schiebt es nicht so stark. Für ein leichtes Auto reicht das.', parts: { big: 'Großes Zahnrad, langsam', small: 'Kleines Zahnrad, schnell', wheel: 'Rad' } },
         },
-        done: 'Schlüssel, Feder und Zahnräder: Die Helfer heben deinen Schubs auf und verändern ihn. Dazutun können sie nichts.',
+        done: 'Schlüssel, Feder und Zahnräder: Die Helfer heben deinen Schubs auf und geben ihn weiter. Mehr Schubs wird es nie.',
       },
       trade: {
         rounds: {
@@ -708,17 +709,17 @@ LANG.de = {
         options: { pendulum: 'Vom Pendel', gears: 'Von den Zahnrädern', hand: 'Von einer Hand mit Schlüssel' },
         wrong: { pendulum: 'Das Pendel gibt nur den Takt vor. Allein würde es bald stehen bleiben, wie eine Schaukel. Wer hilft ihm?', gears: 'Zahnräder geben einen Schubs nur weiter. Schau mal, was da an der Wand hängt!' },
         trail: ['Hand', 'Essen', 'Getreide', 'Sonne'],
-        trace: ['Einmal in der Woche dreht jemand den Schlüssel und spannt eine Feder. Woher hat die Hand ihre Kraft?', 'Und woraus ist das Brot gemacht?', 'Und was lässt das Getreide wachsen?'],
+        trace: ['Einmal in der Woche dreht jemand den Schlüssel und spannt eine Feder. Woher hat die Hand ihren Schubs?', 'Und woraus ist das Brot gemacht?', 'Und was lässt das Getreide wachsen?'],
         done: 'Ein paar Umdrehungen mit der Hand, und die Uhr läuft viele Tage. Die Feder leiht sich deinen Schubs und gibt ihn in winzigen Stückchen zurück.',
       },
       helpers: {
         title: 'Hinter dem Zifferblatt',
         ask: 'Tippe auf ein Fragezeichen. Wer treibt an, wer teilt ein, und wer passt auf den Takt auf?',
         items: {
-          spring: { name: 'Feder', kind: 'Geborgter Schubs', say: 'Wickle ein Gummiband um deinen Finger, und es will sich wieder abwickeln. In der Uhr sitzt ein langes, aufgerolltes Stahlband. Der Schlüssel zieht es eng zusammen. Danach rollt es sich ganz langsam auf und dreht dabei das erste Zahnrad.', parts: { spring: 'Feder', drum: 'Zahnrad außen', tight: 'gespannt', loose: 'locker' }, also: 'Die gleiche Feder steckt auch hier:' },
+          spring: { name: 'Feder', kind: 'Geborgter Schubs', say: 'Wickle ein Gummiband um einen Bleistift und lass es los. Schwupp, es will wieder locker werden! In der Uhr sitzt ein langes, aufgerolltes Stahlband. Der Schlüssel zieht es eng zusammen. Danach wird es ganz langsam wieder locker und dreht dabei das erste Zahnrad.', parts: { spring: 'Feder', drum: 'Zahnrad außen', tight: 'gespannt', loose: 'locker' }, also: 'Die gleiche Feder steckt auch hier:' },
           gears: { name: 'Zahnräder', kind: 'Aus schnell wird langsam', say: 'Der große Zeiger läuft einmal herum, während der kleine nur ein Stückchen weiterrückt. Das machen Zahnräder: Ein kleines Rad muss sich oft drehen, bis ein großes einmal herum ist. Zwei solche Paare hintereinander machen es noch viel langsamer.', parts: { fast: 'Großer Zeiger: schnell', slow: 'Kleiner Zeiger: langsam' } },
           anchor: { name: 'Hemmung', kind: 'Der Türsteher', say: 'An einem Drehkreuz im Schwimmbad kommt immer nur einer durch. In der Uhr macht das der Anker. Bei jedem Schwung des Pendels lässt er genau einen Zahn vorbei: Tick! Dann fängt er den nächsten auf: Tack! Dabei gibt der Zahn dem Pendel einen kleinen Stups, damit es nicht stehen bleibt.', parts: { anchor: 'Anker', wheel: 'Hemmungsrad', tick: 'Tick', tack: 'Tack' } },
-          pendulum: { name: 'Pendel', kind: 'Der Taktgeber', modes: { long: 'Langes Pendel', short: 'Kurzes Pendel' }, modeSay: { long: 'Setz dich auf eine Schaukel. Ob du ein bisschen weiter oder weniger weit schwingst: Hin und her dauert fast immer gleich lang. Darum ist ein Pendel ein guter Taktgeber. Ein langes schwingt gemütlich.', short: 'Je kürzer das Pendel, desto schneller schwingt es. Wie schwer die Scheibe unten ist, macht dagegen fast nichts aus. Darum stellt man eine Uhr richtig, indem man die Scheibe ein kleines Stück höher oder tiefer schraubt.' }, parts: { turn: 'Aufhängung', bob: 'Scheibe', beat: 'Takt' } },
+          pendulum: { name: 'Pendel', kind: 'Der Taktgeber', modes: { long: 'Langes Pendel', short: 'Kurzes Pendel' }, modeSay: { long: 'Setz dich auf eine Schaukel. Ob du ein bisschen weiter oder weniger weit schwingst: Hin und her dauert fast immer gleich lang. Darum ist ein Pendel ein guter Taktgeber. Ein langes schwingt gemütlich.', short: 'Je kürzer das Pendel, desto schneller schwingt es. Geht die Uhr zu langsam, schraubt man die Scheibe ein Stück höher.' }, parts: { turn: 'Aufhängung', bob: 'Scheibe', beat: 'Takt' } },
         },
         done: 'Die Feder will los, aber die Hemmung lässt immer nur einen Zahn vorbei. Wann, das sagt das Pendel. Die Zahnräder machen daraus Minuten und Stunden. So wird aus einem Schubs die Zeit!',
       },
@@ -731,7 +732,7 @@ LANG.de = {
             win: 'Perfekt! Das kleine Rad dreht sich oft, das große nur langsam. Der Stundenzeiger schleicht, dafür mit mehr Kraft.',
             fail: 'Hui, der kleine Zeiger saust herum wie ein Propeller! Das große Rad dreht das kleine viel zu schnell. Wie herum wäre es langsam?' },
         },
-        sum: 'Eine Uhr braucht keine große Kraft, sondern einen gleichmäßigen Takt. Armbanduhren haben statt des Pendels eine winzige Unruh, und viele neue Uhren einen Kristall, der ganz schnell zittert.',
+        sum: 'Eine Uhr braucht keine große Kraft, sondern einen gleichmäßigen Takt. In vielen neuen Uhren gibt ein winziger Kristall den Takt. Er zittert ganz schnell.',
       },
       friction: {
         title: 'Tickt sie für immer?',
@@ -768,7 +769,7 @@ LANG.de = {
         items: {
           battery: { name: 'Batterie', kind: 'Neu statt der Feder', say: 'Die Feder war eine Brotdose für deinen Schubs. Die Batterie ist auch eine, nur passt viel mehr hinein. Schau: Die Feder wird locker, die Batterie wird leer. Danach bleiben beide Autos stehen, bis jemand neuen Schubs hineinsteckt.', parts: { spring: 'Feder', battery: 'Batterie', tight: 'gespannt', loose: 'locker', full: 'voll', empty: 'leer' } },
           switch: { name: 'Schalter', kind: 'Neu: an und aus', modes: { on: 'An', off: 'Aus' }, modeSay: { on: 'Der Schalter ist wie eine Zugbrücke. Ist sie unten, kommt der Strom im Kreis herum: von der Batterie zum Motor und wieder zurück. Der Motor dreht sich.', off: 'Die Brücke ist oben. Der Strom kommt nicht hinüber, und der Motor steht still. Die Feder konnte das nicht: Einmal losgelassen, lief sie, bis sie locker war.' }, parts: { battery: 'Batterie', switch: 'Schalter', motor: 'Motor' } },
-          motor: { name: 'Motor', kind: 'Neu: dreht die Räder', modes: { motor: 'Motor', generator: 'Andersherum' }, modeSay: { motor: 'Halte zwei Magnete vom Kühlschrank aneinander. Manchmal ziehen sie sich an, manchmal schieben sie sich weg. Im Motor macht der Strom aus der Spule einen Magneten. Der schiebt den anderen Magneten immer weiter im Kreis herum.', generator: 'Erkennst du ihn wieder? Er ist gebaut wie ein Generator! Dreht jemand am Rad, kommt Strom heraus. Im Motor läuft es andersherum: Strom hinein, Drehen heraus.' }, parts: { magnet: 'Magnet', coil: 'Spule', wheel: 'Rad', battery: 'Batterie', lamp: 'Lampe' } },
+          motor: { name: 'Motor', kind: 'Neu: dreht die Räder', modes: { motor: 'Motor', generator: 'Andersherum' }, modeSay: { motor: 'Nimm zwei große Magnete, zum Beispiel von einer Spielzeugbahn. Nie in den Mund nehmen! Manchmal ziehen sie sich an, manchmal schieben sie sich weg. Im Motor macht der Strom aus der Spule einen Magneten. Der schiebt den anderen Magneten immer weiter im Kreis herum.', generator: 'Erkennst du ihn wieder? Er ist gebaut wie ein Generator! Dreht jemand am Rad, kommt Strom heraus. Im Motor läuft es andersherum: Strom hinein, Drehen heraus.' }, parts: { magnet: 'Magnet', coil: 'Spule', wheel: 'Rad', battery: 'Batterie', lamp: 'Lampe' } },
           gears: { name: 'Zahnräder', kind: 'Geblieben, aber andersherum', say: 'Die Feder war stark und langsam. Der Motor ist genau umgekehrt: schnell, aber schwach. Darum treibt jetzt ein kleines Zahnrad ein großes an. So wird aus vielen schnellen, leichten Drehungen eine langsame, kräftige.', parts: { small: 'Am Motor, schnell', big: 'Am Rad, kräftig' } },
         },
         done: 'Neu sind Batterie, Schalter und Motor. Die Räder und die Zahnräder machen weiter ihre Arbeit. Auch ein modernes Auto braucht die einfachen Helfer!',
@@ -789,7 +790,7 @@ LANG.de = {
         ask: 'Die Batterie ist jedes Mal gleich voll. Rate zuerst. Auf welchem Boden wird sie nie leer?',
         options: { wood: 'Holzboden', carpet: 'Teppich', sand: 'Sandkasten' }, none: 'Auf keinem',
         flags: { wood: 'Holz', carpet: 'Teppich', sand: 'Sand' },
-        meet: 'Die Reibung, unsere kleine Diebin, fährt auch hier mit. Schau beim Fahren auf die grüne Anzeige im Auto. Wir spielen die Fahrt im Zeitraffer.',
+        meet: 'Die Reibung, unsere kleine Diebin, fährt auch hier mit. Schau beim Fahren auf die grüne Anzeige im Auto. Wir schauen uns die Fahrt ganz schnell an.',
         after: { wood: 'Eine weite Fahrt, dann war die Batterie leer. Probier noch einen Boden.', carpet: 'Auf dem Teppich muss der Motor mehr arbeiten. Die Batterie ist früher leer. Probier noch einen Boden.', sand: 'Im Sand wühlt der Motor schwer. Die Batterie ist ganz schnell leer. Probier noch einen Boden.' },
         right: 'Richtig geraten!', surprise: 'Überraschung!',
         done: 'Auf keinem Boden hält sie für immer. Die Reibung macht aus dem Schubs Wärme und Geräusch, und auch der Motor wird ein bisschen warm. Je schwerer das Rollen, desto schneller ist der Vorrat weg.',
@@ -854,7 +855,7 @@ LANG.de = {
     forever: {
       name: 'Für-immer-Maschine',
       scene: 'Ein Erfinder neben einem Rad mit Kugeln auf einem Tisch',
-      intro: { title: 'Läuft diese Maschine wirklich für immer?', text: ['Auf dem Jahrmarkt ruft ein Erfinder: „Kommt und staunt! Mein Rad dreht sich für immer, ganz ohne Kraft!“ So eine Maschine heißt Perpetuum Mobile.', 'Hm. Du kennst dich mit Maschinen aus. Glaubst du ihm? Schau lieber genau nach!'] },
+      intro: { title: 'Läuft diese Maschine wirklich für immer?', text: ['Auf dem Jahrmarkt ruft ein Erfinder: „Kommt und staunt! Mein Rad dreht sich für immer, ganz ohne Schubs!“ So eine Maschine heißt Perpetuum Mobile.', 'Hm. Du kennst dich mit Maschinen aus. Glaubst du ihm? Schau lieber genau nach!'] },
       push: {
         title: 'Woher kommt der Schubs?',
         ask: 'Das Rad dreht und dreht sich. Was treibt es an?',
