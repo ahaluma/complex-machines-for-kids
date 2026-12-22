@@ -148,7 +148,7 @@
     for (const e of [$('#todo'), at]) { if (!e) continue; e.classList.remove('nudge'); void e.offsetWidth; e.classList.add('nudge'); }
   }
   /** On small screens the picture scrolls away. Bring it back when something happens in it. */
-  const watch = () => { if ($('#stage').getBoundingClientRect().bottom < 120) $('#stage').scrollIntoView({ block: 'start', behavior: calm ? 'instant' : 'smooth' }); };
+  const watch = () => { if ($('#stage').getBoundingClientRect().top < -40) $('#stage').scrollIntoView({ block: 'start', behavior: calm ? 'instant' : 'smooth' }); };
   /** An answer can appear below the edge of the screen. Bring it into view. */
   const reveal = () => [...document.querySelectorAll('#panel .say')].at(-1)?.scrollIntoView({ block: 'nearest', behavior: calm ? 'instant' : 'smooth' });
 
