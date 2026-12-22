@@ -9,7 +9,7 @@ const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(
 const files = readdirSync(new URL('lang/', root)).filter((f) => f.endsWith('.js'));
 // The same scripts in the same order as the page, without the engine, which needs a browser.
 const code = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]).filter((f) => f !== 'js/app.js').map(read).join('\n');
-const { LANG, MACHINES } = vm.runInNewContext(`${code}\n;({ LANG, MACHINES })`);
+const { LANG, MACHINES, EXTRAS } = vm.runInNewContext(`${code}\n;({ LANG, MACHINES, EXTRAS })`);
 
 const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'string' ? [[at + k, v]] : flat(v, `${at}${k}.`)));
 const de = new Map(flat(LANG.de));
@@ -23,6 +23,8 @@ for (const f of files) {
     for (const [k, v] of mine) { assert.ok(v.trim(), `${k} is empty`); assert.equal(holes(v), holes(de.get(k)), k); }
   });
 }
+test('the extras have words', () => assert.deepEqual(Object.keys(EXTRAS).sort(), Object.keys(LANG.de.extras.items).sort()));
+
 test('every machine has words for all of its parts', () => {
   assert.deepEqual(Object.keys(MACHINES).sort(), Object.keys(LANG.de.machines).sort());
   for (const [id, m] of Object.entries(MACHINES)) {
