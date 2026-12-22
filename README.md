@@ -42,12 +42,19 @@ dotted shortcuts show where a place leads, and places the child has been to turn
 The shortcuts follow from the links above (`WAYS` in `js/map.js`). A new machine needs a spot in both
 layouts of `MAP` and a short name in the language file. Visits stay in the browser (`localStorage`).
 
+### How the texts are written
+
+Easy to understand matters more than short. Say who does what and why, step by step, with things a child
+can see in the picture. Explain a new word where it first appears. No figures of speech that a child has
+to decode. "Kraft" is how hard something pushes or pulls, "Schubs" is what somebody puts in (energy).
+
 ### Lab
 
 `#lab` lets children change one simple machine at a time and see when a push gets stronger, weaker,
 redirected or shared. Parts of the machines link to their experiment (`LAB.PARTS` in `js/lab.js`).
-The questions about the push stand only on the first page of the lab. Newer experiments join several parts: a row of gears, open and crossed belts, a motor with wheels and
-ropes, sharing a push, a crank, and friction on different floors (`#lab/friction`), which every story links to. Addresses can hold settings: `#lab/gears/small/big/chain`.
+The questions about the push stand only on the first page of the lab. Every page lets the child change one thing only. A drawing with more
+settings becomes several pages (`page()` and `LAB.SERIES`). Newer experiments join several parts: a row of gears, open and crossed belts, a motor with wheels and
+ropes, sharing a push, a crank, and friction on different floors (`#lab/friction`), which every story links to. Addresses can hold a setting: `#lab/gears/small`.
 
 ### What builds on what
 

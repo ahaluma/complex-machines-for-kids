@@ -57,6 +57,8 @@ const ICONS = (() => {
     friction: `<path d="M5 6h12v8H5z" fill="${R}"/><path d="M2 18q2-3 4 0t4 0 4 0 4 0 4 0M20 10h2.5"/>`,
   };
 })();
+// Pages of one experiment share its picture
+for (const [first, ...more] of LAB.SERIES) for (const id of more) ICONS[id] = ICONS[first];
 /** A small picture for a button. Pictures of helpers (120 x 80) are taken as they are. */
 const icon = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 const picture = (pic) => `<svg class="ico wide" viewBox="0 0 120 80" aria-hidden="true">${pic}</svg>`;

@@ -192,15 +192,16 @@
   // The questions about the push stand only where the lab opens (#lab), not under every experiment.
   function labPage() {
     const w = t('lab'), e = LAB[L.id], item = w.items[L.id], g = e.gain(L.set), unit = e.unit || 24, load = e.weight?.(L.set) || 1, far = e.way?.(L.set) || g, time = e.time?.(L.set), you = item.you || w.you, q = L.ask;
+    const series = LAB.SERIES.find((x) => x.includes(L.id)), first = (id) => !LAB.SERIES.some((x) => x.indexOf(id) > 0), next = LAB.ids[LAB.ids.indexOf(L.id) + 1];
     const bar = (who, v, k) => `<span>${who}</span><i class="${k}" style="width:${Math.min(100, unit * v).toFixed(1)}%"></i>`;
     const where = (p) => { const [id, ...set] = p.split('/'); return `<button data-a="lab-${p}">${face(`lab-${p}`, w.items[id].name)}</button>`; };
-    return `<h1>${item.name}</h1><p>${item.what}</p>
+    return `${series ? `<p class="page">${t('lab.page', { n: series.indexOf(L.id) + 1, m: series.length })}</p>` : ''}<h1>${item.name}</h1><p>${item.what}</p>
       ${Object.entries(e.set).map(([c, all]) => `<div class="set" role="group" aria-label="${item.set[c].name}"><b>${item.set[c].name}</b>${row(...all.map((o) => btn(`set-${c}-${o}`, item.set[c][o], `aria-pressed="${L.set[c] === o}"`)))}</div>`).join('')}
       <ul class="effects">${e.effects(L.set, g).map((k) => `<li class="${k}">${w.effects[k]}</li>`).join('')}</ul>
       ${say(e.says(L.set).map((k) => item.say[k]).join(' '))}
       ${e.bars ? `<div class="bars own" aria-hidden="true"><div>${e.bars(L.set).map(([k, v, c]) => bar(item.bars[k], (100 * v) / unit, c)).join('')}</div></div>` : `<div class="bars" aria-hidden="true"><b>${w.force}</b><div>${bar(you, load / g, 'you')}${bar(item.load, load, 'load')}</div><b>${w.way}</b><div>${bar(you, far, 'you')}${bar(item.load, 1, 'load')}</div>${e.time ? `<b>${w.time}</b><div>${time ? bar(item.load, time, 'time') : `<span>${w.never}</span>`}</div>` : ''}</div>`}
-      <p>${item.note || w.note}</p>${row(btn('still', t(L.still ? 'ui.turn' : 'ui.stop')))}
-      <h2>${w.others}</h2>${row(...LAB.ids.filter((id) => id !== L.id).map((id) => where(id)))}
+      <p>${item.note || w.note}</p>${row(btn('still', t(L.still ? 'ui.turn' : 'ui.stop')), next ? `<button class="go" data-a="lab-${next}">${face('round', t('lab.next', { name: w.items[next].name }))}</button>` : '')}
+      <h2>${w.others}</h2>${row(...LAB.ids.filter((id) => first(id) && !series?.includes(id) && id !== L.id).map(where))}
       ${L.entry ? `<h2>${w.when}</h2>${row(...Object.keys(LAB.QUESTIONS).map((k) => btn(`ask-${k}`, w.questions[k].ask, `aria-pressed="${q === k}"`)))}${q ? `<p>${w.questions[q].say}</p>${row(...LAB.QUESTIONS[q].map(where))}` : ''}` : ''}`;
   }
 
