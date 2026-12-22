@@ -12,6 +12,13 @@ LANG.de = {
     sources: { hand: 'So machen Muskeln Strom', wind: 'So macht Wind Strom', battery: 'So funktioniert eine Batterie', steam: 'So macht Dampf Strom', all: 'Alle Stromquellen vergleichen' },
     uses: 'Dieser Schubs steckt auch in:',
     curious: 'Für Neugierige',
+    start: 'Startseite', paused: 'Angefangen',
+    // Next to the locked "next" button: what the child still has to do
+    todo: {
+      watch: 'Schau zu, was passiert!', answer: 'Tippe auf deine Antwort.', trace: 'Tippe auf „{go}“, bis du ganz am Anfang bist.',
+      helpers: 'Öffne alle Helfer. Noch übrig: {n}', go: 'Tippe jetzt auf „{go}“.', other: 'Probier eine andere Antwort.', round: 'Eine Aufgabe kommt noch. Tippe auf „{go}“.',
+      guess: 'Rate zuerst.', all: 'Probier alles aus. Noch übrig: {n}', clues: 'Beantworte alle Fragen. Noch übrig: {n}', done: 'Geschafft! Jetzt geht es weiter.',
+    },
     kin: { power: 'Weiter: Was Strom alles kann', use: 'Woher der Strom kommt', toy: 'Weiter zum Batterie-Auto', ecar: 'Zum Aufziehauto', bike: 'Weiter zum Elektrofahrrad', ebike: 'Zum Fahrrad ohne Motor' },
   },
   // The map: places have short names here, because little room is left under each picture
