@@ -60,6 +60,12 @@ Explaining these in depth is out of scope. Pictures: `EXTRAS` in `js/draw.js`, w
   version is stored as a whole. To try it locally, serve the folder over `https`.
 - There is no imprint or privacy page yet.
 
+### Getting around
+
+Home, back and next stay at the bottom of the screen on every page (at the top on the map). While
+"next" is locked, a line above it says what is still to do (`todo` in `js/app.js`), and tapping it
+points to the place. A story left halfway goes on where it stopped until the page is reloaded.
+
 ## Languages
 
 German is the first language. English and Nepali are planned.
