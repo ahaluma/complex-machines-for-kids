@@ -162,7 +162,7 @@
     closeups,
     helpers: [
       { id: 'wind', at: [150, 76], pic: PIC.pinwheel }, { id: 'water', at: [47, 164], pic: PIC.tap }, { id: 'steam', at: [264, 150], pic: PIC.pot },
-      { id: 'atom', curious: true, at: [112, 146], pic: PIC.marbles, modes: ['plant', 'split'] }, { id: 'hand', at: [208, 187], pic: PIC.lamp }, { id: 'solar', at: [342, 124], pic: PIC.calc }, { id: 'battery', at: [306, 194], pic: PIC.torch, modes: ['use', 'charge'] },
+      { id: 'atom', curious: true, before: 'steam', at: [112, 146], pic: PIC.marbles, modes: ['plant', 'split'] }, { id: 'hand', at: [208, 187], pic: PIC.lamp }, { id: 'solar', at: [342, 124], pic: PIC.calc }, { id: 'battery', at: [306, 194], pic: PIC.torch, modes: ['use', 'charge'] },
     ],
     first: 'gen',
     trail: ['gen', 'turbine', 'wind', 'sun'],

@@ -12,6 +12,7 @@ LANG.de = {
     sources: { hand: 'So machen Muskeln Strom', wind: 'So macht Wind Strom', battery: 'So funktioniert eine Batterie', steam: 'So macht Dampf Strom', all: 'Alle Stromquellen vergleichen' },
     uses: 'Dieser Schubs steckt auch in:',
     curious: 'Für Neugierige',
+    first: 'Schau zuerst dort vorbei', recall: 'Weißt du noch?', goTo: 'Hier entlang: {name}', goOn: 'Weiter mit: {name}',
     start: 'Startseite', paused: 'Angefangen',
     // Next to the locked "next" button: what the child still has to do
     todo: {
@@ -208,6 +209,86 @@ LANG.de = {
       },
       rule: 'Die Regeln der Natur bleiben überall gleich, aber die Umgebung ist anders. Darum braucht jede Maschine andere Helfer.',
       home: 'Probier es in der Badewanne: Zieh deine flache Hand erst durch die Luft und dann durch das Wasser. Was bremst mehr?',
+    },
+  },
+  // Before a story: why another one comes first (only where it is needed), and a question about it
+  recall: {
+    scissors: {
+      ask: 'Bei der Schubkarre lag ein schwerer Sack. Wo musste er liegen, damit du ihn leicht heben kannst?', options: { far: 'Nah an den Griffen', near: 'Nah am Rad' },
+      wrong: 'Dort mussten deine Hände viel mehr tragen. Wo war es leichter?',
+      win: 'Genau! Nah am Rad hilft dir der Hebel am meisten. In der Schere stecken auch Hebel.',
+    },
+    clock: {
+      ask: 'Du hast mit der Schere geschnitten. Wo war der Schubs ganz am Anfang?', options: { blade: 'In den Klingen', sun: 'In der Sonne' },
+      wrong: 'Die Klingen geben den Schubs nur weiter. Geh noch weiter zurück: Hand, Brot, Getreide und dann?',
+      win: 'Genau! Sonne, Getreide, Brot, Hand und dann die Schere. Mal sehen, wer die Uhr anschubst.',
+    },
+    bike: {
+      ask: 'In der Pendeluhr dreht ein kleines Zahnrad ein großes. Wie dreht sich das große?', options: { fast: 'Schneller', slow: 'Langsamer' },
+      wrong: 'Das kleine muss sich oft drehen, bis das große einmal herum ist. Welches ist also langsamer?',
+      win: 'Genau! Klein dreht groß, und es wird langsam. Zahnräder findest du auch im Fahrrad.',
+    },
+    ebike: {
+      why: 'Das Elektrofahrrad ist ein Fahrrad mit neuen Helfern. Am Fahrrad lernst du zuerst die alten kennen.',
+      ask: 'Du fährst einen steilen Berg hinauf. Mit welchem Zahnrad am Hinterrad tritt es sich leicht?', options: { small: 'Mit dem kleinen', big: 'Mit dem großen' },
+      wrong: 'Mit dem kleinen sind die Pedale am Berg zu schwer. Welches nimmst du dann?',
+      win: 'Genau! Du trittst öfter, aber dafür leicht. Jetzt kommt noch ein Helfer dazu.',
+    },
+    toy: {
+      ask: 'In der Pendeluhr hebt ein Helfer deinen Schubs auf. Welcher?', options: { hand: 'Der Zeiger', spring: 'Die Feder' },
+      wrong: 'Der Zeiger zeigt nur die Zeit an. Wen hast du mit dem Schlüssel aufgezogen?',
+      win: 'Genau! Die Feder wird eng aufgewickelt und will wieder locker werden. Im Aufziehauto triffst du sie wieder.',
+    },
+    ecar: {
+      why: 'Das Batterie-Auto ist aus dem Aufziehauto entstanden. Schau zuerst, wie das alte Auto fährt.',
+      ask: 'Das Aufziehauto steht aufgezogen da und wartet. Wo steckt der Schubs?', options: { wheels: 'In den Rädern', spring: 'In der Feder' },
+      wrong: 'Die Räder stehen ja noch still. Was hast du mit dem Schlüssel aufgezogen?',
+      win: 'Genau! Die Feder hebt den Schubs auf. Was macht das wohl im Batterie-Auto?',
+    },
+    crane: {
+      why: 'Im Kran arbeiten kleine und große Zahnräder zusammen. Diesen Trick lernst du am Fahrrad kennen.',
+      ask: 'Ein kleines Zahnrad treibt ein großes an, wie am Berg mit dem Fahrrad. Was bekommst du?', options: { speed: 'Viel Tempo, wenig Kraft', force: 'Viel Kraft, wenig Tempo' },
+      wrong: 'Am Berg ging es langsam voran, aber jeder Tritt war leicht. Was hast du also bekommen?',
+      win: 'Genau! Langsam, aber stark. Das kann ein Kran gut gebrauchen.',
+    },
+    digger: {
+      ask: 'Beim Kran teilen sich vier Seilstücke die Last. Der Motor hat es leicht. Was muss er dafür tun?', options: { none: 'Gar nichts', rope: 'Mehr Seil aufwickeln' },
+      wrong: 'Geschenkt gibt es nichts! Schau an, wie viel Seil der Motor aufwickelt.',
+      win: 'Genau! Leicht, aber dafür ein langer Weg. So ein Tausch steckt auch im Bagger.',
+    },
+    power: {
+      ask: 'Im Batterie-Auto bekommt der Motor Strom. Was macht er daraus?', options: { light: 'Licht', turn: 'Ein Drehen' },
+      wrong: 'Licht macht eine Lampe. Was passiert mit den Rädern, wenn der Motor läuft?',
+      win: 'Genau! Strom hinein, Drehen heraus. Ob das auch andersherum geht?',
+    },
+    grid: {
+      why: 'Hier geht der Strom auf die Reise. Bei den Stromgeneratoren siehst du zuerst, wer ihn macht.',
+      ask: 'Der Wind dreht das Windrad. Was dreht sich dann innen an der Spule vorbei?', options: { lamp: 'Eine Lampe', magnet: 'Ein Magnet' },
+      wrong: 'Die Lampe leuchtet erst am Ende. Was schubst den Strom im Draht an?',
+      win: 'Genau! Der Magnet dreht sich, und im Draht fließt Strom. Jetzt schauen wir, wohin er geht.',
+    },
+    use: {
+      why: 'Hier siehst du, was Strom alles kann. Bei den Stromgeneratoren siehst du zuerst, wer ihn macht.',
+      ask: 'Der Wind schläft ein. Was passiert mit dem Strom vom Windrad?', options: { go: 'Er fließt weiter', stop: 'Es kommt keiner mehr' },
+      wrong: 'Der Generator macht nur Strom, wenn ihn etwas dreht. Und jetzt?',
+      win: 'Genau! Ohne Drehen kein Strom. Darum ist es gut, zu wissen, wofür wir ihn brauchen.',
+    },
+    engine: {
+      ask: 'Im Dampfkraftwerk pustet etwas gegen die Turbine. Was ist es?', options: { smoke: 'Der Rauch vom Feuer', steam: 'Heißer Dampf' },
+      wrong: 'Der Rauch zieht durch den Schornstein weg. Was kommt aus dem kochenden Wasser?',
+      win: 'Genau! Das Feuer macht Wasser zu Dampf, und der schiebt. Heißes Gas ist stark, das siehst du gleich wieder.',
+    },
+    forever: {
+      why: 'Für diesen Fall musst du die kleine Diebin kennen, die Reibung. Am Fahrrad kannst du sie treffen.',
+      ask: 'Das Fahrrad rollt aus, weil die Reibung ihm Schwung nimmt. Was wird aus diesem Schwung?', options: { gone: 'Er verschwindet einfach', heat: 'Wärme und Geräusche' },
+      wrong: 'Verschwinden kann er nicht. Reib deine Hände schnell aneinander. Was spürst und hörst du?',
+      win: 'Genau! Merk dir das gut, Detektiv. Für diesen Fall brauchst du es.',
+    },
+    car: {
+      why: 'Im Auto kommt alles zusammen. Schau dir vorher an, wie ein Motor mit Feuer funktioniert.',
+      ask: 'Wo brennt das Feuer beim Dieselmotor?', options: { outside: 'Draußen, unter einem Kessel', inside: 'Drinnen, direkt am Kolben' },
+      wrong: 'So war es bei der Dampfmaschine. Und beim Dieselmotor?',
+      win: 'Genau! Das heiße Gas stößt den Kolben hinunter, und die Kurbel dreht sich.',
     },
   },
   machines: {
@@ -437,7 +518,7 @@ LANG.de = {
           wind: { name: 'Windrad', kind: 'Wind dreht', say: 'Puste gegen ein Windrädchen, und es dreht sich. Beim großen Windrad pustet der Wind. Innen dreht sich dann ein Magnet an einem aufgewickelten Kupferdraht vorbei, der Spule. Das schubst den Strom im Draht an. Kein Wind, kein Strom.', parts: { turn: 'Flügel', drive: 'Wind schiebt', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator' } },
           water: { name: 'Wasserrad', kind: 'Wasser dreht', say: 'Halte einen Löffel unter den Wasserhahn. Spürst du, wie das Wasser drückt? Hier fällt es auf die Schaufeln und dreht das Rad. Und rechts? Da sitzt wieder der Generator mit Magnet und Spule. Die Sonne hat das Wasser als Wolke nach oben gebracht, und die Schwerkraft zieht es herunter.', parts: { turn: 'Schaufelrad', drive: 'Das Wasser fällt', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator' } },
           steam: { name: 'Dampfkraftwerk', kind: 'Dampf dreht', say: 'Kocht Wasser im Topf, klappert der Deckel. Der Dampf drückt ihn hoch. Dampf ist sehr heiß: Schau nur von Weitem und mit einem Erwachsenen zu! Im Kraftwerk macht ein Feuer den Dampf. Er pustet gegen ein Rad mit vielen Schaufeln, die Turbine.', parts: { turn: 'Turbine', drive: 'Der Dampf pustet', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator' } },
-          atom: { name: 'Atomkraftwerk', kind: 'Dampf dreht, Uran heizt', modes: { plant: 'Das Kraftwerk', split: 'Uran-Spaltung' }, modeSay: { plant: 'Dampf, Turbine, Magnet, Spule: Das kennst du vom Dampfkraftwerk! Neu ist nur, was das Wasser heiß macht. Hier brennt kein Feuer. In den Brennstäben steckt Uran, ein schweres Metall aus Gestein. Es stammt nicht von unserer Sonne, sondern von uralten Sternen.', split: 'Stups eine Murmel in einen Haufen Murmeln, und er fliegt auseinander. So ähnlich ist es hier: Ein winziges Teilchen trifft einen Uran-Kern, und er zerbricht. Dabei wird es sehr heiß. Neue Teilchen fliegen zum nächsten Kern. Besondere Stäbe fangen viele davon ein, damit es nicht zu heiß wird.' }, parts: { turn: 'Turbine', drive: 'Der Dampf pustet', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator', rods: 'Brennstäbe', core: 'Uran-Kern', tiny: 'Teilchen', heat: 'Hitze!', next: 'Die nächsten Kerne' } },
+          atom: { name: 'Atomkraftwerk', before: 'Das Dampfkraftwerk ist einfacher und hat fast die gleichen Teile. Sieh es dir am besten vorher an.', kind: 'Dampf dreht, Uran heizt', modes: { plant: 'Das Kraftwerk', split: 'Uran-Spaltung' }, modeSay: { plant: 'Dampf, Turbine, Magnet, Spule: Das kennst du vom Dampfkraftwerk! Neu ist nur, was das Wasser heiß macht. Hier brennt kein Feuer. In den Brennstäben steckt Uran, ein schweres Metall aus Gestein. Es stammt nicht von unserer Sonne, sondern von uralten Sternen.', split: 'Stups eine Murmel in einen Haufen Murmeln, und er fliegt auseinander. So ähnlich ist es hier: Ein winziges Teilchen trifft einen Uran-Kern, und er zerbricht. Dabei wird es sehr heiß. Neue Teilchen fliegen zum nächsten Kern. Besondere Stäbe fangen viele davon ein, damit es nicht zu heiß wird.' }, parts: { turn: 'Turbine', drive: 'Der Dampf pustet', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator', rods: 'Brennstäbe', core: 'Uran-Kern', tiny: 'Teilchen', heat: 'Hitze!', next: 'Die nächsten Kerne' } },
           hand: { name: 'Fahrrad-Dynamo', kind: 'Muskeln drehen', say: 'Ein Dynamo ist ein kleiner Generator am Fahrrad. Du trittst, das Rad dreht sich, und der Magnet im Dynamo dreht sich mit. Schon leuchtet die Lampe. Dafür musst du ein kleines bisschen kräftiger treten. Geschenkt ist der Strom nicht!', parts: { turn: 'Rad', drive: 'Deine Beine treten', magnet: 'Magnet', coil: 'Spule', lamp: 'Lampe', same: 'Generator' } },
           solar: { name: 'Solarzelle', kind: 'Licht schubst', say: 'Manche Taschenrechner haben oben ein dunkles Feld. Das ist eine Solarzelle. Hier dreht sich gar nichts! Das Licht schubst in der Solarzelle winzige Teilchen an, und die laufen als Strom durch den Draht. Zieht eine Wolke vorbei, wird die Lampe schwächer.', parts: { sun: 'Sonnenlicht', cell: 'Solarzelle', still: 'Nichts dreht sich', lamp: 'Lampe' } },
           battery: { name: 'Batterie', kind: 'Ein Vorrat', modes: { use: 'Leuchten', charge: 'Aufladen' }, modeSay: { use: 'Eine Batterie ist wie eine Brotdose für Schubs: Vorher muss jemand etwas hineintun. In ihr stecken zwei verschiedene Stoffe. Verbindet man sie mit Draht und Lampe, verändern sich die Stoffe langsam, und dabei fließt Strom. Sind sie verbraucht, ist die Batterie leer.', charge: 'Manche Batterien kann man wieder füllen, zum Beispiel im Handy. Sie heißen Akkus. Der Strom vom Ladegerät verwandelt die Stoffe wieder zurück. Gewöhnliche Batterien darf man nicht aufladen. Und aufmachen darf man keine, das ist gefährlich.' }, parts: { one: 'Stoff eins', two: 'Stoff zwei', store: 'Vorrat', lamp: 'Lampe', plug: 'Ladegerät' } },
