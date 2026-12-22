@@ -12,6 +12,19 @@ LANG.de = {
     sources: { hand: 'So machen Muskeln Strom', wind: 'So macht Wind Strom', battery: 'So funktioniert eine Batterie', all: 'Alle Stromquellen vergleichen' },
     uses: 'Dieselbe Kraft steckt in:',
   },
+  // Not a story, only a short look at what else sits in modern machines
+  extras: {
+    title: 'Extras: Maschinen mit Köpfchen',
+    lead: 'Manche Maschinen haben noch mehr Helfer, zum Beispiel die Schiebetür im Supermarkt. Sie geht auf, sobald du kommst. Hat sie dich gesehen?',
+    items: {
+      feel: { name: 'Fühler', say: 'Er merkt, dass sich etwas ändert: Da kommt jemand! Man nennt ihn auch Sensor. Er macht einen ähnlichen Job wie deine Augen und Ohren.' },
+      decide: { name: 'Steuerung', say: 'Sie bekommt die Nachricht vom Fühler und schaut, welche Regel passt. Dann sagt sie den anderen Helfern, was sie tun sollen.' },
+      rules: { name: 'Software', say: 'Das sind die Regeln, wie bei einem Rezept: Wenn jemand kommt, dann Tür auf. Ausgedacht haben sie Menschen.' },
+      act: { name: 'Motor', say: 'Er zieht die Tür auf, mit Rädern und Riemen. Seinen Schubs bekommt er vom Strom. Die Steuerung sagt nur, wann.' },
+    },
+    home: 'Spielt es nach: Ein Kind ist die Maschine, ein anderes denkt sich eine Regel aus, zum Beispiel: Wenn ich klatsche, dann geh einen Schritt. Was passiert, wenn die Regel nicht genau genug ist?',
+    link: 'Woher kommt der Strom?',
+  },
   machines: {
     bike: {
       name: 'Fahrrad',

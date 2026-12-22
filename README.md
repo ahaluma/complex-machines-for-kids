@@ -24,6 +24,11 @@ At the end of "first push", a machine links to its source in `#power`, and every
 back. The links follow from the machine's `trail` (`SOURCE` in `js/app.js`), so a new machine gets
 them by itself. Addresses: `#power/wind` opens one source, `#crane/push` a machine's first push.
 
+### Extras
+
+Below the machines, the start page shows sensor, control, software and motor in a few sentences.
+Explaining these in depth is out of scope. Pictures: `EXTRAS` in `js/draw.js`, words: `extras`.
+
 ## Languages
 
 German is the first language. English and Nepali are planned.

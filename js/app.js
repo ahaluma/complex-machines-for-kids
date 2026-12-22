@@ -105,13 +105,16 @@
   // The switch appears as soon as a second language is registered.
   const languages = () => (Object.keys(LANG).length < 2 ? '' : `<div class="row" role="group" aria-label="${t('ui.language')}">${Object.entries(LANG).map(([c, l]) => btn(`lang-${c}`, l.name, `lang="${c}" aria-pressed="${c === I18N.code}"`)).join('')}</div>`);
 
+  // A short outlook below the machines, not a story of its own
+  const extras = () => `<section id="extras"><h2>${t('extras.title')}</h2><p>${t('extras.lead')}</p><ol>${Object.keys(EXTRAS).map((k) => `<li><svg viewBox="0 0 120 80" aria-hidden="true">${EXTRAS[k]}</svg><h3>${t(`extras.items.${k}.name`)}</h3><p>${t(`extras.items.${k}.say`)}</p></li>`).join('')}</ol><p>${t('extras.home')}</p><button data-a="open-power">${t('extras.link')}</button></section>`;
+
   function show() {
     const id = document.activeElement?.id;
     document.body.className = S ? `story${closeup() ? ' zoom' : ''}` : 'shelf';
     $('#shelf').innerHTML = S ? '' : `<header><h1>${t('ui.title')}</h1><p>${t('ui.lead')}</p>${languages()}</header><ul>${Object.keys(MACHINES).map((k) => {
       const s = fresh(k);
       return `<li><button id="open-${k}" data-a="open-${k}"><svg viewBox="0 -14 400 252" aria-hidden="true">${MACHINES[k].draw(s, MACHINES[k].pose(s), '')}</svg><span><b>${t(`machines.${k}.name`)}</b>${solved.includes(k) ? `<small>${t('ui.solved')}</small>` : ''}</span></button></li>`;
-    }).join('')}</ul>`;
+    }).join('')}</ul>${extras()}`;
     if (S) {
       $('#scene').setAttribute('aria-label', m('scene'));
       $('#panel').innerHTML = `${PAGES[S.step]()}${'speechSynthesis' in self ? btn('hear', t('ui.hear')) : ''}<nav>${btn('prev', t('ui.back'))}<span class="dots" role="img" aria-label="${t('ui.part', { n: S.step + 1, m: PAGES.length })}">${PAGES.map((_, i) => `<i class="${i <= S.step ? 'on' : ''}"></i>`).join('')}</span>${S.step < 5 ? btn('next', S.step ? t('ui.next') : t('ui.open'), `class="go" ${ready() ? '' : 'disabled'}`) : ''}</nav>`;
