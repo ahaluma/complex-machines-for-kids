@@ -1,7 +1,8 @@
 # Aufgemacht!
 
 Showing kids aged 6 to 10 how complex machines work, using the simplest examples. Each story opens
-up one real machine. So far: a bicycle (`#bike`) and a wheelbarrow (`#barrow`).
+up one real machine. So far: a bicycle (`#bike`), a wheelbarrow (`#barrow`) and
+scissors (`#scissors`).
 
 Open `index.html` in a browser. There is nothing to install or build. `node --test` checks the texts.
 
@@ -23,6 +24,7 @@ German is the first language. English and Nepali are planned.
 ## Files
 
 - `js/app.js`: the story engine, the same for every machine and language
-- `js/bike.js`, `js/barrow.js`: pictures and movement of one machine
+- `js/bike.js`, `js/barrow.js`, `js/scissors.js`: pictures and movement of one machine
+- `js/bikeparts.js`: the moving close-ups of the bicycle parts
 - `js/draw.js`: shared drawing parts
 - `js/i18n.js`: language choice and text lookup

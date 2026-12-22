@@ -39,7 +39,8 @@
   }
 
   MACHINES.bike = {
-    helpers: [{ id: 'crank', at: [59, 18], pic: PIC.knob }, { id: 'chain', at: [20, 2], pic: PIC.gears }, { id: 'wheel', at: [112, 0], pic: PIC.pencils }, { id: 'brake', at: [100, -64], pic: PIC.seesaw }, { id: 'bolt', at: [35, -34], pic: PIC.jar }],
+    helpers: [{ id: 'crank', at: [59, 18], pic: PIC.knob }, { id: 'gears', at: [-4, 0], pic: PIC.gears }, { id: 'chain', at: [25, 1], pic: PIC.rope, modes: ['chain', 'belt'] }, { id: 'wheel', at: [112, 0], pic: PIC.pencils }, { id: 'brake', at: [100, -64], pic: PIC.seesaw }, { id: 'bolt', at: [35, -34], pic: PIC.jar }],
+    closeups: BIKE_PARTS,
     first: 'legs',
     trail: ['legs', 'bowl', 'corn', 'sun'],
     rounds: { hill: 'big', flat: 'small' },

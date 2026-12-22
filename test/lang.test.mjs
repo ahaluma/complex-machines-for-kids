@@ -7,7 +7,8 @@ import vm from 'node:vm';
 
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8');
 const files = readdirSync(new URL('lang/', root)).filter((f) => f.endsWith('.js'));
-const code = ['js/i18n.js', ...files.map((f) => `lang/${f}`), 'js/draw.js', 'js/bike.js', 'js/barrow.js'].map(read).join('\n');
+// The same scripts in the same order as the page, without the engine, which needs a browser.
+const code = [...read('index.html').matchAll(/src="(.*?\.js)"/g)].map((m) => m[1]).filter((f) => f !== 'js/app.js').map(read).join('\n');
 const { LANG, MACHINES } = vm.runInNewContext(`${code}\n;({ LANG, MACHINES })`);
 
 const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'string' ? [[at + k, v]] : flat(v, `${at}${k}.`)));
@@ -27,6 +28,12 @@ test('every machine has words for all of its parts', () => {
   for (const [id, m] of Object.entries(MACHINES)) {
     const w = LANG.de.machines[id], same = (a, b) => assert.deepEqual([...a].sort(), [...b].sort(), id);
     same(m.helpers.map((h) => h.id), Object.keys(w.helpers.items));
+    // Close-ups: every helper with one has labels, and no label is undefined.
+    for (const h of m.helpers) {
+      const say = w.helpers.items[h.id];
+      if (h.modes) for (const k of ['modes', 'modeSay']) same(h.modes, Object.keys(say[k]));
+      if (m.closeups) for (const mode of h.modes || [null]) for (const q of [0.3, 2, 7]) assert.doesNotMatch(m.closeups[h.id](q, say.parts, mode), /undefined|NaN/, h.id);
+    }
     same([m.first, ...Object.keys(w.push.wrong)], Object.keys(w.push.options));
     same(Object.keys(m.rounds), Object.keys(w.trade.rounds));
     for (const [r, answer] of Object.entries(m.rounds)) assert.ok(w.trade.rounds[r].options[answer], `${id} ${r}`);

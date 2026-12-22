@@ -1,9 +1,9 @@
 // The story engine. Every machine has the same six parts: open it, first push, helpers, trade-off,
-// friction, notebook. A machine (js/bike.js, js/barrow.js) brings its pictures and movement, a
+// friction, notebook. A machine (such as js/bike.js) brings its pictures and movement, a
 // language (lang/*.js) brings the words. Nothing here is specific to one machine or language.
 {
   const $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fresh = (m) => ({ m, step: 0, msg: null, trail: 0, found: [], spot: null, round: Object.keys(MACHINES[m].rounds)[0], pick: null, won: [], guess: null, rolled: [], land: null });
+  const fresh = (m) => ({ m, step: 0, msg: null, trail: 0, found: [], spot: null, mode: null, still: false, round: Object.keys(MACHINES[m].rounds)[0], pick: null, won: [], guess: null, rolled: [], land: null });
   let S = null, V = {}, anim = 0, busy = false;
   let solved = [];
   try { solved = JSON.parse(localStorage.getItem('solved')) || []; } catch {}
@@ -13,7 +13,32 @@
   const say = (text) => (text ? `<p class="say">${text}</p>` : '');
   const row = (...b) => `<div class="row">${b.join('')}</div>`;
 
+  // A helper can have a close-up that fills the stage. It keeps turning, and a finger can turn it too.
+  const closeup = () => (S?.step === 2 && S.spot && M().closeups?.[S.spot]) || null;
+  let angle = 0.6, spin = 0;
+  function drawCloseup() { $('#scene').innerHTML = closeup()(angle, m(`helpers.items.${S.spot}.parts`), S.mode); }
+  function turn() {
+    cancelAnimationFrame(spin);
+    document.body.classList.toggle('zoom', !!closeup());
+    if (!closeup()) return;
+    drawCloseup();
+    if (S.still) return;
+    let last = performance.now();
+    const go = (n) => {
+      if (!closeup() || S.still) return;
+      if (drag === null) angle += Math.min(0.05, Math.max(0, n - last) / 1000) * 0.9;
+      last = n; drawCloseup(); spin = requestAnimationFrame(go);
+    };
+    spin = requestAnimationFrame(go);
+  }
+  let drag = null;
+  $('#scene').addEventListener('pointerdown', (e) => { if (closeup()) { drag = e.clientX; $('#scene').setPointerCapture(e.pointerId); } });
+  $('#scene').addEventListener('pointermove', (e) => { if (drag === null) return; angle += (e.clientX - drag) / 70; drag = e.clientX; drawCloseup(); });
+  for (const n of ['pointerup', 'pointercancel']) $('#scene').addEventListener(n, () => { drag = null; });
+
   function draw() {
+    turn();
+    if (closeup()) return;
     const spots = S.step !== 2 ? '' : M().helpers.map((h) => {
       const on = S.found.includes(h.id);
       return `<g class="spot" role="button" tabindex="0" aria-label="${m(`helpers.items.${h.id}.name`)}" data-spot="${h.id}"><circle cx="${h.at[0]}" cy="${h.at[1]}" r="${17 / V.s}" fill="${on ? '#ffc83a55' : '#ffffffd9'}" stroke="${S.spot === h.id ? '#ff5a36' : '#2456b8'}" stroke-width="4"/>${on ? '' : `<text x="${h.at[0]}" y="${h.at[1] + 5}" text-anchor="middle" pointer-events="none">?</text>`}</g>`;
@@ -52,7 +77,7 @@
     },
     () => {
       const p = m('helpers'), h = M().helpers.find((x) => x.id === S.spot), w = h && p.items[h.id];
-      return `<h1>${p.title}</h1>${h ? `<div class="card"><svg viewBox="0 0 120 80" aria-hidden="true">${h.pic}</svg><div><b>${w.name}</b>${w.kind === w.name ? '' : w.kind}</div></div><p>${w.say}</p>` : `<p>${p.ask}</p>`}${row(...M().helpers.map((x) => btn(`help-${x.id}`, p.items[x.id].name, `aria-pressed="${S.found.includes(x.id)}"`)))}${S.found.length === M().helpers.length ? say(p.done) : ''}`;
+      return `<h1>${p.title}</h1>${h ? `<div class="card"><svg viewBox="0 0 120 80" aria-hidden="true">${h.pic}</svg><div><b>${w.name}</b>${w.kind === w.name ? '' : w.kind}</div></div>${h.modes ? row(...h.modes.map((k) => btn(`mode-${k}`, w.modes[k], `aria-pressed="${S.mode === k}"`))) : ''}<p>${h.modes ? w.modeSay[S.mode] : w.say}</p>${closeup() ? row(btn('whole', t('ui.whole')), btn('still', t(S.still ? 'ui.turn' : 'ui.stop'))) : ''}` : `<p>${p.ask}</p>`}${row(...M().helpers.map((x) => btn(`help-${x.id}`, p.items[x.id].name, `aria-pressed="${S.found.includes(x.id)}"`)))}${S.found.length === M().helpers.length ? say(p.done) : ''}`;
     },
     () => {
       const p = m('trade'), r = p.rounds[S.round], won = S.won.includes(S.round) && !busy, off = busy ? 'disabled' : '';
@@ -76,7 +101,7 @@
 
   function show() {
     const id = document.activeElement?.id;
-    document.body.className = S ? 'story' : 'shelf';
+    document.body.className = S ? `story${closeup() ? ' zoom' : ''}` : 'shelf';
     $('#shelf').innerHTML = S ? '' : `<header><h1>${t('ui.title')}</h1><p>${t('ui.lead')}</p>${languages()}</header><ul>${Object.keys(MACHINES).map((k) => {
       const s = fresh(k);
       return `<li><button id="open-${k}" data-a="open-${k}"><svg viewBox="0 -14 400 252" aria-hidden="true">${MACHINES[k].draw(s, MACHINES[k].pose(s), '')}</svg><span><b>${t(`machines.${k}.name`)}</b>${solved.includes(k) ? `<small>${t('ui.solved')}</small>` : ''}</span></button></li>`;
@@ -95,7 +120,12 @@
   }
   function open(k) { cancelAnimationFrame(anim); busy = false; S = MACHINES[k] ? fresh(k) : null; if (S) pose(); show(); scrollTo(0, 0); }
   const goto = (k) => { if (location.hash.slice(1) === k) open(k); else location.hash = k; };
-  function spot(id) { S.spot = id; if (!S.found.includes(id)) S.found.push(id); draw(); show(); }
+  function spot(id) {
+    S.spot = id; S.mode = M().helpers.find((h) => h.id === id).modes?.[0] || null;
+    if (calm) S.still = true;
+    if (!S.found.includes(id)) S.found.push(id);
+    draw(); show();
+  }
 
   function act(a) {
     const [k, v] = a.split('-');
@@ -107,6 +137,9 @@
       first: () => { if (v === M().first) { S.trail = 1; S.msg = null; } else S.msg = `push.wrong.${v}`; show(); },
       trace: () => { S.trail++; show(); },
       help: () => spot(v),
+      mode: () => { S.mode = v; draw(); show(); },
+      whole: () => { S.spot = null; draw(); show(); },
+      still: () => { S.still = !S.still; draw(); show(); },
       pick: () => { S.pick = v; S.msg = null; pose(); show(); },
       ride,
       round: () => { S.round = Object.keys(M().rounds)[1]; S.pick = null; S.msg = null; pose(); show(); },
