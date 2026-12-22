@@ -84,7 +84,7 @@
   MACHINES.clock = {
     closeups,
     helpers: [
-      { id: 'spring', at: [296, 114], pic: PIC.band, also: ['toy/spring'] }, { id: 'gears', at: [200, 38], pic: PIC.gears }, { id: 'anchor', at: [200, 94], pic: PIC.turnstile }, { id: 'pendulum', at: [200, 160], pic: PIC.swing, modes: ['long', 'short'] },
+      { id: 'spring', at: [296, 114], pic: PIC.band, also: ['toy/spring'] }, { id: 'gears', at: [200, 38], pic: PIC.gears }, { id: 'anchor', curious: true, at: [200, 94], pic: PIC.turnstile }, { id: 'pendulum', at: [200, 160], pic: PIC.swing, modes: ['long', 'short'] },
     ],
     first: 'hand',
     trail: ['arm', 'bread', 'corn', 'sun'],

@@ -3,6 +3,8 @@
 // language (lang/*.js) brings the words. Nothing here is specific to one machine or language.
 {
   const $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /** A sign on the parts that are hard for many children under eight */
+  const curious = () => `<span class="curious">${t('ui.curious')}</span>`;
   const fresh = (m) => ({ m, step: 0, msg: null, trail: 0, found: [], spot: null, mode: null, still: false, round: Object.keys(MACHINES[m].rounds)[0], pick: null, won: [], guess: null, compare: null, rolled: [], land: null });
   let L = null; // the lab: { id, set, still, ask, back }, never together with S
   let kept = null; // a story that waits while the child is in the lab: { S, where }
@@ -91,7 +93,7 @@
       const p = m('helpers'), h = M().helpers.find((x) => x.id === S.spot), w = h && p.items[h.id];
       // The forever machine hides its source, so its name stays out until that case is solved.
       const uses = S.m === 'power' && h ? Object.keys(MACHINES).filter((k) => sources(k).includes(h.id) && (k !== 'forever' || k === S.from || solved.includes(k))) : [];
-      return `<h1>${p.title}</h1>${h ? `<div class="card"><svg viewBox="0 0 120 80" aria-hidden="true">${h.pic}</svg><div><b>${w.name}</b>${w.kind === w.name ? '' : w.kind}</div></div>${h.modes ? row(...h.modes.map((k) => btn(`mode-${k}`, w.modes[k], `aria-pressed="${S.mode === k}"`))) : ''}<p>${h.modes ? w.modeSay[S.mode] : w.say}</p>${closeup() ? row(btn('whole', t('ui.whole')), btn('still', t(S.still ? 'ui.turn' : 'ui.stop')), LAB.PARTS[`${S.m}/${h.id}`] ? btn('try', t('lab.try')) : '') : ''}` : `<p>${p.ask}</p>`}${h?.also ? `<p>${w.also}</p>${row(...h.also.map((k) => btn(`also-${k}`, t(`machines.${k.split('/')[0]}.name`))))}` : ''}${uses.length ? `<p>${t('ui.uses')}</p>${row(...uses.map((k) => btn(`push-${k}`, t(`machines.${k}.name`), k === S.from ? 'class="go"' : '')))}` : ''}${row(...M().helpers.map((x) => btn(`help-${x.id}`, p.items[x.id].name, `aria-pressed="${S.found.includes(x.id)}"`)))}${S.found.length === M().helpers.length ? say(p.done) : ''}`;
+      return `<h1>${p.title}</h1>${h ? `<div class="card"><svg viewBox="0 0 120 80" aria-hidden="true">${h.pic}</svg><div><b>${w.name}</b>${w.kind === w.name ? '' : w.kind}${h.curious ? curious() : ''}</div></div>${h.modes ? row(...h.modes.map((k) => btn(`mode-${k}`, w.modes[k], `aria-pressed="${S.mode === k}"`))) : ''}<p>${h.modes ? w.modeSay[S.mode] : w.say}</p>${closeup() ? row(btn('whole', t('ui.whole')), btn('still', t(S.still ? 'ui.turn' : 'ui.stop')), LAB.PARTS[`${S.m}/${h.id}`] ? btn('try', t('lab.try')) : '') : ''}` : `<p>${p.ask}</p>`}${h?.also ? `<p>${w.also}</p>${row(...h.also.map((k) => btn(`also-${k}`, t(`machines.${k.split('/')[0]}.name`))))}` : ''}${uses.length ? `<p>${t('ui.uses')}</p>${row(...uses.map((k) => btn(`push-${k}`, t(`machines.${k}.name`), k === S.from ? 'class="go"' : '')))}` : ''}${row(...M().helpers.map((x) => btn(`help-${x.id}`, p.items[x.id].name, `aria-pressed="${S.found.includes(x.id)}"`)))}${S.found.length === M().helpers.length ? say(p.done) : ''}`;
     },
     () => {
       const p = m('trade'), r = p.rounds[S.round], won = S.won.includes(S.round) && !busy, off = busy ? 'disabled' : '';
@@ -105,7 +107,7 @@
     },
     () => {
       const p = m('book');
-      return `<h1>${p.title}</h1><ul class="book">${p.items.map(([q, a]) => `<li><b>${q}</b>${a}</li>`).join('')}</ul>${p.compare ? `<h2>${p.compare.title}</h2><p>${p.compare.ask}</p>${row(...Object.entries(p.compare.items).map(([k, c]) => btn(`compare-${k}`, c.ask, `aria-pressed="${S.compare === k}"`)))}${say(S.compare && p.compare.items[S.compare].say)}<p>${p.compare.sum}</p>` : ''}${say(p.home)}${row(...(kin(S.m) ? [btn('kin', t(`ui.kin.${S.m}`), M().grew ? '' : 'class="go"')] : []), btn('home', t('ui.home'), kin(S.m) && !M().grew ? '' : 'class="go"'), btn('map', t('map.title')), btn('again', t('ui.again')))}`;
+      return `<h1>${p.title}</h1><ul class="book">${p.items.map(([q, a]) => `<li><b>${q}</b>${a}</li>`).join('')}</ul>${p.compare ? `<h2>${p.compare.title}</h2>${curious()}<p>${p.compare.ask}</p>${row(...Object.entries(p.compare.items).map(([k, c]) => btn(`compare-${k}`, c.ask, `aria-pressed="${S.compare === k}"`)))}${say(S.compare && p.compare.items[S.compare].say)}<p>${p.compare.sum}</p>` : ''}${say(p.home)}${row(...(kin(S.m) ? [btn('kin', t(`ui.kin.${S.m}`), M().grew ? '' : 'class="go"')] : []), btn('home', t('ui.home'), kin(S.m) && !M().grew ? '' : 'class="go"'), btn('map', t('map.title')), btn('again', t('ui.again')))}`;
     },
   ];
   const ready = () => !busy && [true, S.trail === 4, S.found.length === M().helpers.length, S.won.length === Object.keys(M().rounds).length, S.rolled.length === M().grounds.length, true][S.step];
