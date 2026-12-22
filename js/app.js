@@ -10,6 +10,9 @@
   // Where a machine's push comes from: steps of the trail that have a source in the power story.
   const SOURCE = { legs: 'hand', arm: 'hand', turbine: 'wind', battery: 'battery', plug: 'all' };
   const sources = (k) => (k === 'power' ? [] : [...new Set(MACHINES[k].trail.map((id) => SOURCE[id]).filter(Boolean))]);
+  // Some machines grew out of an older one (grew: 'toy'). They stand next to each other and link to each other.
+  const kin = (k) => MACHINES[k].grew || Object.keys(MACHINES).find((x) => MACHINES[x].grew === k);
+  const order = () => Object.keys(MACHINES).filter((k) => !MACHINES[k].grew).flatMap((k) => (kin(k) ? [k, kin(k)] : [k]));
   let came = null; // the machine that linked to the power story
   let solved = [];
   try { solved = JSON.parse(localStorage.getItem('solved')) || []; } catch {}
@@ -99,7 +102,7 @@
     },
     () => {
       const p = m('book');
-      return `<h1>${p.title}</h1><ul class="book">${p.items.map(([q, a]) => `<li><b>${q}</b>${a}</li>`).join('')}</ul>${say(p.home)}${row(btn('home', t('ui.home'), 'class="go"'), btn('again', t('ui.again')))}`;
+      return `<h1>${p.title}</h1><ul class="book">${p.items.map(([q, a]) => `<li><b>${q}</b>${a}</li>`).join('')}</ul>${say(p.home)}${row(...(kin(S.m) ? [btn('kin', t(`ui.kin.${S.m}`), M().grew ? '' : 'class="go"')] : []), btn('home', t('ui.home'), kin(S.m) && !M().grew ? '' : 'class="go"'), btn('again', t('ui.again')))}`;
     },
   ];
   const ready = () => !busy && [true, S.trail === 4, S.found.length === M().helpers.length, S.won.length === 2, S.rolled.length === M().grounds.length, true][S.step];
@@ -131,7 +134,7 @@
   function show() {
     const id = document.activeElement?.id;
     document.body.className = S || L ? `story${closeup() ? ' zoom' : ''}` : 'shelf';
-    $('#shelf').innerHTML = S || L ? '' : `<header><h1>${t('ui.title')}</h1><p>${t('ui.lead')}</p>${languages()}</header><button id="open-lab" class="lab" data-a="open-lab"><svg viewBox="0 -14 400 252" aria-hidden="true">${LAB.gears.draw(1.2, { mine: '', other: '' }, LAB.settings('gears'))}</svg><span><b>${t('lab.title')}</b>${t('lab.lead')}<em>${t('lab.enter')}</em></span></button><ul>${Object.keys(MACHINES).map((k) => {
+    $('#shelf').innerHTML = S || L ? '' : `<header><h1>${t('ui.title')}</h1><p>${t('ui.lead')}</p>${languages()}</header><button id="open-lab" class="lab" data-a="open-lab"><svg viewBox="0 -14 400 252" aria-hidden="true">${LAB.gears.draw(1.2, { mine: '', other: '' }, LAB.settings('gears'))}</svg><span><b>${t('lab.title')}</b>${t('lab.lead')}<em>${t('lab.enter')}</em></span></button><ul>${order().map((k) => {
       const s = fresh(k);
       return `<li><button id="open-${k}" data-a="open-${k}"><svg viewBox="0 -14 400 252" aria-hidden="true">${MACHINES[k].draw(s, MACHINES[k].pose(s), '')}</svg><span><b>${t(`machines.${k}.name`)}</b>${solved.includes(k) ? `<small>${t('ui.solved')}</small>` : ''}</span></button></li>`;
     }).join('')}</ul>${extras()}`;
@@ -183,7 +186,7 @@
     const DO = {
       open: () => { kept = null; goto(v); }, home: () => goto(''), again: () => open(S.m),
       next: () => step(S.step + 1), prev: () => (L ? goto(kept?.where || '') : S.step ? step(S.step - 1) : goto(S.from ? `${S.from}/push` : '')),
-      source: () => { came = S.m; goto(v === 'all' ? 'power' : `power/${v}`); }, push: () => goto(`${v}/push`),
+      source: () => { came = S.m; goto(v === 'all' ? 'power' : `power/${v}`); }, push: () => goto(`${v}/push`), kin: () => goto(kin(S.m)),
       lang: () => { I18N.use(v); show(); },
       first: () => { if (v === M().first) { S.trail = 1; S.msg = null; } else S.msg = `push.wrong.${v}`; show(); },
       trace: () => { S.trail++; show(); },

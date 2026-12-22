@@ -119,6 +119,7 @@
   }
 
   MACHINES.power = {
+    shared: { TURNER, generator, bulb, wires, moving },
     closeups,
     helpers: [
       { id: 'wind', at: [150, 76], pic: PIC.pinwheel }, { id: 'water', at: [47, 164], pic: PIC.tap }, { id: 'steam', at: [264, 150], pic: PIC.pot },

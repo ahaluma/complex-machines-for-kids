@@ -24,6 +24,7 @@
     const frame = 'M0 0L46 4L32 -40L0 0M34 -34L90 -42L46 4M88 -50L93 -34L112 0', body = ghost ? 0.22 : 1;
     return `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g opacity="${body}">${leg(V.ca + Math.PI, true)}</g>${wheel(0, V.wa)}${wheel(112, V.wa)}
     <path d="${frame}" stroke="${INK}" stroke-width="9"/><path d="${frame}" stroke="#ff5a36" stroke-width="5"/>
+    ${V.electric ? `<path d="M57 -8L79 -31" stroke="${INK}" stroke-width="15"/><path d="M57 -8L79 -31" stroke="#12a564" stroke-width="10"/><path d="M64 -21l5 1l0 -5l5 1" stroke="#ffe066" stroke-width="2.5"/><circle cx="112" r="11" fill="#2456b8" stroke="${INK}" stroke-width="3"/><path d="M112 0l${(7 * Math.cos(V.wa)).toFixed(1)} ${(7 * Math.sin(V.wa)).toFixed(1)}" stroke="#ffc83a" stroke-width="3.5"/>` : ''}
     <path d="M32 -40l-2 -8" stroke="${INK}" stroke-width="4"/><path d="M20 -50h22" stroke="${INK}" stroke-width="8"/><path d="M88 -50l-2 -12h13" stroke="${INK}" stroke-width="5"/><path d="M97 -59l9 5" stroke="#8a93ad" stroke-width="3.5"/>
     ${cog(0, 0, V.cog, V.wa)}${cog(46, 4, RING, V.ca)}${chain(V.cog)}
     <g opacity="${body}"><path d="M32 -58L58 -94" stroke="#ffc83a" stroke-width="24"/>${leg(V.ca)}<path d="M59 -92L74 -70L95 -63" stroke="#f0b21c" stroke-width="9"/><circle cx="95" cy="-63" r="5" fill="${SKIN}"/>
@@ -39,6 +40,7 @@
   }
 
   MACHINES.bike = {
+    shared: { bike, roll, ground, HILL },
     helpers: [{ id: 'crank', at: [59, 18], pic: PIC.knob }, { id: 'gears', at: [-4, 0], pic: PIC.gears }, { id: 'chain', at: [25, 1], pic: PIC.rope, modes: ['chain', 'belt'] }, { id: 'wheel', at: [112, 0], pic: PIC.pencils }, { id: 'brake', at: [100, -64], pic: PIC.seesaw }, { id: 'bolt', at: [35, -34], pic: PIC.jar }],
     closeups: BIKE_PARTS,
     first: 'legs',
