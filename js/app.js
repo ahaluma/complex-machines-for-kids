@@ -88,7 +88,7 @@
       const p = m('helpers'), h = M().helpers.find((x) => x.id === S.spot), w = h && p.items[h.id];
       // The forever machine hides its source, so its name stays out until that case is solved.
       const uses = S.m === 'power' && h ? Object.keys(MACHINES).filter((k) => sources(k).includes(h.id) && (k !== 'forever' || k === S.from || solved.includes(k))) : [];
-      return `<h1>${p.title}</h1>${h ? `<div class="card"><svg viewBox="0 0 120 80" aria-hidden="true">${h.pic}</svg><div><b>${w.name}</b>${w.kind === w.name ? '' : w.kind}</div></div>${h.modes ? row(...h.modes.map((k) => btn(`mode-${k}`, w.modes[k], `aria-pressed="${S.mode === k}"`))) : ''}<p>${h.modes ? w.modeSay[S.mode] : w.say}</p>${closeup() ? row(btn('whole', t('ui.whole')), btn('still', t(S.still ? 'ui.turn' : 'ui.stop')), LAB.PARTS[`${S.m}/${h.id}`] ? btn('try', t('lab.try')) : '') : ''}` : `<p>${p.ask}</p>`}${h?.also ? `<p>${t('ui.also')}</p>${row(...h.also.map((k) => btn(`also-${k}`, t(`machines.${k.split('/')[0]}.name`))))}` : ''}${uses.length ? `<p>${t('ui.uses')}</p>${row(...uses.map((k) => btn(`push-${k}`, t(`machines.${k}.name`), k === S.from ? 'class="go"' : '')))}` : ''}${row(...M().helpers.map((x) => btn(`help-${x.id}`, p.items[x.id].name, `aria-pressed="${S.found.includes(x.id)}"`)))}${S.found.length === M().helpers.length ? say(p.done) : ''}`;
+      return `<h1>${p.title}</h1>${h ? `<div class="card"><svg viewBox="0 0 120 80" aria-hidden="true">${h.pic}</svg><div><b>${w.name}</b>${w.kind === w.name ? '' : w.kind}</div></div>${h.modes ? row(...h.modes.map((k) => btn(`mode-${k}`, w.modes[k], `aria-pressed="${S.mode === k}"`))) : ''}<p>${h.modes ? w.modeSay[S.mode] : w.say}</p>${closeup() ? row(btn('whole', t('ui.whole')), btn('still', t(S.still ? 'ui.turn' : 'ui.stop')), LAB.PARTS[`${S.m}/${h.id}`] ? btn('try', t('lab.try')) : '') : ''}` : `<p>${p.ask}</p>`}${h?.also ? `<p>${w.also}</p>${row(...h.also.map((k) => btn(`also-${k}`, t(`machines.${k.split('/')[0]}.name`))))}` : ''}${uses.length ? `<p>${t('ui.uses')}</p>${row(...uses.map((k) => btn(`push-${k}`, t(`machines.${k}.name`), k === S.from ? 'class="go"' : '')))}` : ''}${row(...M().helpers.map((x) => btn(`help-${x.id}`, p.items[x.id].name, `aria-pressed="${S.found.includes(x.id)}"`)))}${S.found.length === M().helpers.length ? say(p.done) : ''}`;
     },
     () => {
       const p = m('trade'), r = p.rounds[S.round], won = S.won.includes(S.round) && !busy, off = busy ? 'disabled' : '';
@@ -172,6 +172,7 @@
     if (S) pose();
     if (helper) spot(part); else show();
     scrollTo(0, 0);
+    if (S?.compare) document.querySelector('#panel h2').scrollIntoView({ block: 'center' });
   }
   const goto = (k) => { if (location.hash.slice(1) === k) open(k); else location.hash = k; };
   /** Go somewhere else from a helper. The story waits under its own address, so the browser's back button finds it too. */

@@ -65,6 +65,7 @@ test('every machine has words for all of its parts', () => {
     // Close-ups: every helper with one has labels, and no label is undefined.
     for (const h of m.helpers) {
       const say = w.helpers.items[h.id];
+      if (h.also) { assert.ok(say.also, h.id); for (const a of h.also) assert.ok(MACHINES[a.split('/')[0]], a); }
       if (h.modes) for (const k of ['modes', 'modeSay']) same(h.modes, Object.keys(say[k]));
       if (m.closeups) for (const mode of h.modes || [null]) for (const q of [0.3, 2, 7]) assert.doesNotMatch(m.closeups[h.id](q, say.parts, mode), /undefined|NaN/, h.id);
     }
