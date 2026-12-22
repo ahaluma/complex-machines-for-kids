@@ -19,7 +19,34 @@
   const scrap = (x, y, i) => `<path d="M-13 -4L10 -6L14 3L-10 5z" transform="translate(${x} ${y}) rotate(${((i * 47) % 40) - 20})" fill="${['#ffc83a', '#ff8ab0', '#fff'][i % 3]}" stroke="${INK}" stroke-width="2"/>`;
   const pile = (k, n) => Array.from({ length: n }, (_, i) => scrap(PILE[k] + ((i % 3) - 1) * 17, 199 - Math.floor(i / 3) * 9, i)).join('');
 
+  const { at, pt, swing, stage, label, hub, soft, arrow } = CLOSE;
+  const closeups = {
+    lever(q, w) {
+      const a = 3 + 15 * swing(q), C = [212, 104], s = 1.45, up = (d) => (d * Math.PI) / 180;
+      const ring = at(...C, 94 * s, Math.PI + up(a) + 0.21), tip = at(...C, 108 * s, up(a)), top = at(...C, 118 * s, up(3));
+      return stage(`<path d="M${pt(top)}A${118 * s} ${118 * s} 0 0 1 ${pt(at(...C, 118 * s, up(18)))}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <g transform="translate(${C}) scale(${s})"><g opacity=".38">${half(a, true, '#cfd6e6')}</g>${half(a, false, 'url(#steel)')}</g>${hub(...C, 10)}${arrow(ring[0], ring[1] - 66, Math.PI / 2, 30)}${arrow(tip[0] - 14, tip[1] + 44, -Math.PI / 2, 28)}
+        ${label(w.handle, 176, 14, ring[0] + 22, ring[1] + 14, 'middle', w.push)}${label(w.pivot, 212, 200, C[0], C[1] + 3)}${label(w.blade, 318, 26, ...at(...C, 70 * s, up(a) - 0.03), 'middle', w.cut)}`);
+    },
+    // Under the magnifying glass: the thin edge goes in, the thick part pushes to both sides.
+    wedge(q, w) {
+      const d = 8 + 62 * swing(q), X = 200, top = 104, open = d * 0.3, tip = top + d;
+      const block = (side) => {
+        const x = (v) => (X + side * v).toFixed(1);
+        let lines = '';
+        for (let i = 1; i < 6; i++) { const y = top + i * 17, inner = y < tip + 12 ? open * Math.max(0, 1 - (y - top) / (d + 12)) : 0; lines += `M${x(inner + 2)} ${y}H${x(128 + open)}`; }
+        return `<path d="M${x(open)} ${top}L${x(0)} ${(tip + 12).toFixed(1)}V206H${x(128 + open)}V${top}z" fill="#fff1c2" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="${lines}" stroke="#d9b36a" stroke-width="2"/>`;
+      };
+      const wide = (tip + 14) * 0.3;
+      return stage(`${block(-1)}${block(1)}<path d="M${X} ${tip}L${X - wide} -14V-500H${X + wide}V-14z" fill="url(#rod)" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M${X - 1} ${tip - 8}L${X - wide * 0.45} -14" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+        ${arrow(X, 14, Math.PI / 2, 34)}${arrow(X - 48 - open, 150, Math.PI, 18 + open)}${arrow(X + 48 + open, 150, 0, 18 + open)}
+        ${label(w.blade, 314, 30, X + wide * 0.5, 40)}${label(w.paper, 70, 60, X - 90, top + 8)}${soft(w.apart, 200, 226)}`);
+    },
+    bolt: CLOSE.bolt,
+  };
+
   MACHINES.scissors = {
+    closeups,
     helpers: [{ id: 'lever', at: [-83, -44], pic: PIC.board }, { id: 'wedge', at: [74, -25], pic: PIC.pillows }, { id: 'bolt', at: [0, 0], pic: PIC.jar }],
     first: 'hand',
     trail: ['arm', 'bread', 'corn', 'sun'],

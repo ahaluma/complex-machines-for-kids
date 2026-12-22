@@ -1,10 +1,17 @@
 # Aufgemacht!
 
 Showing kids aged 6 to 10 how complex machines work, using the simplest examples. Each story opens
-up one real machine. So far: a bicycle (`#bike`), a wheelbarrow (`#barrow`) and
-scissors (`#scissors`).
+up one real machine. So far: a bicycle (`#bike`), a wheelbarrow (`#barrow`), scissors
+(`#scissors`) and a crane (`#crane`).
 
 Open `index.html` in a browser. There is nothing to install or build. `node --test` checks the texts.
+
+## Publishing
+
+`.github/workflows/pages.yml` runs the tests and puts the site on GitHub Pages after every merge into
+`main`. It needs Settings > Pages > Source set to "GitHub Actions" once.
+
+## Stories
 
 Every story follows the same path: the first push, the helpers inside, the trade-off, friction's cut,
 the notebook. Guessing first, trying it and then finding out why comes from
@@ -18,13 +25,14 @@ German is the first language. English and Nepali are planned.
 - To add a language, copy that file to `lang/en.js` or `lang/ne.js`, translate it, and add its script
   line to `index.html`. The language switch then appears by itself.
 - `node --test` fails if a language misses a line.
-- The fonts already cover Nepali (Devanagari), with extra line height.
+- The fonts in `fonts/` already cover Nepali (Devanagari), with extra line height.
 - An English version of the bicycle story is in the history, in `bike/index.html`.
 
 ## Files
 
 - `js/app.js`: the story engine, the same for every machine and language
-- `js/bike.js`, `js/barrow.js`, `js/scissors.js`: pictures and movement of one machine
+- `js/bike.js`, `js/barrow.js`, `js/scissors.js`, `js/crane.js`: pictures and movement of one machine
+- `js/closeup.js`: tools for the moving close-ups of parts
 - `js/bikeparts.js`: the moving close-ups of the bicycle parts
 - `js/draw.js`: shared drawing parts
 - `js/i18n.js`: language choice and text lookup
