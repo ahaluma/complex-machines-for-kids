@@ -28,6 +28,12 @@ test('every machine has words for all of its parts', () => {
   for (const [id, m] of Object.entries(MACHINES)) {
     const w = LANG.de.machines[id], same = (a, b) => assert.deepEqual([...a].sort(), [...b].sort(), id);
     same(m.helpers.map((h) => h.id), Object.keys(w.helpers.items));
+    // Close-ups: every helper with one has labels, and no label is undefined.
+    for (const h of m.helpers) {
+      const say = w.helpers.items[h.id];
+      if (h.modes) for (const k of ['modes', 'modeSay']) same(h.modes, Object.keys(say[k]));
+      if (m.closeups) for (const mode of h.modes || [null]) for (const q of [0.3, 2, 7]) assert.doesNotMatch(m.closeups[h.id](q, say.parts, mode), /undefined|NaN/, h.id);
+    }
     same([m.first, ...Object.keys(w.push.wrong)], Object.keys(w.push.options));
     same(Object.keys(m.rounds), Object.keys(w.trade.rounds));
     for (const [r, answer] of Object.entries(m.rounds)) assert.ok(w.trade.rounds[r].options[answer], `${id} ${r}`);

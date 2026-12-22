@@ -25,5 +25,6 @@ German is the first language. English and Nepali are planned.
 
 - `js/app.js`: the story engine, the same for every machine and language
 - `js/bike.js`, `js/barrow.js`, `js/scissors.js`: pictures and movement of one machine
+- `js/bikeparts.js`: the moving close-ups of the bicycle parts
 - `js/draw.js`: shared drawing parts
 - `js/i18n.js`: language choice and text lookup

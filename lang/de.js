@@ -8,6 +8,7 @@ LANG.de = {
     lead: 'Große Maschinen sind keine Zauberei. In jeder steckt eine Mannschaft aus einfachen Helfern. Welche Maschine machst du auf?',
     next: 'Weiter', back: 'Zurück', home: 'Alle Maschinen', open: 'Aufmachen', again: 'Noch mal spielen',
     hear: 'Vorlesen', part: 'Teil {n} von {m}', language: 'Sprache', solved: 'Fall gelöst', stepBack: 'Einen Schritt zurück',
+    whole: 'Ganze Maschine', stop: 'Anhalten', turn: 'Drehen',
   },
   machines: {
     bike: {
@@ -27,11 +28,12 @@ LANG.de = {
         title: 'Finde die Helfer',
         ask: 'Tippe am Fahrrad auf ein Fragezeichen. Hinter jedem steckt ein Trick, den du von zu Hause kennst.',
         items: {
-          crank: { name: 'Pedale', kind: 'Rad und Achse', say: 'Einen Türknauf drehst du ganz leicht. Nur den dünnen Stab dahinter zu drehen, wäre richtig schwer. Pedale machen denselben Trick. Deine Füße laufen einen großen Kreis, darum dürfen sie sanft drücken.' },
-          chain: { name: 'Kette und Zahnräder', kind: 'Zahnräder', say: 'Drück deine Fingerknöchel ineinander wie die Zähne von einem Reißverschluss. Bewegst du eine Faust, muss die andere mit. Ein Zahnrad ist ein Kreis aus winzigen Hebeln, die sich an den Händen halten. Mit der Kette klappt das sogar, wenn die Räder weit auseinander sind.' },
-          wheel: { name: 'Räder', kind: 'Rad und Achse', say: 'Schieb ein schweres Buch über den Teppich. Es kratzt und bremst. Leg jetzt runde Stifte darunter und schieb noch mal. Es gleitet! Räder machen aus Kratzen ein Rollen.' },
-          brake: { name: 'Bremsgriff', kind: 'Hebel', say: 'Leg ein Lineal quer über einen Stift und ein Buch auf das kurze Ende. Drück auf das lange Ende. Das Buch geht hoch! Auch der Bremsgriff ist ein Hebel. Deine Finger bewegen sich ein langes Stück, und die Bremse drückt ein kurzes Stück ganz fest zu.' },
-          bolt: { name: 'Schrauben', kind: 'Schraube', say: 'Dreh den Deckel auf ein Marmeladenglas. Ein paar leichte Drehungen, und er sitzt fest. Eine Schraube ist eine Rampe, die sich um einen Stab wickelt. Solche kleinen Schrauben halten das ganze Fahrrad zusammen.' },
+          crank: { name: 'Pedale', kind: 'Rad und Achse', say: 'Einen Türknauf drehst du ganz leicht. Nur den dünnen Stab dahinter zu drehen, wäre richtig schwer. Pedale machen denselben Trick. Deine Füße laufen einen großen Kreis, darum dürfen sie sanft drücken.', parts: { pedal: 'Pedal', crank: 'Kurbel', axle: 'Achse', ring: 'Zahnrad' } },
+          gears: { name: 'Zahnräder', kind: 'Zahnräder', say: 'Drück deine Fingerknöchel ineinander wie die Zähne von einem Reißverschluss. Bewegst du eine Faust, muss die andere mit. Ein Zahnrad ist ein Kreis aus winzigen Hebeln. Schau auf die roten Hebel: Unter derselben Kette dreht sich das große Rad langsam und das kleine schnell.', parts: { chain: 'Kette', big: 'Großes Zahnrad', slow: 'langsam, viel Kraft', small: 'Kleines Zahnrad', fast: 'schnell, wenig Kraft', lever: 'Winziger Hebel' } },
+          chain: { name: 'Kette und Riemen', kind: 'Zieht, was weit weg ist', modes: { chain: 'Kette', belt: 'Riemen' }, modeSay: { chain: 'Haltet zu zweit ein Springseil. Ziehst du an deinem Ende, spürt es das andere Kind sofort, auch wenn es weit weg steht. Die Kette macht das ohne Pause. Jedes Glied greift um einen Zahn, darum rutscht nichts durch.', belt: 'Manche Fahrräder haben statt der Kette einen Riemen. Er ist aus einem Stück, biegsam und leise, und er braucht kein Öl. Innen hat er kleine Zähne, die in die Lücken vom Zahnrad greifen. Ziehen kann er genauso wie die Kette.' }, parts: { chain: 'Kette', belt: 'Riemen', link: 'Kettenglied', cog: 'Riemenzahn', front: 'Vorne, bei den Pedalen', back: 'Am Hinterrad' } },
+          wheel: { name: 'Räder', kind: 'Rad und Achse', say: 'Schieb ein schweres Buch über den Teppich. Es kratzt und bremst. Leg jetzt runde Stifte darunter und schieb noch mal. Es gleitet! Räder machen aus Kratzen ein Rollen.', parts: { tyre: 'Reifen', rim: 'Felge', spoke: 'Speiche', axle: 'Achse' } },
+          brake: { name: 'Bremsgriff', kind: 'Hebel', say: 'Leg ein Lineal quer über einen Stift und ein Buch auf das kurze Ende. Drück auf das lange Ende. Das Buch geht hoch! Auch der Bremsgriff ist ein Hebel. Deine Finger bewegen sich ein langes Stück, und die Bremse drückt ein kurzes Stück ganz fest zu.', parts: { handle: 'Bremsgriff', pivot: 'Drehpunkt', cable: 'Bremszug', pad: 'Bremsklotz' } },
+          bolt: { name: 'Schrauben', kind: 'Schraube', say: 'Dreh den Deckel auf ein Marmeladenglas. Ein paar leichte Drehungen, und er sitzt fest. Eine Schraube ist eine Rampe, die sich um einen Stab wickelt. Solche kleinen Schrauben halten das ganze Fahrrad zusammen.', parts: { head: 'Kopf', thread: 'Gewinde', ramp: 'Eine Rampe,', stick: 'um einen Stab gewickelt' } },
         },
         done: 'Das ist die ganze Mannschaft! Die Helfer geben deine Kraft weiter und verändern sie. Dazutun können sie nichts.',
       },

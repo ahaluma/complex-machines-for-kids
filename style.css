@@ -16,6 +16,9 @@ button[aria-pressed='true'] { background: var(--soft) }
 .row { display: flex; flex-wrap: wrap; gap: 10px }
 text { font: 800 13px var(--body); fill: #1b2140 }
 .spot { cursor: pointer }
+.tag { font-size: 14px; fill: #fff; paint-order: stroke; stroke: #17306b; stroke-width: 4px; stroke-linejoin: round }
+.tag.soft { font-size: 13px; font-weight: 500 }
+.zoom #scene { cursor: grab; touch-action: pan-y }
 
 .shelf main, .story #shelf { display: none }
 #shelf { min-height: 100%; background: #8fd3f4; color: #1b2140; padding: clamp(28px, 6vw, 64px) max(5vw, 16px) }
