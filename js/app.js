@@ -28,7 +28,24 @@
   function visit(k) { seen = [...seen.filter((x) => x !== k), k]; save('seen', seen); }
 
   const M = () => MACHINES[S.m], m = (path) => t(`machines.${S.m}.${path}`);
-  const btn = (act, label, extra = '') => `<button id="${act}" data-a="${act}" ${extra}>${label}</button>`;
+  /** The picture that goes with a button. Answers get a circle to tick: a picture there could give the answer away. */
+  function sign(act) {
+    const [k, v] = act.split('-'), place = (x) => icon(x.split('/')[0]);
+    const helper = (m, id) => picture(MACHINES[m].helpers.find((h) => h.id === id).pic);
+    const ways = {
+      home: 'house', trace: 'search', ride: 'play', round: 'next', rub: 'lab', try: 'lab', sunny: 'sun', roll: 'tried',
+      still: (S || L)?.still ? 'turn' : 'pause', kin: S && kin(S.m), return: S?.to, lang: null,
+    };
+    if (k === 'help' || (k === 'basis' && v)) return helper(S.m, v);
+    if (k === 'source') return v === 'all' ? icon('power') : helper('power', v);
+    if (k === 'basis') return place(RECALL[S.m].from);
+    if (['also', 'push', 'walk', 'lab'].includes(k)) return place(v);
+    if (k in ways) return ways[k] ? icon(ways[k]) : '';
+    return icon(k in ICONS ? k : 'pick');
+  }
+  /** What stands on a button: picture and word. An arrow that leads on stands behind the word. */
+  const face = (act, label) => (/^(next|round)$/.test(act) ? `<span>${label}</span>${sign(act)}` : `${sign(act)}<span>${label}</span>`);
+  const btn = (act, label, extra = '') => `<button id="${act}" data-a="${act}" ${extra}>${face(act, label)}</button>`;
   const say = (text) => (text ? `<p class="say">${text}</p>` : '');
   const row = (...b) => `<div class="row">${b.join('')}</div>`;
 
@@ -151,9 +168,8 @@
     if (S.step === 5 && M().clues && S.clues.length < 3) return { say: t('ui.todo.clues', left(Object.keys(M().clues), S.clues)), at: '#panel .book button' };
     return null;
   }
-  const HOUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500L12 4l9 7.500M6 10v10h12V10M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg>'.replaceAll('.500', '.5');
   /** The way out, the same on every page: to the start page and one step back */
-  const exits = () => `<button id="start" data-a="home" aria-label="${t('ui.start')}">${HOUSE}</button>${btn('prev', t('ui.back'))}`;
+  const exits = () => `<button id="start" data-a="home">${face('home', t('ui.start'))}</button>${btn('prev', t('ui.back'))}`;
   function storyNav() {
     const left = todo(), n = S.step;
     return `<nav><span class="dots" role="img" aria-label="${t('ui.part', { n: n + 1, m: PAGES.length })}">${PAGES.map((_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>${left ? `<p id="todo">${left.say}</p>` : n && n < 5 ? `<p id="todo" class="done">${t('ui.todo.done')}</p>` : ''}<div>${exits()}${n < 5 ? btn('next', n ? t('ui.next') : t('ui.open'), `class="go" ${left ? 'aria-disabled="true" aria-describedby="todo"' : ''}`) : ''}</div></nav>`;
@@ -176,7 +192,7 @@
   function labPage() {
     const w = t('lab'), e = LAB[L.id], item = w.items[L.id], g = e.gain(L.set), unit = e.unit || 24, load = e.weight?.(L.set) || 1, far = e.way?.(L.set) || g, time = e.time?.(L.set), you = item.you || w.you, q = L.ask;
     const bar = (who, v, k) => `<span>${who}</span><i class="${k}" style="width:${Math.min(100, unit * v).toFixed(1)}%"></i>`;
-    const where = (p) => { const [id, ...set] = p.split('/'); return `<button data-a="lab-${p}">${w.items[id].name}</button>`; };
+    const where = (p) => { const [id, ...set] = p.split('/'); return `<button data-a="lab-${p}">${face(`lab-${p}`, w.items[id].name)}</button>`; };
     return `<h1>${item.name}</h1><p>${item.what}</p>
       ${Object.entries(e.set).map(([c, all]) => `<div class="set" role="group" aria-label="${item.set[c].name}"><b>${item.set[c].name}</b>${row(...all.map((o) => btn(`set-${c}-${o}`, item.set[c][o], `aria-pressed="${L.set[c] === o}"`)))}</div>`).join('')}
       <ul class="effects">${e.effects(L.set, g).map((k) => `<li class="${k}">${w.effects[k]}</li>`).join('')}</ul>
@@ -190,7 +206,7 @@
   // A short outlook below the machines, not stories of their own
   const extras = () => Object.entries(EXTRAS).map(([x, pics]) => {
     const w = t(`extras.${x}`);
-    return `<section class="extras" id="extras-${x}"><h2>${w.title}</h2><p>${w.lead}</p><ol>${Object.entries(pics).map(([k, pic]) => `<li><svg viewBox="0 0 120 80" aria-hidden="true">${pic}</svg><h3>${w.items[k].name}</h3><p>${w.items[k].say}</p></li>`).join('')}</ol>${w.rule ? `<p><strong>${w.rule}</strong></p>` : ''}<p>${w.home}</p>${w.link ? `<button data-a="open-power">${w.link}</button>` : ''}</section>`;
+    return `<section class="extras" id="extras-${x}"><h2>${w.title}</h2><p>${w.lead}</p><ol>${Object.entries(pics).map(([k, pic]) => `<li><svg viewBox="0 0 120 80" aria-hidden="true">${pic}</svg><h3>${w.items[k].name}</h3><p>${w.items[k].say}</p></li>`).join('')}</ol>${w.rule ? `<p><strong>${w.rule}</strong></p>` : ''}<p>${w.home}</p>${w.link ? `<button data-a="open-power">${face('push-power', w.link)}</button>` : ''}</section>`;
   }).join('');
 
   // Two pages without a stage: a letter to parents, and cards with experiments to print
@@ -216,7 +232,7 @@
     return `<header><div><h1>${w.title}</h1><p>${w.lead}</p></div>${exits()}</header>
       <div class="sea"><div class="land" style="--w:${A.w};--h:${A.h};--r:${A.r}"><svg viewBox="0 0 ${A.w} ${A.h}" aria-hidden="true">${MAP.ground(A)}${MAP.shortcuts(A, P.at, links)}</svg>${Object.entries(A.names).map(([k, [x, y]]) => `<strong style="--x:${x};--y:${y}">${w.lands[k]}</strong>`).join('')}${MAP.road.map(place).join('')}</div></div>
       <ul class="legend">${Object.entries(MAP.legend).map(([k, pic]) => `<li><svg viewBox="0 0 34 34" aria-hidden="true">${pic}</svg>${w.legend[k]}</li>`).join('')}</ul>
-      <div class="ticket" aria-live="polite"><div><h2>${w.places[P.at]}</h2><button id="open-${P.at}" data-a="open-${P.at}" class="go">${t('ui.open')}</button></div><p>${say}</p>${links.length ? row(...links.map((k) => btn(`walk-${k}`, w.places[k]))) : ''}</div>`;
+      <div class="ticket" aria-live="polite"><div><h2>${w.places[P.at]}</h2><button id="open-${P.at}" data-a="open-${P.at}" class="go">${face('open', t('ui.open'))}</button></div><p>${say}</p>${links.length ? row(...links.map((k) => btn(`walk-${k}`, w.places[k]))) : ''}</div>`;
   }
   /** Brings a place into view, above the ticket at the bottom of a phone */
   const look = (k, how) => document.getElementById(`place-${k}`).scrollIntoView({ block: 'center', behavior: how && !calm ? 'smooth' : 'instant' });
@@ -226,10 +242,10 @@
     document.body.className = Q ? `sheet ${Q}` : P ? 'atlas' : S || L ? `story${closeup() ? ' zoom' : ''}` : 'shelf';
     $('#atlas').innerHTML = P ? mapPage() : '';
     $('#sheet').innerHTML = Q ? `${sheet[Q](t(Q))}` : '';
-    $('#shelf').innerHTML = S || L || P || Q ? '' : `<header><h1>${t('ui.title')}</h1><p>${t('ui.lead')}</p>${languages()}</header><button id="map" class="lab sea" data-a="map"><svg viewBox="0 30 880 740" aria-hidden="true">${MAP.small(MAP.road.filter(been))}</svg><span><b>${t('map.title')}</b>${t('map.card')}<em>${t('map.enter')}</em></span></button><button id="open-lab" class="lab" data-a="open-lab"><svg viewBox="0 -14 400 252" aria-hidden="true">${LAB.gears.draw(1.2, { mine: '', other: '' }, LAB.settings('gears'))}</svg><span><b>${t('lab.title')}</b>${t('lab.lead')}<em>${t('lab.enter')}</em></span></button><ul>${order().map((k) => {
+    $('#shelf').innerHTML = S || L || P || Q ? '' : `<header><h1>${t('ui.title')}</h1><p>${t('ui.lead')}</p>${languages()}</header><button id="map" class="lab sea" data-a="map"><svg viewBox="0 30 880 740" aria-hidden="true">${MAP.small(MAP.road.filter(been))}</svg><span><b>${t('map.title')}</b>${t('map.card')}<em>${face('map', t('map.enter'))}</em></span></button><button id="open-lab" class="lab" data-a="open-lab"><svg viewBox="0 -14 400 252" aria-hidden="true">${LAB.gears.draw(1.2, { mine: '', other: '' }, LAB.settings('gears'))}</svg><span><b>${t('lab.title')}</b>${t('lab.lead')}<em>${face('lab-lab', t('lab.enter'))}</em></span></button><ul>${order().map((k) => {
       const s = fresh(k);
       return `<li><button id="open-${k}" data-a="open-${k}"><svg viewBox="0 -14 400 252" aria-hidden="true">${MACHINES[k].draw(s, MACHINES[k].pose(s), '')}</svg><span><b>${t(`machines.${k}.name`)}</b>${unfinished(paused[k]) ? `<small class="on">${t('ui.paused')}</small>` : solved.includes(k) ? `<small>${t('ui.solved')}</small>` : ''}</span></button></li>`;
-    }).join('')}</ul>${extras()}<footer><button id="cards" data-a="cards"><b>${t('cards.title')}</b>${t('cards.card')}</button><button id="parents" data-a="parents"><b>${t('parents.title')}</b>${t('parents.card')}</button></footer>`;
+    }).join('')}</ul>${extras()}<footer><button id="cards" data-a="cards"><b>${face('cards', t('cards.title'))}</b>${t('cards.card')}</button><button id="parents" data-a="parents"><b>${face('parents', t('parents.title'))}</b>${t('parents.card')}</button></footer>`;
     if (S) {
       $('#scene').setAttribute('aria-label', m('scene'));
       $('#panel').innerHTML = `${page()}${'speechSynthesis' in self ? btn('hear', t('ui.hear')) : ''}${storyNav()}`;

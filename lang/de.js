@@ -14,7 +14,7 @@ LANG.de = {
     uses: 'Dieser Schubs steckt auch in:',
     curious: 'Für Neugierige',
     first: 'Schau zuerst dort vorbei', recall: 'Weißt du noch?', goTo: 'Hier entlang: {name}', goOn: 'Weiter mit: {name}',
-    start: 'Startseite', paused: 'Angefangen',
+    start: 'Start', paused: 'Angefangen',
     // Next to the locked "next" button: what the child still has to do
     todo: {
       watch: 'Schau zu, was passiert!', answer: 'Tippe auf deine Antwort.', trace: 'Tippe auf „{go}“, bis du ganz am Anfang bist.',
