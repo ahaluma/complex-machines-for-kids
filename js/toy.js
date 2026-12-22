@@ -15,11 +15,14 @@
   function wheel(x, a) {
     return `<circle cx="${x}" r="15" fill="${INK}"/><circle cx="${x}" r="9" fill="#ffc83a"/><path d="M${pt(at(x, 0, 8, a))}L${pt(at(x, 0, -8, a))}M${pt(at(x, 0, 8, a + TAU / 4))}L${pt(at(x, 0, -8, a + TAU / 4))}" stroke="${INK}" stroke-width="2.5"/><circle cx="${x}" r="3" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`;
   }
+  /** The car. With V.electric it has a battery, a motor and a switch instead of the key and the spring. */
   function car(V) {
     const k = Math.cos(V.key), h = 17 * Math.abs(k) + 2.5;
-    return `<path d="M-46 -22h24" stroke="${INK}" stroke-width="7"/><path d="M-46 -22h24" stroke="#d7deec" stroke-width="3.5"/><ellipse cx="-49" cy="${-22 - h * 0.55}" rx="5" ry="${h * 0.55}" fill="#ffc83a" stroke="${INK}" stroke-width="2.5"/><ellipse cx="-49" cy="${-22 + h * 0.55}" rx="5" ry="${h * 0.55}" fill="#e0a51c" stroke="${INK}" stroke-width="2.5"/>
-    <path d="M-24 -4V-30q0-6 7-7l12-1q8-22 26-22h16q16 0 24 21l24 4q9 2 9 11v18z" fill="#ff5a36" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M42 -54h-3v16h29q-6-16-20-16z" fill="#cdeaf7" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M84 -28h9v7h-9z" fill="#ffe89a" stroke="${INK}" stroke-width="2"/><path d="M-22 -9H92" stroke="#c33a1b" stroke-width="3"/>
-    <circle cx="16" cy="-31" r="19" fill="#17306b" stroke="${INK}" stroke-width="3"/><path d="${spiral(16, -31, 3, 15.5, V.wind, 3 + 2 * V.wind, 0.5)}" fill="none" stroke="#ffc83a" stroke-width="2.2"/><circle cx="16" cy="-31" r="3" fill="#fff"/>
+    const key = `<path d="M-46 -22h24" stroke="${INK}" stroke-width="7"/><path d="M-46 -22h24" stroke="#d7deec" stroke-width="3.5"/><ellipse cx="-49" cy="${-22 - h * 0.55}" rx="5" ry="${h * 0.55}" fill="#ffc83a" stroke="${INK}" stroke-width="2.5"/><ellipse cx="-49" cy="${-22 + h * 0.55}" rx="5" ry="${h * 0.55}" fill="#e0a51c" stroke="${INK}" stroke-width="2.5"/>`;
+    const spring = `<circle cx="16" cy="-31" r="19" fill="#17306b" stroke="${INK}" stroke-width="3"/><path d="${spiral(16, -31, 3, 15.5, V.wind, 3 + 2 * V.wind, 0.5)}" fill="none" stroke="#ffc83a" stroke-width="2.2"/><circle cx="16" cy="-31" r="3" fill="#fff"/>`;
+    const electric = () => `<path d="M10 -58v-7h20v7z" fill="#17306b" stroke="${INK}" stroke-width="2.5"/><circle cx="${V.on ? 25 : 15}" cy="-65" r="4.5" fill="${V.on ? '#12a564' : '#8a93ad'}" stroke="${INK}" stroke-width="2"/><path d="M8 -31H-10V-20" fill="none" stroke="${INK}" stroke-width="5"/><path d="M8 -31H-10V-20" fill="none" stroke="#ffe89a" stroke-width="2.5"/><rect x="6" y="-42" width="32" height="21" rx="3" fill="#17306b" stroke="${INK}" stroke-width="2.5"/><path d="M38 -36h4v9h-4z" fill="#d7deec" stroke="${INK}" stroke-width="2"/><rect x="9" y="-39" width="${26 * V.charge}" height="15" fill="#7fe0b0"/><circle cx="-10" cy="-21" r="9" fill="#2456b8" stroke="${INK}" stroke-width="2.5"/><path d="M${pt(at(-10, -21, 6, V.wa * 3))}L${pt(at(-10, -21, -6, V.wa * 3))}" stroke="#ffc83a" stroke-width="3"/>`;
+    return `${V.electric ? '' : key}<path d="M-24 -4V-30q0-6 7-7l12-1q8-22 26-22h16q16 0 24 21l24 4q9 2 9 11v18z" fill="#ff5a36" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M42 -54h-3v16h29q-6-16-20-16z" fill="#cdeaf7" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M84 -28h9v7h-9z" fill="#ffe89a" stroke="${INK}" stroke-width="2"/><path d="M-22 -9H92" stroke="#c33a1b" stroke-width="3"/>
+    ${V.electric ? electric() : spring}
     ${wheel(0, V.wa)}${wheel(66, V.wa)}`;
   }
   const cat = (awake) => `<g transform="translate(${CAT + 32} 205)" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"><path d="M28 -6q22 4 18-16" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M28 -6q22 4 18-16" fill="none" stroke="#8a93ad" stroke-width="5.5" stroke-linecap="round"/><path d="M-26 0q-4-30 28-30t30 30z" fill="#8a93ad"/><g transform="translate(-16 ${awake ? -32 : -14})"><path d="M-13 -6l-1-14 9 6h8l9-6-1 14z" fill="#8a93ad"/><circle r="13" fill="#8a93ad"/>${awake ? `<circle cx="-5" cy="-2" r="3.5" fill="#fff"/><circle cx="5" cy="-2" r="3.5" fill="#fff"/><circle cx="-5.5" cy="-2" r="1" fill="${INK}"/><circle cx="4.5" cy="-2" r="1" fill="${INK}"/><circle cx="0" cy="6" r="2.5" fill="${INK}"/>` : `<path d="M-8 -1q3 3 6 0M3 -1q3 3 6 0M-2 5h4" fill="none" stroke-width="2" stroke-linecap="round"/>`}</g>${awake ? '' : `<path d="M-6 -44h9l-9 10h9M10 -62h12l-12 13h12" fill="none" stroke-width="2.5"/>`}</g>`;
@@ -52,6 +55,7 @@
   };
 
   MACHINES.toy = {
+    shared: { car, spiral, room: { START, NOSE, S0, WAY, CAT, FAR } },
     closeups,
     helpers: [{ id: 'key', at: [-49, -22], pic: PIC.knob }, { id: 'spring', at: [16, -31], pic: PIC.band }, { id: 'gears', at: [0, 0], pic: PIC.gears }],
     first: 'finger',

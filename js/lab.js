@@ -148,6 +148,7 @@ const LAB = {};
     'bike/crank': 'axle', 'bike/gears': 'gears', 'bike/chain': 'gears', 'bike/brake': 'lever', 'bike/bolt': 'screw',
     'barrow/lever': 'lever', 'barrow/ramp': 'ramp', 'barrow/bolt': 'screw', 'scissors/lever': 'lever', 'scissors/wedge': 'wedge', 'scissors/bolt': 'screw',
     'crane/pulley': 'pulley', 'crane/drum': 'axle', 'crane/gears': 'gears', 'crane/balance': 'lever', 'toy/key': 'axle', 'toy/gears': 'gears/big/small/teeth',
+    'ecar/gears': 'gears/small/big/teeth', 'ebike/crank': 'axle',
   };
   LAB.ids = Object.keys(LAB).filter((k) => LAB[k].draw);
   /** Settings from an address such as lever/near. Anything missing takes its first or start value. */
