@@ -52,9 +52,18 @@ to decode. "Kraft" is how hard something pushes or pulls, "Schubs" is what someb
 
 `#lab` lets children change one simple machine at a time and see when a push gets stronger, weaker,
 redirected or shared. Parts of the machines link to their experiment (`LAB.PARTS` in `js/lab.js`).
-The questions about the push stand only on the first page of the lab. Every page lets the child change one thing only. A drawing with more
-settings becomes several pages (`page()` and `LAB.SERIES`). Newer experiments join several parts: a row of gears, open and crossed belts, a motor with wheels and
-ropes, sharing a push, a crank, and friction on different floors (`#lab/friction`), which every story links to. Addresses can hold a setting: `#lab/gears/small`.
+
+`#lab` is a hall with one tile for each station (`LAB.STATIONS`: lever, wheel, gears, belts and so on). A
+station has experiments first and then tasks:
+
+- **Experiments** let the child swap exactly one part. The page says what changes, whether that takes more
+  or less force, and gives an example from everyday life (`daily`). Where a drawing has more settings, `page()`
+  makes several pages of it.
+- **Tasks** (`LAB.TASKS`) have a goal and two or three parts to choose from. Only one does the job, and the
+  picture shows what goes wrong with the others. There are no points. Finished tasks are kept in the browser.
+  Many ideas come from think-lab, without its numbers.
+
+Addresses can hold a setting: `#lab/gears/small`. Every story links to `#lab/friction`.
 
 ### What builds on what
 
