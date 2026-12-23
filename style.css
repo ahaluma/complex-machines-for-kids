@@ -157,6 +157,7 @@ main { min-height: 100%; display: grid; grid-template-rows: auto 1fr }
 #panel { padding: 18px max(5vw, 16px) 0; width: 100%; max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px }
 .say { background: var(--soft); border-radius: 14px; padding: 12px 16px }
 .recall { border: 2.5px dashed var(--ink); border-radius: 14px; padding: 12px 16px; display: grid; gap: 10px }
+#think { scroll-margin: 20px 0 110px }
 .recall h2, .recall p { margin: 0 }
 .card { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 14px; align-items: center }
 .card > div { min-width: 0; hyphens: auto; overflow-wrap: anywhere }

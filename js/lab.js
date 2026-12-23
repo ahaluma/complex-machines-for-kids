@@ -388,8 +388,8 @@ const LAB = {};
   };
 
   // ------------------------------------------------------------------------------------------ tasks
-  // A task has a few parts to choose from. right is the one that does it. draw(q, w, o) shows what
-  // happens with part o, from q = 0 on; without o it shows where a part is missing (at).
+  // A task has a few parts to choose from. ends says how it ends with each of them: only one 'works'.
+  // Before it runs, the child is asked what will happen (LAB.ENDS). draw(q, w, o) shows it with part o, from q = 0 on; without o it shows where a part is missing (at).
   const run = (q, time = 2) => Math.max(0, Math.min(1, q / time));
   /** Too heavy: everything trembles for a while, but nothing moves */
   const shake = (q) => (q > 0 && q < 2.5 ? (Math.sin(q * 45) + 1) / 2 : 0);
@@ -414,17 +414,22 @@ const LAB = {};
   };
 
   const DRY = { short: 20, middle: 50, long: 88 }, BOARD = { short: 46, middle: 150 }, SLAB = { short: 38, middle: 95, long: 160 };
+  /** A stone on the rope of a drum at (292, 104) that has turned this far */
+  const winch = (turn) => `<circle cx="292" cy="104" r="16" fill="#d99a5b" stroke="${INK}" stroke-width="3"/>${hub(292, 104, 6)}${rope(`M276 104V${173 - 14 * turn}`)}${rock(276, 203 - 14 * turn)}`;
+  const bricks = (d) => `<path d="${d}" fill="#b06a4a" stroke="${INK}" stroke-width="3"/>`;
+  /** All ways a task can end, in the order in which the question names them */
+  LAB.ENDS = ['works', 'heavy', 'low', 'near', 'over', 'wall', 'rope', 'unfit', 'slow', 'wrong', 'apart'];
   LAB.TASKS = {
     net: {
-      options: ['near', 'middle', 'far'], right: 'near',
+      ends: { near: 'works', middle: 'heavy', far: 'heavy' },
       draw: (q, w, o) => plank(q, o, ['middle', 'far'], 1.4, `<path d="M20 203H112M24 196H108M32 190v15M46 190v15M60 190v15M74 190v15M88 190v15M102 190v15" stroke="#7fe0b0" stroke-width="2.5"/>`, `${label(w.net, 60, 232, 40, 202)}`),
     },
     chest: {
-      options: ['near', 'middle', 'far'], right: 'middle',
+      ends: { near: 'low', middle: 'works', far: 'heavy' },
       draw: (q, w, o) => plank(q, o, ['far'], 1.1, '', goal(16, 150, 143, w.goal, 78, 92)),
     },
     well: {
-      options: ['short', 'middle', 'long'], right: 'middle',
+      ends: { short: 'heavy', middle: 'works', long: 'wall' },
       draw(q, w, o) {
         const C = [180, 62], r = DRY[o] || 0, turn = !o ? 0 : o === 'short' ? 0.05 * shake(q) : o === 'middle' ? 4.9 * run(q, 2.6) : 3.42 * run(q, 1.8), a = 2.05 + turn, up = 12 * turn, foot = 203 - up, H = at(...C, r, a);
         return stage(`${FLOOR}<path d="M246 -900H1300V205H246z" fill="#b06a4a" stroke="${INK}" stroke-width="3"/><path d="M246 20H400M246 66H400M246 112H400M246 158H400M300 20v46M340 66v46M290 112v46M350 158v46" stroke="${INK}" stroke-width="2" opacity=".5"/>${beam('M128 200V48', 7)}${beam('M232 200V48', 7)}
@@ -433,16 +438,16 @@ const LAB = {};
       },
     },
     lift: {
-      options: ['one', 'two', 'four'], right: 'two',
+      ends: { one: 'heavy', two: 'works', four: 'rope' },
       draw(q, w, o) {
         const p = !o ? 0 : o === 'one' ? 0.02 * shake(q) : run(q, 2.4);
         return swapped(sack, () => LAB.pulley.draw(back(p), { carry: '', ...w }, { ropes: o || 'one' })) + goal(14, 96, 153, w.goal, 52) + (o ? (o === 'four' && p === 1 ? cross(250, 196) : '') : hole(178, 88, 34));
       },
     },
     barrel: {
-      options: ['short', 'middle', 'long'], right: 'middle',
+      ends: { short: 'heavy', middle: 'works', long: 'unfit' },
       draw(q, w, o) {
-        const top = 135, b = BOARD[o], ok = o === 'middle', rocks = `<path d="M-900 205V60L-40 70L30 92L84 100L102 205z" fill="#8a93ad" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
+        const top = 135, b = BOARD[o], ok = o === 'middle', lever = o === 'lever', rocks = !w.rock ? '' : `<path d="M-900 205V60L-40 70L30 92L84 100L102 205z" fill="#8a93ad" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
         const quay = `<path d="M300 ${top}H1300V205H300z" fill="#d99a5b" stroke="${INK}" stroke-width="3"/><path d="M300 152H400M300 170H400M300 188H400" stroke="${INK}" stroke-width="1.8"/><path d="M352 ${top}V60H1300V${top}z" fill="#ff9a7d" stroke="${INK}" stroke-width="3"/>`;
         let board = '', B = [146, 189], a = 0;
         if (b) {
@@ -450,12 +455,17 @@ const LAB = {};
           board = beam(`M${x0} 203L302 ${top}`, 7);
           B = ok && p > 0.86 ? [0, 1].map((i) => { const s = [x0 + b * 0.96 + 20 * n[0], 205 - 70 * 0.96 + 20 * n[1]][i]; return s + (end[i] - s) * ((p - 0.86) / 0.14); }) : [x0 + b * (way / 0.86) * 0.96 + 20 * n[0], 205 - 70 * (way / 0.86) * 0.96 + 20 * n[1]];
           a = p * 9;
+        } else if (lever) {
+          // The barrel lies on the short end of a lever, the hand presses on the long one
+          const p = run(q), h = 18, a0 = Math.asin(h / 72), t = a0 - (a0 + Math.asin(h / 92)) * p, L = at(200, 187, -92, t), R = at(200, 187, 72, t);
+          B = [R[0], R[1] - 22]; a = 0.2 * p;
+          board = `<path d="M200 189l11 16h-22z" fill="url(#red)" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>${beam(`M${pt(at(200, 187, -106, t))}L${pt(at(200, 187, 88, t))}`, 7)}${fist(L[0], L[1] - 6)}${push(L[0] - 28, L[1] - 58, DOWN, 1, YOU)}`;
         } else if (o) board = beam(`M72 96L330 ${top - 3}`, 7);
-        return stage(`${FLOOR}${quay}${rocks}${board}${barrel(...B, a)}${o === 'long' ? cross(84, 82) : b ? push(B[0] - 58, B[1] - 6, ok ? -0.35 : -0.6, 0.9, YOU) : hole(222, 130)}${label(w.rock, 48, 232, 50, 180)}<text class="tag" x="350" y="232" text-anchor="middle">${w.quay}</text>`);
+        return stage(`${FLOOR}${quay}${rocks}${board}${barrel(...B, a)}${o === 'long' ? cross(84, 82) : lever ? '' : b ? push(B[0] - 58, B[1] - 6, ok ? -0.35 : -0.6, 0.9, YOU) : hole(222, 130)}${label(w.rock, 48, 232, 50, 180)}<text class="tag" x="350" y="232" text-anchor="middle">${w.quay}</text>`);
       },
     },
     slab: {
-      options: ['short', 'middle', 'long'], right: 'middle',
+      ends: { short: 'heavy', middle: 'works', long: 'wall' },
       draw(q, w, o) {
         const L = SLAB[o] || 95, H = 40, T = !o ? 190 : o === 'short' ? 191 + shake(q) : 190 + 96 * run(q, 2.2), up = Math.max(0, Math.min(H, ((T - 190) / L) * H)), t = Math.asin(up / 100);
         return stage(`${FLOOR}<path d="M292 -900H1300V205H292z" fill="#b06a4a" stroke="${INK}" stroke-width="3"/><path d="M292 40H400M292 86H400M292 132H400M292 178H400M340 40v46M320 86v46M350 132v46" stroke="${INK}" stroke-width="2" opacity=".5"/>${o ? `<path d="M${T} 204H${T - L}V${204 - H}z" fill="url(#red)" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` : ''}<g transform="rotate(${deg(t)} 290 204)"><path d="M190 204V164q0-6 6-6h88q6 0 6 6v40z" fill="#8a93ad" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M202 168h30" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/></g>
@@ -463,15 +473,15 @@ const LAB = {};
       },
     },
     jack: {
-      options: ['fine', 'middle', 'coarse'], right: 'fine',
+      ends: { fine: 'works', middle: 'heavy', coarse: 'heavy' },
       draw: (q, w, o) => LAB.screw.draw(back(!o ? 0 : o === 'fine' ? run(q, 3) : 0.008 * shake(q)), w, { thread: o || 'fine' }) + (o ? '' : hole(200, 154, 30)),
     },
     flour: {
-      options: ['small', 'middle', 'big'], right: 'small',
+      ends: { small: 'works', middle: 'heavy', big: 'heavy' },
       draw: (q, w, o) => swapped(sack, () => LAB.gears.draw(back(!o ? 0 : o === 'small' ? run(q, 3) : 0.004 * shake(q)), { mine: '', other: '' }, { mine: o || 'middle', other: 'middle', link: 'chain' })) + (o ? '' : hole(88, 72, 44)),
     },
     rescue: {
-      options: ['small', 'middle', 'big'], right: 'big',
+      ends: { small: 'slow', middle: 'slow', big: 'works' },
       // The hand always turns equally fast: the smaller its gear, the longer it takes
       draw(q, w, o) {
         const t = run(q, 1.8), way = { small: 4.8, middle: 3, big: 2 }[o];
@@ -479,7 +489,7 @@ const LAB = {};
       },
     },
     hoist: {
-      options: ['bigopen', 'smallopen', 'bigcross'], right: 'bigopen',
+      ends: { bigopen: 'works', smallopen: 'heavy', bigcross: 'wrong' },
       draw(q, w, o) {
         const [other, wheel] = [o === 'smallopen' ? 'small' : 'big', { bigopen: 'open', smallopen: 'open', bigcross: 'crossed' }[o]], turn = o === 'smallopen' ? 0.01 * shake(q) : o ? run(q, 2.6) * 3.6 : 0, down = o === 'bigcross', up = down ? 0 : 14 * turn * (DISC.middle / DISC.big), slack = down ? 14 * turn * 0.65 : 0, x = 276, foot = 203 - up;
         const pull = `<circle cx="292" cy="104" r="16" fill="#d99a5b" stroke="${INK}" stroke-width="3"/>${hub(292, 104, 6)}${rope(slack > 2 ? `M${x} 104V140q${-slack} 14 0 ${foot - 172}` : `M${x} 104V${foot - 30}`)}${rock(x, foot)}`;
@@ -487,24 +497,70 @@ const LAB = {};
       },
     },
     post: {
-      options: ['none', 'one', 'two'], right: 'none',
+      ends: { none: 'works', one: 'slow', two: 'slow' },
       draw(q, w, o) {
         const t = run(q, 0.95);
         return swapped(basket, () => LAB.works.draw(0.95 * t, { ...w, time: '' }, { pairs: o || 'none', ropes: 'one', load: 'light', bare: true })) + goal(216, 300, 156, '') + timer(356, 50, t, w.time) + (o ? '' : hole(180, 118, 28));
       },
     },
     bell: {
-      options: ['short', 'middle', 'long'], right: 'long',
+      ends: { short: 'near', middle: 'near', long: 'works' },
       draw(q, w, o) {
-        const r = PIN[o || 'short'], reachTo = Math.cos(q * 1.6) * r;
-        return LAB.crank.draw(o ? q : 2, { ...w, path: '', slider: '' }, { pin: o || 'short' }) + bell(336, 82, o === 'long' && reachTo > 36, 1.25) + (o ? '' : hole(104, 100, 34));
+        const r = PIN[o || 'short'], reachTo = Math.cos((q + 2) * 1.6) * r;
+        return LAB.crank.draw(q + 2, { ...w, path: '', slider: '' }, { pin: o || 'short' }) + bell(336, 82, o === 'long' && reachTo > 36, 1.25) + (o ? '' : hole(104, 100, 34));
       },
     },
     parcel: {
-      options: ['carpet', 'wood', 'tile'], right: 'wood',
+      ends: { carpet: 'near', wood: 'works', tile: 'over' },
       draw(q, w, o) {
         const end = 0.55 + 2.6 * (SLIDE.cloth[o] || 0);
         return LAB.friction.draw(o ? Math.max(0, Math.min(q, end + 0.2)) : 0, { push: w.push, warm: '' }, { floor: o || 'wood', under: 'cloth' }) + `<path d="M160 180H226" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M160 180H226" stroke="#7fe0b0" stroke-width="6" stroke-linecap="round"/><path d="M226 178V96" stroke="${INK}" stroke-width="4"/><path d="M226 96h34l-8 11 8 11h-34z" fill="#7fe0b0" stroke="${INK}" stroke-width="2.5"/>` + (o ? '' : `<rect x="-20" y="188" width="440" height="60" fill="#17306b"/>${hole(200, 214, 24)}`);
+      },
+    },
+    // Which machine helps? Two machines to choose from.
+    top: {
+      ends: { lever: 'low', ramp: 'works' },
+      draw: (q, w, o) => LAB.TASKS.barrel.draw(q, w, o === 'ramp' ? 'middle' : o),
+    },
+    shed: {
+      ends: { crank: 'wall', pulley: 'works' },
+      draw(q, w, o) {
+        const walls = bricks('M-900 -900H98V205H-900z') + bricks('M292 -900H1300V205H292z') + `<path d="M0 46H98M0 98H98M0 150H98M50 -6v52M30 46v52M60 98v52M36 150v54M292 46H400M292 98H400M292 150H400M340 -6v52M360 46v52M330 98v52M356 150v54" stroke="${INK}" stroke-width="2" opacity=".5"/>`;
+        if (!o) return stage(`${FLOOR}${walls}${sack(195, 203)}${hole(195, 76, 40)}${label(w.wall, 344, 232, 330, 190)}`);
+        if (o === 'pulley') return swapped(sack, () => LAB.pulley.draw(back(run(q, 2.4)), { carry: '', wheel: '' }, { ropes: 'two' })) + walls + label(w.wall, 344, 232, 330, 190);
+        const C = [195, 60], turn = 0.86 * run(q, 1.6), H = at(...C, 108, 1.75 + turn), foot = 203 - 12 * turn;
+        return stage(`${FLOOR}${walls}${beam('M195 -40V60', 5, '#d7deec')}${rope(`M183 60V${foot - 34}`)}${sack(183, foot)}<circle cx="195" cy="60" r="14" fill="#d99a5b" stroke="${INK}" stroke-width="3"/><circle cx="195" cy="60" r="108" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>${beam(`M${pt(C)}L${pt(H)}`, 7, '#ff5a36')}${hub(...C, 8)}${fist(H[0], H[1] + 6)}${run(q, 1.6) === 1 ? cross(98, H[1]) : ''}${label(w.wall, 344, 232, 330, 190)}`);
+      },
+    },
+    slate: {
+      ends: { cart: 'heavy', wedge: 'works' },
+      draw(q, w, o) {
+        if (o !== 'cart') return LAB.TASKS.slab.draw(q, w, o ? 'middle' : null);
+        const up = 2.5 * shake(q);
+        return LAB.TASKS.slab.draw(0, w, null).replace(hole(130, 176), '') + `${beam('M128 196V178', 5, '#d7deec')}${beam('M44 184L156 168', 8, '#ff5a36')}<path d="M54 178l10-34h62l-14 26z" fill="#ff9a7d" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="44" cy="186" r="18" fill="#333b5c" stroke="${INK}" stroke-width="3"/>${hub(44, 186, 8)}<g transform="translate(0 ${-up})">${fist(196, 164)}</g>${push(196, 112, UP, 1, YOU)}`;
+      },
+    },
+    tower: {
+      ends: { rack: 'low', drum: 'works' },
+      draw(q, w, o) {
+        const p = run(q, 2.6), frame = `${FLOOR}<path d="M120 -40H300V-4H120z" fill="#8a93ad" stroke="${INK}" stroke-width="3"/>`, line = goal(236, 330, 44, w.goal, 316, 32);
+        if (!o) return stage(`${frame}${bell(214, 198, false)}${hole(214, 110, 36)}${line}`);
+        if (o === 'rack') {
+          const up = 34 * p, C = [178, 170]; let teeth = '';
+          for (let k = 0; k < 4; k++) { const y = 146 + k * 15.7 - up; teeth += `M206 ${y - 6}L195 ${y - 2.5}V${y + 2.5}L206 ${y + 6}z`; }
+          const a = -up / 20, H = at(...C, 44, Math.PI + 0.6 + a);
+          return stage(`${frame}<path d="${teeth}M205 ${136 - up}h18v68h-18z" fill="url(#steel)" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>${bell(214, 128 - up, false)}${gearwheel(...C, 8, 5, a, 'url(#gold)')}${beam(`M${pt(C)}L${pt(H)}`, 6, '#ff5a36')}${hub(...C, 6)}${fist(H[0], H[1] + 6)}${line}${p === 1 ? cross(214, 186) : ''}`);
+        }
+        const up = 158 * p, a = -9 * p + 2.4, C = [120, 160], H = at(...C, 36, a), y = 202 - up;
+        return stage(`${frame}${beam('M214 -10V8', 4, '#d7deec')}${rope(`M108 160L205 8A9 9 0 0 1 223 8`)}${rope(`M214 8V${y - 26}`)}<circle cx="214" cy="8" r="9" fill="url(#red)" stroke="${INK}" stroke-width="3"/>${bell(214, y, p === 1)}<path d="M104 205l10-45h12l10 45z" fill="#5b6794" stroke="${INK}" stroke-width="3"/><circle cx="${C[0]}" cy="${C[1]}" r="18" fill="#d99a5b" stroke="${INK}" stroke-width="3"/>${beam(`M${pt(C)}L${pt(H)}`, 6, '#ff5a36')}${hub(...C, 6)}${fist(H[0], H[1] + 6)}${line}`);
+      },
+    },
+    far: {
+      ends: { gears: 'apart', belt: 'works' },
+      draw(q, w, o) {
+        const turn = o ? 3.6 * run(q, 2.6) : 0, text = `<text class="tag" x="96" y="232" text-anchor="middle">${w.motor}</text>`;
+        if (o === 'belt') return LAB.belt.draw(turn / 1.4, { first: '', last: '', belt: '' }, { run: 'open', other: 'middle' }) + FLOOR + text + winch(turn * 0.9);
+        return stage(`${FLOOR}${motor(96, 104, 50)}${o ? `${gearwheel(96, 104, 14, 5, turn, 'url(#gold)')}${hub(96, 104, 7)}${gearwheel(292, 104, 14, 5, 0, 'url(#steel)')}` : ''}${winch(0)}${o ? (run(q, 2.6) === 1 ? cross(192, 104) : '') : hole(192, 104, 34)}${text}`);
       },
     },
   };
@@ -539,6 +595,7 @@ const LAB = {};
     works: ['works', 'wheels', 'ropes', 'split', 'post'],
     crank: ['crank', 'cam', 'bell'],
     friction: ['friction', 'under', 'parcel'],
+    top: ['top', 'shed', 'slate', 'tower', 'far'], // only tasks: which machine helps?
   };
   LAB.pages = Object.values(LAB.STATIONS).flat();
   LAB.ids = Object.keys(LAB).filter((k) => LAB[k].draw);

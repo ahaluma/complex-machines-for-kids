@@ -76,15 +76,18 @@ test('every page of the lab stands at one station, and every task has one part t
   same(LAB.pages, [...LAB.ids, ...tasks]);
   same(Object.keys(LAB.STATIONS), Object.keys(w.stations));
   same(tasks, Object.keys(w.tasks));
+  same(LAB.ENDS, Object.keys(w.ends));
   for (const [first, pages] of Object.entries(LAB.STATIONS)) {
     assert.equal(first, pages[0]);
     assert.ok(pages.some((id) => LAB.TASKS[id]), `${first} has no task`);
   }
   for (const [id, k] of Object.entries(LAB.TASKS)) {
-    assert.ok(k.options.includes(k.right), id);
-    same(k.options, Object.keys(w.tasks[id].options), id);
-    same(k.options, Object.keys(w.tasks[id].say), id);
-    for (const o of [null, ...k.options]) for (const q of [-1, 0, 0.7, 2, 9]) assert.doesNotMatch(k.draw(q, w.tasks[id].parts, o), /undefined|NaN/, `${id} ${o} ${q}`);
+    const options = Object.keys(k.ends), ends = Object.values(k.ends);
+    assert.equal(ends.filter((x) => x === 'works').length, 1, id);
+    for (const x of ends) assert.ok(LAB.ENDS.includes(x), `${id} ${x}`);
+    same(options, Object.keys(w.tasks[id].options), id);
+    same(options, Object.keys(w.tasks[id].say), id);
+    for (const o of [null, ...options]) for (const q of [-1, 0, 0.7, 2, 9]) assert.doesNotMatch(k.draw(q, w.tasks[id].parts, o), /undefined|NaN/, `${id} ${o} ${q}`);
   }
 });
 
