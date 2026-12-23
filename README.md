@@ -60,7 +60,8 @@ station has experiments first and then tasks:
   or less force, and gives an example from everyday life (`daily`). Where a drawing has more settings, `page()`
   makes several pages of it.
 - **Tasks** (`LAB.TASKS`) have a goal and two or three parts to choose from. Only one does the job, and the
-  picture shows what goes wrong with the others. There are no points. Finished tasks are kept in the browser.
+  picture shows what goes wrong with the others (`ends`). Before a task runs, the page asks what will happen, as in
+  think-lab. The last station asks which of two machines helps. There are no points. Finished tasks are kept in the browser.
   Many ideas come from think-lab, without its numbers.
 
 Addresses can hold a setting: `#lab/gears/small`. Every story links to `#lab/friction`.

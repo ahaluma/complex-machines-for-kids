@@ -6,7 +6,7 @@
   /** A sign on the parts that are hard for many children under eight */
   const curious = () => `<span class="curious">${t('ui.curious')}</span>`;
   const fresh = (m) => ({ m, step: 0, msg: null, trail: 0, found: [], spot: null, mode: null, still: false, round: Object.keys(MACHINES[m].rounds)[0], pick: null, won: [], guess: null, compare: null, rolled: [], land: null, clues: [], hint: null, entry: 0, to: null, recall: null });
-  let L = null; // a page of the lab: { id, set, pick, still }, never together with S. pick is the answer to a task.
+  let L = null; // a page of the lab: { id, set, pick, guess, ran, still }, never together with S. A task has the part the child picked, what it thinks will happen, and whether it has run.
   let kept = null; // a story that waits while the child is in the lab: { S, where }
   const paused = {}; // stories the child left before the end, by machine. They go on where they stopped.
   const unfinished = (s) => !!s && (s.step > 0 && s.step < 5 || (s.step === 5 && !!MACHINES[s.m].clues && s.clues.length < 3));
@@ -35,7 +35,7 @@
     const [k, v] = act.split('-'), place = (x) => icon(x.split('/')[0]);
     const helper = (m, id) => picture(MACHINES[m].helpers.find((h) => h.id === id).pic);
     const ways = {
-      hall: 'lab', part: 'pick', home: 'house', trace: 'search', ride: 'play', round: 'next', rub: 'lab', try: 'lab', sunny: 'sun', roll: 'tried',
+      hall: 'lab', run: 'play', home: 'house', trace: 'search', ride: 'play', round: 'next', rub: 'lab', try: 'lab', sunny: 'sun', roll: 'tried',
       still: (S || L)?.still ? 'turn' : 'pause', kin: S && kin(S.m), return: S?.to, lang: null,
     };
     if (k === 'help' || (k === 'basis' && v)) return helper(S.m, v);
@@ -52,7 +52,7 @@
   const row = (...b) => `<div class="row">${b.join('')}</div>`;
 
   // A helper can have a close-up that fills the stage. It keeps turning, and a finger can turn it too.
-  const closeup = () => (L && LAB.TASKS[L.id] ? (q) => LAB.TASKS[L.id].draw(q, t(`lab.tasks.${L.id}.parts`), L.pick) : L ? (q) => LAB[L.id].draw(q, t(`lab.items.${L.id}.parts`), L.set) : S?.step === 2 && S.spot && M().closeups?.[S.spot]) || null;
+  const closeup = () => (L && LAB.TASKS[L.id] ? (q) => LAB.TASKS[L.id].draw(L.ran ? q : 0, t(`lab.tasks.${L.id}.parts`), L.pick) : L ? (q) => LAB[L.id].draw(q, t(`lab.items.${L.id}.parts`), L.set) : S?.step === 2 && S.spot && M().closeups?.[S.spot]) || null;
   let angle = 0.6, spin = 0;
   function drawCloseup() { $('#scene').innerHTML = closeup()(angle, S && m(`helpers.items.${S.spot}.parts`), S?.mode); }
   function turn() {
@@ -201,7 +201,7 @@
     const w = t('lab'), q = asked;
     return `<h1>${w.title}</h1><p>${w.lead}</p><ul class="stations">${Object.entries(LAB.STATIONS).map(([k, pages]) => {
       const tasks = pages.filter((id) => LAB.TASKS[id]), all = tasks.every((id) => cracked.includes(id));
-      return `<li><button data-a="lab-${k}"><svg viewBox="0 -14 400 252" aria-hidden="true">${LAB[k].draw(1.5, blank, LAB.settings(k))}</svg><span><b>${w.stations[k]}</b><i>${t('lab.count', { n: pages.length - tasks.length, m: tasks.length })}</i>${all ? `<small>${w.done}</small>` : ''}</span></button></li>`;
+      return `<li><button data-a="lab-${k}"><svg viewBox="0 -14 400 252" aria-hidden="true">${LAB[k] ? LAB[k].draw(1.5, blank, LAB.settings(k)) : LAB.TASKS[k].draw(0, blank)}</svg><span><b>${w.stations[k]}</b><i>${t(tasks.length < pages.length ? 'lab.count' : 'lab.countTasks', { n: pages.length - tasks.length, m: tasks.length })}</i>${all ? `<small>${w.done}</small>` : ''}</span></button></li>`;
     }).join('')}</ul>
       <h2>${w.when}</h2>${row(...Object.keys(LAB.QUESTIONS).map((k) => btn(`ask-${k}`, w.questions[k].ask, `aria-pressed="${q === k}"`)))}${q ? `${say(w.questions[q].say)}${row(...LAB.QUESTIONS[q].map((p) => labLink(p, labName(p.split('/')[0]))))}` : ''}${'speechSynthesis' in self ? btn('hear', t('ui.hear')) : ''}<nav><div>${exits()}</div></nav>`;
   }
@@ -212,9 +212,11 @@
       <h2>${t('lab.here', { name: w.stations[k] })}</h2>${row(...pages.map((id) => labLink(id, labName(id) + done(id), id === L.id ? 'aria-current="page" disabled' : '')))}${row(btn('hall', w.all))}`;
   }
   function taskPage(next) {
-    const w = t(`lab.tasks.${L.id}`), won = L.pick === LAB.TASKS[L.id].right;
-    return `<h1>${w.name}</h1><p>${w.what}</p><div class="set" role="group" aria-label="${w.ask}"><b>${w.ask}</b>${row(...LAB.TASKS[L.id].options.map((o) => btn(`part-${o}`, w.options[o], `aria-pressed="${L.pick === o}"`)))}</div>
-      ${L.pick ? `<p class="say ${won ? 'won' : ''}" role="status"><b>${t(won ? 'lab.won' : 'lab.again')}</b> ${w.say[L.pick]}</p>` : ''}${won ? row(next) : ''}`;
+    const w = t(`lab.tasks.${L.id}`), { ends } = LAB.TASKS[L.id], end = ends[L.pick], won = end === 'works';
+    const ask = `<section class="recall" id="think"><h2>${t('lab.guess')}</h2>${row(...LAB.ENDS.filter((k) => Object.values(ends).includes(k)).map((k) => btn(`guess-${k}`, t(`lab.ends.${k}`))))}${row(btn('run', t('lab.run')))}</section>`;
+    const guessed = L.guess ? `<p class="page">${t(L.guess === end ? 'lab.guessed' : 'lab.surprise', { guess: t(`lab.ends.${L.guess}`) })}</p>` : '';
+    return `<h1>${w.name}</h1><p>${w.what}</p><div class="set" role="group" aria-label="${w.ask}"><b>${w.ask}</b>${row(...Object.keys(ends).map((o) => btn(`part-${o}`, w.options[o], `aria-pressed="${L.pick === o}"`)))}</div>
+      ${!L.pick ? '' : !L.ran ? ask : `${guessed}<p class="say ${won ? 'won' : ''}" role="status"><b>${t(won ? 'lab.won' : 'lab.again')}</b> ${w.say[L.pick]}</p>${won ? row(next) : ''}`}`;
   }
   function tryPage(next) {
     const w = t('lab'), e = LAB[L.id], item = w.items[L.id], g = e.gain(L.set), unit = e.unit || 24, load = e.weight?.(L.set) || 1, far = e.way?.(L.set) || g, time = e.time?.(L.set), you = item.you || w.you, free = Object.keys(e.set)[0];
@@ -328,6 +330,13 @@
     draw(); show(); watch();
   }
 
+  /** Runs a task with the part the child picked. guess: what the child thinks will happen, or null */
+  function trial(guess) {
+    Object.assign(L, { guess, ran: true, still: calm }); angle = calm ? 9 : 0;
+    if (LAB.TASKS[L.id].ends[L.pick] === 'works' && !cracked.includes(L.id)) { cracked.push(L.id); save('tasks', cracked); }
+    draw(); show(); watch();
+  }
+
   function act(a) {
     const [k, v, x] = a.split('-');
     self.speechSynthesis?.cancel();
@@ -350,17 +359,13 @@
       lab: () => goto(`lab/${v}`),
       set: () => { L.set[v] = x; draw(); show(); },
       ask: () => { asked = asked === v ? null : v; show(); reveal(); }, hall: () => goto('lab'),
-      part: () => {
-        Object.assign(L, { pick: v, still: calm }); angle = calm ? 9 : 0;
-        if (v === LAB.TASKS[L.id].right && !cracked.includes(L.id)) { cracked.push(L.id); save('tasks', cracked); }
-        draw(); show(); watch();
-      },
+      part: () => { Object.assign(L, { pick: v, guess: null, ran: false, still: true }); draw(); show(); $('#think').scrollIntoView({ block: 'nearest', behavior: calm ? 'instant' : 'smooth' }); },
+      guess: () => { if (L) return trial(v); S.guess = v; show(); }, run: () => trial(null),
       still: () => { const now = S || L; now.still = !now.still; draw(); show(); },
       pick: () => { S.pick = v; S.msg = null; pose(); show(); },
       ride,
       round: () => { const all = Object.keys(M().rounds); S.round = all[all.indexOf(S.round) + 1]; S.pick = null; S.msg = null; pose(); show(); },
       compare: () => { S.compare = S.compare === v ? null : v; draw(); show(); },
-      guess: () => { S.guess = v; show(); },
       roll: () => coast(v),
       hear() {
         const u = new SpeechSynthesisUtterance([...$(Q ? '#sheet' : '#panel').querySelectorAll('h1,p,li,.card div')].map((e) => e.innerText).join('. '));
