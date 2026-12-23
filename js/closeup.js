@@ -19,6 +19,7 @@ const CLOSE = {};
   const stage = (inner) => `${defs}<rect x="-900" y="-900" width="2200" height="2200" fill="#17306b"/><circle cx="200" cy="105" r="190" fill="#1f3f88"/>${inner}`;
   /** A label at (x, y) with a line to the thing at (tx, ty). sub: a second, lighter line of text. */
   const label = (text, x, y, tx, ty, anchor = 'middle', sub = '') => {
+    if (!text) return '';
     const up = ty > y, sx = anchor === 'middle' ? x : anchor === 'start' ? x + 14 : x - 14;
     return `<path d="M${sx} ${up ? y + (sub ? 21 : 5) : y - 14}L${tx} ${ty}" stroke="#fff" stroke-width="1.6"/><circle cx="${tx}" cy="${ty}" r="3.2" fill="#fff" stroke="#17306b" stroke-width="1.2"/><text class="tag" x="${x}" y="${y}" text-anchor="${anchor}">${text}</text>${sub && `<text class="tag soft" x="${x}" y="${y + 16}" text-anchor="${anchor}">${sub}</text>`}`;
   };

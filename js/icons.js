@@ -49,6 +49,13 @@ const ICONS = (() => {
     wedge: `<path d="M8 2h8l-4 13z" fill="${R}"/><path d="M2 11h5l4 10H2zM22 11h-5l-4 10h9z"/>`,
     screw: `<path d="M7 3h10v4H7z" fill="${Y}"/><path d="M10 7v11l2 4 2-4V7M8.5 12l7-2M8.5 16l7-2"/>`,
     gears: `${teeth(8.5, 14.5, 5, 8)}${teeth(18.5, 6, 3, 6)}`,
+    seesaw: `<path d="M2 14h20M12 14l4 7H8z"/><path d="M4 6h7v8H4z" fill="${R}"/><path d="M17 10h4v4h-4z" fill="${Y}"/>`,
+    cart: `${wheel(5, 17, 3.5)}<path d="M5 17l17-5M17 14v6"/><path d="M8 7h7v6l-7 2z" fill="${R}"/>`,
+    bump: `<path d="M2 21h11v-4h9"/><circle cx="8" cy="12" r="7" fill="${Y}"/><path d="M8 12h12M17 9l3 3-3 3"/>`,
+    rack: `${teeth(7, 12, 4, 8)}<path d="M15 2h6v20h-6M15 2v2l-2 1v2l2 1v3l-2 1v2l2 1v3l-2 1v2l2 1"/>`,
+    corner: `<path d="M9 12L5 6h14l-4 6z" fill="${Y}"/><path d="M8 13l-5-6v14l5-3zM12 6V2M8 16h13"/>`,
+    cam: `<path d="M12 8q3 4 6 6a6.5 6.5 0 1 1-12 0q3-2 6-6z" fill="${Y}"/><path d="M12 8V2M9 2h6"/>`,
+    puzzle: `<path d="M4 8h5q-2-5 2.500-5t2.500 5h6v5q-4-2-4 2t4 2v4H4z" fill="${Y}"/>`,
     train: `${teeth(4.5, 16, 2.8, 6)}${teeth(12, 9, 2.8, 6)}${teeth(19.5, 16, 2.8, 6)}`,
     belt: `<circle cx="6" cy="12" r="3" fill="${Y}"/><circle cx="17" cy="12" r="5" fill="${Y}"/><path d="M6 8l10-2M6 16l10 2"/>`,
     works: `<path d="M3 7h11v10H3z" fill="${R}"/><path d="M14 12h4M6 17v3M11 17v3"/>${wheel(20, 12, 2)}`,
@@ -57,8 +64,8 @@ const ICONS = (() => {
     friction: `<path d="M5 6h12v8H5z" fill="${R}"/><path d="M2 18q2-3 4 0t4 0 4 0 4 0 4 0M20 10h2.5"/>`,
   };
 })();
-// Pages of one experiment share its picture
-for (const [first, ...more] of LAB.SERIES) for (const id of more) ICONS[id] = ICONS[first];
+// Tasks all have the same picture. Experiments without their own take the one of their station.
+for (const [first, pages] of Object.entries(LAB.STATIONS)) for (const id of pages) ICONS[id] ||= ICONS[LAB.TASKS[id] ? 'puzzle' : first];
 /** A small picture for a button. Pictures of helpers (120 x 80) are taken as they are. */
 const icon = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 const picture = (pic) => `<svg class="ico wide" viewBox="0 0 120 80" aria-hidden="true">${pic}</svg>`;

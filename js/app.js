@@ -6,13 +6,14 @@
   /** A sign on the parts that are hard for many children under eight */
   const curious = () => `<span class="curious">${t('ui.curious')}</span>`;
   const fresh = (m) => ({ m, step: 0, msg: null, trail: 0, found: [], spot: null, mode: null, still: false, round: Object.keys(MACHINES[m].rounds)[0], pick: null, won: [], guess: null, compare: null, rolled: [], land: null, clues: [], hint: null, entry: 0, to: null, recall: null });
-  let L = null; // the lab: { id, set, still, ask, back }, never together with S
+  let L = null; // a page of the lab: { id, set, pick, still }, never together with S. pick is the answer to a task.
   let kept = null; // a story that waits while the child is in the lab: { S, where }
   const paused = {}; // stories the child left before the end, by machine. They go on where they stopped.
   const unfinished = (s) => !!s && (s.step > 0 && s.step < 5 || (s.step === 5 && !!MACHINES[s.m].clues && s.clues.length < 3));
   let S = null, V = {}, anim = 0, busy = false;
   let P = null; // the map: { at }, never together with S or L
-  let Q = null; // a page for grown-ups or for printing: 'parents' or 'cards'
+  let Q = null; // a page without a stage: 'parents', 'cards' or 'lab', the hall with all stations
+  let asked = null; // the question about the push that is open in the hall
   let back = ''; // where "back" leads from such a page
   let base = ''; // where "back" leads from the start of a story: the start page or the map
   const { sources, kin, near } = WAYS;
@@ -22,6 +23,7 @@
   const load = (k) => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   let solved = load('solved');
+  let cracked = load('tasks'); // tasks of the lab that are done
   let seen = load('seen'); // places the child has been to, the latest one last
   const been = (k) => seen.includes(k) || solved.includes(k);
   const latest = () => seen.at(-1) || solved.at(-1) || 'lab';
@@ -33,7 +35,7 @@
     const [k, v] = act.split('-'), place = (x) => icon(x.split('/')[0]);
     const helper = (m, id) => picture(MACHINES[m].helpers.find((h) => h.id === id).pic);
     const ways = {
-      home: 'house', trace: 'search', ride: 'play', round: 'next', rub: 'lab', try: 'lab', sunny: 'sun', roll: 'tried',
+      hall: 'lab', part: 'pick', home: 'house', trace: 'search', ride: 'play', round: 'next', rub: 'lab', try: 'lab', sunny: 'sun', roll: 'tried',
       still: (S || L)?.still ? 'turn' : 'pause', kin: S && kin(S.m), return: S?.to, lang: null,
     };
     if (k === 'help' || (k === 'basis' && v)) return helper(S.m, v);
@@ -50,7 +52,7 @@
   const row = (...b) => `<div class="row">${b.join('')}</div>`;
 
   // A helper can have a close-up that fills the stage. It keeps turning, and a finger can turn it too.
-  const closeup = () => (L ? (q) => LAB[L.id].draw(q, t(`lab.items.${L.id}.parts`), L.set) : S?.step === 2 && S.spot && M().closeups?.[S.spot]) || null;
+  const closeup = () => (L && LAB.TASKS[L.id] ? (q) => LAB.TASKS[L.id].draw(q, t(`lab.tasks.${L.id}.parts`), L.pick) : L ? (q) => LAB[L.id].draw(q, t(`lab.items.${L.id}.parts`), L.set) : S?.step === 2 && S.spot && M().closeups?.[S.spot]) || null;
   let angle = 0.6, spin = 0;
   function drawCloseup() { $('#scene').innerHTML = closeup()(angle, S && m(`helpers.items.${S.spot}.parts`), S?.mode); }
   function turn() {
@@ -183,26 +185,47 @@
   /** On small screens the picture scrolls away. Bring it back when something happens in it. */
   const watch = () => { if ($('#stage').getBoundingClientRect().top < -40) $('#stage').scrollIntoView({ block: 'start', behavior: calm ? 'instant' : 'smooth' }); };
   /** An answer can appear below the edge of the screen. Bring it into view. */
-  const reveal = () => [...document.querySelectorAll('#panel .say')].at(-1)?.scrollIntoView({ block: 'nearest', behavior: calm ? 'instant' : 'smooth' });
+  const reveal = () => [...$(Q ? '#sheet' : '#panel').querySelectorAll('.say')].at(-1)?.scrollIntoView({ block: 'nearest', behavior: calm ? 'instant' : 'smooth' });
 
   // The switch appears as soon as a second language is registered.
   const languages = () => (Object.keys(LANG).length < 2 ? '' : `<div class="row" role="group" aria-label="${t('ui.language')}">${Object.entries(LANG).map(([c, l]) => btn(`lang-${c}`, l.name, `lang="${c}" aria-pressed="${c === I18N.code}"`)).join('')}</div>`);
 
-  // The lab shows one experiment: settings, what they do to the push, and the way to the others.
-  // The questions about the push stand only where the lab opens (#lab), not under every experiment.
+  // The lab. The hall shows all stations. A station has experiments, where one part can be swapped,
+  // and tasks, where only one part does the job.
+  const blank = new Proxy({}, { get: () => '' }); // no words in small pictures
+  const labName = (id) => t(LAB.TASKS[id] ? `lab.tasks.${id}.name` : `lab.items.${id}.name`);
+  const done = (id) => (cracked.includes(id) ? ` <small>${t('lab.done')}</small>` : '');
+  const labLink = (p, label, extra = '') => `<button data-a="lab-${p}" ${extra}>${face(`lab-${p}`, label)}</button>`;
+  const station = (id) => Object.keys(LAB.STATIONS).find((k) => LAB.STATIONS[k].includes(id));
+  function hall() {
+    const w = t('lab'), q = asked;
+    return `<h1>${w.title}</h1><p>${w.lead}</p><ul class="stations">${Object.entries(LAB.STATIONS).map(([k, pages]) => {
+      const tasks = pages.filter((id) => LAB.TASKS[id]), all = tasks.every((id) => cracked.includes(id));
+      return `<li><button data-a="lab-${k}"><svg viewBox="0 -14 400 252" aria-hidden="true">${LAB[k].draw(1.5, blank, LAB.settings(k))}</svg><span><b>${w.stations[k]}</b><i>${t('lab.count', { n: pages.length - tasks.length, m: tasks.length })}</i>${all ? `<small>${w.done}</small>` : ''}</span></button></li>`;
+    }).join('')}</ul>
+      <h2>${w.when}</h2>${row(...Object.keys(LAB.QUESTIONS).map((k) => btn(`ask-${k}`, w.questions[k].ask, `aria-pressed="${q === k}"`)))}${q ? `${say(w.questions[q].say)}${row(...LAB.QUESTIONS[q].map((p) => labLink(p, labName(p.split('/')[0]))))}` : ''}${'speechSynthesis' in self ? btn('hear', t('ui.hear')) : ''}<nav><div>${exits()}</div></nav>`;
+  }
   function labPage() {
-    const w = t('lab'), e = LAB[L.id], item = w.items[L.id], g = e.gain(L.set), unit = e.unit || 24, load = e.weight?.(L.set) || 1, far = e.way?.(L.set) || g, time = e.time?.(L.set), you = item.you || w.you, q = L.ask;
-    const series = LAB.SERIES.find((x) => x.includes(L.id)), first = (id) => !LAB.SERIES.some((x) => x.indexOf(id) > 0), next = LAB.ids[LAB.ids.indexOf(L.id) + 1];
-    const bar = (who, v, k) => `<span>${who}</span><i class="${k}" style="width:${Math.min(100, unit * v).toFixed(1)}%"></i>`;
-    const where = (p) => { const [id, ...set] = p.split('/'); return `<button data-a="lab-${p}">${face(`lab-${p}`, w.items[id].name)}</button>`; };
-    return `${series ? `<p class="page">${t('lab.page', { n: series.indexOf(L.id) + 1, m: series.length })}</p>` : ''}<h1>${item.name}</h1><p>${item.what}</p>
+    const w = t('lab'), k = station(L.id), pages = LAB.STATIONS[k], after = LAB.pages[LAB.pages.indexOf(L.id) + 1];
+    const next = !after ? '' : `<button class="go" data-a="lab-${after}">${face('round', pages.includes(after) ? t(LAB.TASKS[after] ? 'lab.nextTask' : 'lab.next', { name: labName(after) }) : t('lab.nextStation', { name: w.stations[after] }))}</button>`;
+    return `<p class="page">${t('lab.page', { name: w.stations[k], n: pages.indexOf(L.id) + 1, m: pages.length })}</p>${LAB.TASKS[L.id] ? taskPage(next) : tryPage(next)}
+      <h2>${t('lab.here', { name: w.stations[k] })}</h2>${row(...pages.map((id) => labLink(id, labName(id) + done(id), id === L.id ? 'aria-current="page" disabled' : '')))}${row(btn('hall', w.all))}`;
+  }
+  function taskPage(next) {
+    const w = t(`lab.tasks.${L.id}`), won = L.pick === LAB.TASKS[L.id].right;
+    return `<h1>${w.name}</h1><p>${w.what}</p><div class="set" role="group" aria-label="${w.ask}"><b>${w.ask}</b>${row(...LAB.TASKS[L.id].options.map((o) => btn(`part-${o}`, w.options[o], `aria-pressed="${L.pick === o}"`)))}</div>
+      ${L.pick ? `<p class="say ${won ? 'won' : ''}" role="status"><b>${t(won ? 'lab.won' : 'lab.again')}</b> ${w.say[L.pick]}</p>` : ''}${won ? row(next) : ''}`;
+  }
+  function tryPage(next) {
+    const w = t('lab'), e = LAB[L.id], item = w.items[L.id], g = e.gain(L.set), unit = e.unit || 24, load = e.weight?.(L.set) || 1, far = e.way?.(L.set) || g, time = e.time?.(L.set), you = item.you || w.you, free = Object.keys(e.set)[0];
+    const bar = (who, v, c) => `<span>${who}</span><i class="${c}" style="width:${Math.min(100, unit * v).toFixed(1)}%"></i>`;
+    const daily = typeof item.daily === 'string' ? item.daily : item.daily[L.set[free]];
+    return `<h1>${item.name}</h1><p>${item.what}</p>
       ${Object.entries(e.set).map(([c, all]) => `<div class="set" role="group" aria-label="${item.set[c].name}"><b>${item.set[c].name}</b>${row(...all.map((o) => btn(`set-${c}-${o}`, item.set[c][o], `aria-pressed="${L.set[c] === o}"`)))}</div>`).join('')}
       <ul class="effects">${e.effects(L.set, g).map((k) => `<li class="${k}">${w.effects[k]}</li>`).join('')}</ul>
       ${say(e.says(L.set).map((k) => item.say[k]).join(' '))}
       ${e.bars ? `<div class="bars own" aria-hidden="true"><div>${e.bars(L.set).map(([k, v, c]) => bar(item.bars[k], (100 * v) / unit, c)).join('')}</div></div>` : `<div class="bars" aria-hidden="true"><b>${w.force}</b><div>${bar(you, load / g, 'you')}${bar(item.load, load, 'load')}</div><b>${w.way}</b><div>${bar(you, far, 'you')}${bar(item.load, 1, 'load')}</div>${e.time ? `<b>${w.time}</b><div>${time ? bar(item.load, time, 'time') : `<span>${w.never}</span>`}</div>` : ''}</div>`}
-      <p>${item.note || w.note}</p>${row(btn('still', t(L.still ? 'ui.turn' : 'ui.stop')), next ? `<button class="go" data-a="lab-${next}">${face('round', t('lab.next', { name: w.items[next].name }))}</button>` : '')}
-      <h2>${w.others}</h2>${row(...LAB.ids.filter((id) => first(id) && !series?.includes(id) && id !== L.id).map(where))}
-      ${L.entry ? `<h2>${w.when}</h2>${row(...Object.keys(LAB.QUESTIONS).map((k) => btn(`ask-${k}`, w.questions[k].ask, `aria-pressed="${q === k}"`)))}${q ? `<p>${w.questions[q].say}</p>${row(...LAB.QUESTIONS[q].map(where))}` : ''}` : ''}`;
+      <p class="daily"><b>${w.daily}</b> ${daily}</p><p>${item.note || w.note}</p>${row(btn('still', t(L.still ? 'ui.turn' : 'ui.stop')), next)}`;
   }
 
   // A short outlook below the machines, not stories of their own
@@ -213,6 +236,7 @@
 
   // Two pages without a stage: a letter to parents, and cards with experiments to print
   const sheet = {
+    lab: hall,
     parents: (w) => `<h1>${w.title}</h1><p>${w.lead}</p>${w.parts.map(([title, ...text]) => `<h2>${title}</h2>${text.map((p) => `<p>${p}</p>`).join('')}`).join('')}${row(btn('cards', t('cards.title'), 'class="go"'))}<nav><div>${exits()}</div></nav>`,
     cards: (w) => `<div class="screen"><h1>${w.title}</h1><p>${w.lead}</p>${row(btn('print', w.print, 'class="go"'))}</div>${Object.entries(CARDS).map(([k, pic]) => {
       const c = w.items[k];
@@ -253,10 +277,10 @@
       $('#panel').innerHTML = `${page()}${'speechSynthesis' in self ? btn('hear', t('ui.hear')) : ''}${storyNav()}`;
     }
     if (L) {
-      $('#scene').setAttribute('aria-label', t(`lab.items.${L.id}.name`));
+      $('#scene').setAttribute('aria-label', labName(L.id));
       $('#panel').innerHTML = `${labPage()}${'speechSynthesis' in self ? btn('hear', t('ui.hear')) : ''}<nav><div>${exits()}</div></nav>`;
     }
-    document.title = Q ? t(`${Q}.title`) : P ? t('map.title') : L ? t('lab.title') : S ? m('intro.title') : t('ui.title');
+    document.title = Q ? t(`${Q}.title`) : P ? t('map.title') : L ? labName(L.id) : S ? m('intro.title') : t('ui.title');
     if (id) document.getElementById(id)?.focus({ preventScroll: true });
   }
   function solve() { if (!solved.includes(S.m)) { solved.push(S.m); save('solved', solved); } }
@@ -271,12 +295,12 @@
     for (const s of [S, kept?.S]) if (unfinished(s)) paused[s.m] = s;
     cancelAnimationFrame(anim); busy = false; L = null; P = null; Q = null;
     if (kept?.where === where) { S = kept.S; kept = null; pose(); show(); scrollTo(0, 0); return; }
-    if (sheet[k]) { S = null; Q = k; back = k === 'cards' && behind === 'parents' ? behind : ''; show(); scrollTo(0, 0); return; }
+    if (sheet[k] && !part) { if (k === 'lab') visit(k); S = null; Q = k; back = k === 'lab' ? base : k === 'cards' && behind === 'parents' ? behind : ''; show(); scrollTo(0, 0); return; }
     if (k === 'map') { S = null; base = 'map'; P = { at: latest() }; show(); scrollTo(0, 0); if (!broad.matches) look(P.at); return; }
     if (k === 'lab') {
       visit(k);
-      const [, id, ...given] = where.split('/'), at = LAB.ids.includes(id) ? id : LAB.ids[0];
-      S = null; L = { id: at, entry: !id, set: LAB.settings(at, given), still: calm, ask: null }; angle = 0.6;
+      const [, id, ...given] = where.split('/'), at = LAB.pages.includes(id) ? id : LAB.pages[0], task = !!LAB.TASKS[at];
+      S = null; L = { id: at, set: task ? null : LAB.settings(at, given), pick: null, still: task || calm }; angle = task ? 0 : 0.6;
       draw(); show(); scrollTo(0, 0); return;
     }
     const again = unfinished(paused[k]) ? paused[k] : null;
@@ -309,7 +333,7 @@
     self.speechSynthesis?.cancel();
     const DO = {
       open: () => { kept = null; goto(v); }, home: () => goto(''), again: () => { delete paused[S.m]; open(S.m); },
-      next: () => (todo() ? nudge() : step(S.step + 1)), prev: () => (Q ? goto(kept?.where || back) : P ? goto(kept?.where || '') : L ? goto(kept?.where || base) : S.step ? step(S.step - 1) : S.to ? goto(S.to) : goto(S.from ? `${S.from}/push` : base)),
+      next: () => (todo() ? nudge() : step(S.step + 1)), prev: () => (Q ? goto(kept?.where || back) : P ? goto(kept?.where || '') : L ? goto(kept?.where || 'lab') : S.step ? step(S.step - 1) : S.to ? goto(S.to) : goto(S.from ? `${S.from}/push` : base)),
       map: () => { if (S) kept = { S, where: S.m }; goto('map'); }, place: () => { P.at = v; show(); }, walk: () => { P.at = v; show(); look(v, true); $(`#place-${v}`).focus({ preventScroll: true }); },
       source: () => { came = S.m; goto(v === 'all' ? 'power' : `power/${v}`); }, push: () => goto(`${v}/push`), kin: () => goto(kin(S.m)),
       sunny: () => { prep = S.m; goto('sun'); },
@@ -325,7 +349,12 @@
       clue: () => { if (M().clues[v] === x) { S.clues.push(v); S.hint = null; if (S.clues.length === Object.keys(M().clues).length) solve(); } else S.hint = `${v}.wrong.${x}`; draw(); show(); },
       lab: () => goto(`lab/${v}`),
       set: () => { L.set[v] = x; draw(); show(); },
-      ask: () => { L.ask = L.ask === v ? null : v; show(); },
+      ask: () => { asked = asked === v ? null : v; show(); reveal(); }, hall: () => goto('lab'),
+      part: () => {
+        Object.assign(L, { pick: v, still: calm }); angle = calm ? 9 : 0;
+        if (v === LAB.TASKS[L.id].right && !cracked.includes(L.id)) { cracked.push(L.id); save('tasks', cracked); }
+        draw(); show(); watch();
+      },
       still: () => { const now = S || L; now.still = !now.still; draw(); show(); },
       pick: () => { S.pick = v; S.msg = null; pose(); show(); },
       ride,
@@ -334,7 +363,7 @@
       guess: () => { S.guess = v; show(); },
       roll: () => coast(v),
       hear() {
-        const u = new SpeechSynthesisUtterance([...document.querySelectorAll('#panel h1,#panel p,#panel li,#panel .card div')].map((e) => e.innerText).join('. '));
+        const u = new SpeechSynthesisUtterance([...$(Q ? '#sheet' : '#panel').querySelectorAll('h1,p,li,.card div')].map((e) => e.innerText).join('. '));
         u.lang = LANG[I18N.code].voice; u.rate = 0.9; speechSynthesis.speak(u);
       },
     };

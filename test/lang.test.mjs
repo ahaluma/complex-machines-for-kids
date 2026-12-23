@@ -46,6 +46,7 @@ test('every experiment in the lab has words and a clean drawing for all settings
   for (const id of LAB.ids) {
     const e = LAB[id], item = w.items[id];
     assert.equal(Object.keys(e.set).length, 1, `${id}: one thing to change on each page`);
+    if (typeof item.daily !== 'string') same(Object.keys(item.daily), Object.values(e.set)[0], id);
     if (e.bars) same(e.bars(LAB.settings(id)).map(([k]) => k), Object.keys(item.bars), id);
     for (const [c, all] of Object.entries(e.set)) same(['name', ...all], Object.keys(item.set[c]), id);
     let sets = [[]];
@@ -70,6 +71,23 @@ test('every experiment in the lab has words and a clean drawing for all settings
   }
 });
 
+test('every page of the lab stands at one station, and every task has one part that works', () => {
+  const w = LANG.de.lab, same = (a, b, id) => assert.deepEqual([...a].sort(), [...b].sort(), id), tasks = Object.keys(LAB.TASKS);
+  same(LAB.pages, [...LAB.ids, ...tasks]);
+  same(Object.keys(LAB.STATIONS), Object.keys(w.stations));
+  same(tasks, Object.keys(w.tasks));
+  for (const [first, pages] of Object.entries(LAB.STATIONS)) {
+    assert.equal(first, pages[0]);
+    assert.ok(pages.some((id) => LAB.TASKS[id]), `${first} has no task`);
+  }
+  for (const [id, k] of Object.entries(LAB.TASKS)) {
+    assert.ok(k.options.includes(k.right), id);
+    same(k.options, Object.keys(w.tasks[id].options), id);
+    same(k.options, Object.keys(w.tasks[id].say), id);
+    for (const o of [null, ...k.options]) for (const q of [-1, 0, 0.7, 2, 9]) assert.doesNotMatch(k.draw(q, w.tasks[id].parts, o), /undefined|NaN/, `${id} ${o} ${q}`);
+  }
+});
+
 test('the map shows every place once, with words and valid ways', () => {
   const w = LANG.de.map, all = ['lab', ...Object.keys(MACHINES)], same = (a, b) => assert.deepEqual([...a].sort(), [...b].sort());
   same(MAP.road, all);
@@ -90,7 +108,7 @@ test('the map shows every place once, with words and valid ways', () => {
 });
 
 test('every place and every experiment has an icon', () => {
-  for (const id of [...MAP.road, ...LAB.ids]) assert.match(ICONS[id] || '', /^</, id);
+  for (const id of [...MAP.road, ...LAB.pages]) assert.match(ICONS[id] || '', /^</, id);
 });
 
 test('what a story builds on comes earlier on the yellow road, and its question has words', () => {
