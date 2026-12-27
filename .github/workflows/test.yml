@@ -1,14 +1,12 @@
-name: pages
+name: test
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
-  group: pages
+  group: test
   cancel-in-progress: true
 jobs:
   build:
@@ -23,15 +21,3 @@ jobs:
           mkdir _site && cp -r index.html style.css manifest.webmanifest sw.js js lang fonts icons _site/
           # Every version gets its own store for offline use
           sed -i "s/'dev'/'$GITHUB_SHA'/" _site/sw.js
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
