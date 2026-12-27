@@ -30,7 +30,7 @@ test('every card to print has words', () => {
 test('every file the page and its styles name is there, so that it can be kept for offline use', () => {
   const names = [...read('index.html').matchAll(/(?:src|href)="(.*?)"/g), ...read('style.css').matchAll(/url\('(.*?)'\)/g), ...read('manifest.webmanifest').matchAll(/"src": "(.*?)"/g)].map((m) => m[1]);
   for (const f of names) assert.ok(existsSync(new URL(f, root)), f);
-  const shipped = read('.github/workflows/pages.yml').match(/cp -r (.*) _site/)[1].split(' ');
+  const shipped = read('.github/workflows/test.yml').match(/cp -r (.*) _site/)[1].split(' ');
   for (const f of [...names, 'sw.js']) assert.ok(shipped.includes(f.split('/')[0]), f);
   assert.ok(read('sw.js').includes("'dev'"), 'the workflow puts the version there');
 });

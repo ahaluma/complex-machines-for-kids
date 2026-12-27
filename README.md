@@ -10,8 +10,8 @@ Open `index.html` in a browser. There is nothing to install or build. `node --te
 
 ## Publishing
 
-`.github/workflows/pages.yml` runs the tests and puts the site on GitHub Pages after every merge into
-`main`. It needs Settings > Pages > Source set to "GitHub Actions" once.
+`.github/workflows/test.yml` runs the tests and collects the files of the site after every merge into
+`main`. The site is not published anywhere at the moment.
 
 ## Stories
 
